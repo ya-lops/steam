@@ -3,8 +3,8 @@
     display: grid;
     grid-template-rows: auto 1fr auto;
     min-height: 100dvh;
-    background: var(--steam-color-bg-surface-0);
-    color: var(--steam-color-text-primary);
+    background: var(--app-color-bg-surface-0);
+    color: var(--app-color-text-primary);
     @apply typo-body-medium;
   }
 

@@ -1,6 +1,6 @@
 ---
 import Button from "../Button.astro";
-import GameCardTooltip from "./GameCardTooltip.astro";
+import ProductCardTooltip from "./ProductCardTooltip.astro";
 import HeartWishIcon from "@icons/heart.svg";
 
 // Импортируем JSON
@@ -9,16 +9,16 @@ import gamesData from "src/data/games.json";
 interface Props {
   free?: boolean;
   wide?: boolean;
-  gameId?: number; // Добавляем возможность выбирать игру по ID
+  productId?: number; // Добавляем возможность выбирать продукт по ID
 }
 
-const { free, wide, gameId = 730 } = Astro.props; // По умолчанию CS2
+const { free, wide, productId = 730 } = Astro.props; // По умолчанию CS2
 
 // Курс доллара
 const USD_TO_RUB = 80;
 
-// Выбираем игру по ID
-const game = gamesData.find((g) => g.id === gameId) || gamesData[0];
+// Выбираем продукт по ID
+const product = gamesData.find((g) => g.id === productId) || gamesData[0];
 
 // Функция для форматирования цены
 const formatPrice = (priceInUSD: number) => {
@@ -28,26 +28,26 @@ const formatPrice = (priceInUSD: number) => {
 };
 
 // Проверяем, есть ли скидка
-const hasDiscount = game.price.discount && game.price.discount > 0;
-const oldPrice = hasDiscount ? formatPrice(game.price.base) : null;
-const newPrice = formatPrice(game.price.current);
-const discountPercent = hasDiscount ? game.price.discount : null;
+const hasDiscount = product.price.discount && product.price.discount > 0;
+const oldPrice = hasDiscount ? formatPrice(product.price.base) : null;
+const newPrice = formatPrice(product.price.current);
+const discountPercent = hasDiscount ? product.price.discount : null;
 ---
 
-<article class="app-game-card" class:list={wide && "+wide"}>
-  <a href={`/game/${game.id}`} class="contents">
-    <div class="_game-main-image">
+<article class="app-product-card" class:list={wide && "+wide"}>
+  <a href={`/product/${product.id}`} class="contents">
+    <div class="_product-main-image">
       <img
-        src={wide ? game.images.capsule : game.images.header}
-        alt={game.name}
+        src={wide ? product.images.capsule : product.images.header}
+        alt={product.name}
       />
     </div>
 
-    <header class="_game-title typo-heading-large">{game.name}</header>
+    <header class="_product-title typo-heading-large">{product.name}</header>
 
-    <div class="_game-offer flex items-center gap-2 mt-3">
+    <div class="_product-offer flex items-center gap-2 mt-3">
       {
-        game.price.current > 0 && (
+        product.price.current > 0 && (
           <>
             <Button variant="secondary">
               <HeartWishIcon />
@@ -59,7 +59,7 @@ const discountPercent = hasDiscount ? game.price.discount : null;
               <div
                 class="_new-price"
                 class:list={
-                  hasDiscount && "text-(--steam-color-accent-success)"
+                  hasDiscount && "text-(--app-color-accent-success)"
                 }
               >
                 {newPrice}
@@ -76,7 +76,7 @@ const discountPercent = hasDiscount ? game.price.discount : null;
       }
 
       {
-        game.price.current === 0 && (
+        product.price.current === 0 && (
           <Button class="ml-auto" variant="success">
             Играть
           </Button>
@@ -85,25 +85,25 @@ const discountPercent = hasDiscount ? game.price.discount : null;
     </div>
   </a>
 
-  <GameCardTooltip
-    game={{
-      name: game.name,
-      description: game.description.full,
-      releaseDate: game.releaseDate,
-      screenshots: game.screenshots,
-      genres: game.genres,
+  <ProductCardTooltip
+    product={{
+      name: product.name,
+      description: product.description.full,
+      releaseDate: product.releaseDate,
+      screenshots: product.screenshots,
+      genres: product.genres,
     }}
-    class="_game-tooltip"
+    class="_product-tooltip"
   />
 </article>
 
 <style>
-  .app-game-card {
+  .app-product-card {
     padding: calc(var(--spacing) * 4);
     border-radius: 5px;
-    background: var(--steam-color-bg-highlight);
+    background: var(--app-color-bg-highlight);
 
-    ._game-main-image {
+    ._product-main-image {
       border-radius: 3px;
       overflow: clip;
 
@@ -114,17 +114,17 @@ const discountPercent = hasDiscount ? game.price.discount : null;
       }
     }
 
-    ._game-tooltip {
+    ._product-tooltip {
       display: none;
     }
 
     &:hover {
-      anchor-name: --game-card;
+      anchor-name: --product-card;
 
-      ._game-tooltip {
+      ._product-tooltip {
         display: block;
         position: fixed;
-        position-anchor: --game-card;
+        position-anchor: --product-card;
         top: anchor(top);
         z-index: 15;
         align-self: anchor-center;
@@ -134,12 +134,12 @@ const discountPercent = hasDiscount ? game.price.discount : null;
     }
   }
 
-  .app-game-card.\+wide {
+  .app-product-card.\+wide {
     display: grid;
     grid-template-columns: 300px minmax(0, 1fr);
     gap: 20px;
 
-    ._game-main-image {
+    ._product-main-image {
       grid-row-end: span 2;
     }
   }

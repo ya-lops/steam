@@ -37,7 +37,7 @@ const Tag = href ? 'a' : 'button';
     justify-content: center;
     padding: 12px 28px;
     border-radius: 3px;
-    border: 1px solid var(--_border-color, var(--steam-color-secondary));
+    border: 1px solid var(--_border-color, var(--app-color-secondary));
     background: var(--_bg, none);
     font-size: 16px;
     cursor: pointer;
@@ -48,32 +48,32 @@ const Tag = href ? 'a' : 'button';
   }
 
   .app-button.\+primary {
-    --_bg: var(--steam-color-secondary);
+    --_bg: var(--app-color-secondary);
     --_border-color: var(--_bg);
 
     &:hover {
-      --_bg: color-mix(in oklab, var(--steam-color-secondary), #fff 5%);
+      --_bg: color-mix(in oklab, var(--app-color-secondary), #fff 5%);
     }
   }
 
   .app-button.\+secondary {
-    --_bg: var(--steam-color-bg-surface-10);
+    --_bg: var(--app-color-bg-surface-10);
     --_border-color: var(--_bg);
 
     &:hover {
-      --_bg: color-mix(in oklab, var(--steam-color-bg-surface-10), #fff 2%);
+      --_bg: color-mix(in oklab, var(--app-color-bg-surface-10), #fff 2%);
     }
   }
 
   .app-button.\+success {
-    --_bg: var(--steam-color-accent-success);
+    --_bg: var(--app-color-accent-success);
     --_border-color: var(--_bg);
     color: #000;
     font-weight: 700;
     font-size: 18px;
 
     &:hover {
-      --_bg: color-mix(in oklab, var(--steam-color-accent-success), #000 10%);
+      --_bg: color-mix(in oklab, var(--app-color-accent-success), #000 10%);
     }
   }
 </style>

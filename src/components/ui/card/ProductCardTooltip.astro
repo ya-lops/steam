@@ -1,8 +1,8 @@
 ---
-import GameTag from "../GameTag.astro";
+import ProductTag from "../ProductTag.astro";
 
 interface Props {
-  game: {
+  product: {
     name: string;
     description: string;
     releaseDate: string;
@@ -12,7 +12,7 @@ interface Props {
   class?: string;
 }
 
-const { game, class: className, ...rest } = Astro.props;
+const { product, class: className, ...rest } = Astro.props;
 
 // Форматируем дату
 const formatDate = (dateString: string) => {
@@ -24,33 +24,33 @@ const formatDate = (dateString: string) => {
 };
 ---
 
-<aside class:list={["app-game-card-tooltip", className]} {...rest}>
-  <div class="typo-heading-small">{game.name}</div>
+<aside class:list={["app-product-card-tooltip", className]} {...rest}>
+  <div class="typo-heading-small">{product.name}</div>
 
-  <p>{game.description}</p>
+  <p>{product.description}</p>
 
-  <div class="mt-3">Дата выпуска: {formatDate(game.releaseDate)}</div>
+  <div class="mt-3">Дата выпуска: {formatDate(product.releaseDate)}</div>
 
   <div class="_tooltip-images">
-    {game.screenshots.filter(Boolean).slice(0, 4).map((screenshot, index) => (
+    {product.screenshots.filter(Boolean).slice(0, 4).map((screenshot, index) => (
       <div class="_tooltip-image" style={`--_i: ${index};`}>
-        <img src={screenshot} alt={`${game.name} скриншот ${index + 1}`} loading="lazy"/>
+        <img src={screenshot} alt={`${product.name} скриншот ${index + 1}`} loading="lazy"/>
       </div>
     ))}
   </div>
 
   <div class="flex flex-wrap gap-2">
-    {game.genres.slice(0, 3).map((genre) => (
-      <GameTag>{genre}</GameTag>
+    {product.genres.slice(0, 3).map((genre) => (
+      <ProductTag>{genre}</ProductTag>
     ))}
   </div>
 </aside>
 
 <style>
-  .app-game-card-tooltip {
+  .app-product-card-tooltip {
     position: relative;
     width: 340px;
-    background: var(--steam-color-bg-footer);
+    background: var(--app-color-bg-footer);
     padding: 10px;
     box-shadow: 0 0 15px black;
     pointer-events: none;
@@ -72,7 +72,7 @@ const formatDate = (dateString: string) => {
       width: 10px;
       height: 10px;
       rotate: 45deg;
-      background: var(--steam-color-bg-footer);
+      background: var(--app-color-bg-footer);
     }
 
     ._tooltip-images {

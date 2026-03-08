@@ -1,7 +1,7 @@
 ---
 import AppLayout from "@/layouts/AppLayout.astro";
 import Button from "@/components/ui/Button.astro";
-import GameTag from "@/components/ui/GameTag.astro";
+import ProductTag from "@/components/ui/ProductTag.astro";
 
 import WinOsLogo from "@icons/win-os-icon.svg";
 import SteamLogo from "@icons/steam-logo.svg";
@@ -9,16 +9,16 @@ import SteamLogo from "@icons/steam-logo.svg";
 // Импортируем данные игр
 import gamesData from "../../data/games.json";
 
-// Функция для статической генерации всех страниц игр
+// Функция для статической генерации всех страниц продуктов
 export async function getStaticPaths() {
-  return gamesData.map((game) => ({
-    params: { game: game.id.toString() },
-    props: { game },
+  return gamesData.map((product) => ({
+    params: { product: product.id.toString() },
+    props: { product },
   }));
 }
 
 // Получаем пропсы из getStaticPaths
-const { game } = Astro.props;
+const { product } = Astro.props;
 
 // Курс доллара
 const USD_TO_RUB = 80;
@@ -31,10 +31,10 @@ const formatPrice = (priceInUSD: number) => {
 };
 
 // Проверка скидки
-const hasDiscount = game.price.discount && game.price.discount > 0;
-const oldPrice = hasDiscount ? formatPrice(game.price.base) : null;
-const newPrice = formatPrice(game.price.current);
-const discountPercent = hasDiscount ? game.price.discount : null;
+const hasDiscount = product.price.discount && product.price.discount > 0;
+const oldPrice = hasDiscount ? formatPrice(product.price.base) : null;
+const newPrice = formatPrice(product.price.current);
+const discountPercent = hasDiscount ? product.price.discount : null;
 
 // Форматирование даты
 const formatDate = (dateString: string) => {
@@ -45,71 +45,65 @@ const formatDate = (dateString: string) => {
   });
 };
 
-const currentGame = game;
+const currentProduct = product;
 ---
 
-<AppLayout title={`${currentGame.name} — Steam :RE`} page="store">
-  <main class="game-page">
-    {/* Хедер с навигацией назад */}
-    <div class="game-nav">
+<AppLayout title={`${currentProduct.name} — Steam :RE`} page="store">
+  <main class="product-page">
+    <div class="product-nav">
       <a href="/" class="back-link">← Вернуться в магазин</a>
     </div>
 
-    {/* Основной блок игры */}
-    <div class="game-container">
-      {/* Левая колонка — главное изображение */}
-      <div class="game-main-image">
+    <div class="product-container">
+      <div class="product-main-image">
         <img
-          src={currentGame.images.header}
-          alt={currentGame.name}
+          src={currentProduct.images.header}
+          alt={currentProduct.name}
           class="main-header"
           fetchpriority="high"
           loading="eager"
         />
       </div>
 
-      {/* Правая колонка — информация и покупка */}
-      <div class="game-info">
-        <h1 class="game-title typo-heading-xxlarge">{currentGame.name}</h1>
+      <div class="product-info">
+        <h1 class="product-title typo-heading-xxlarge">{currentProduct.name}</h1>
 
-        <div class="game-meta">
+        <div class="product-meta">
           <div class="developer">
             <span class="label">Разработчик:</span>
-            {currentGame.developer}
+            {currentProduct.developer}
           </div>
           <div class="publisher">
             <span class="label">Издатель:</span>
-            {currentGame.publisher}
+            {currentProduct.publisher}
           </div>
           <div class="release-date">
             <span class="label">Дата выхода:</span>
-            {formatDate(currentGame.releaseDate)}
+            {formatDate(currentProduct.releaseDate)}
           </div>
         </div>
 
-        {/* Блок с рейтингом */}
         {
-          currentGame.ratings.score > 0 && (
-            <div class="game-rating">
-              <div class="rating-score">{currentGame.ratings.score}%</div>
+          currentProduct.ratings.score > 0 && (
+            <div class="product-rating">
+              <div class="rating-score">{currentProduct.ratings.score}%</div>
               <div class="rating-count">
-                {currentGame.ratings.totalPositive.toLocaleString()}{" "}
+                {currentProduct.ratings.totalPositive.toLocaleString()}{" "}
                 положительных
               </div>
             </div>
           )
         }
 
-        {/* Цена и покупка */}
-        <div class="game-purchase">
+        <div class="product-purchase">
           {
-            currentGame.price.current === 0 ? (
-              <div class="free-game">
-                <span class="free-badge">Бесплатная игра</span>
+            currentProduct.price.current === 0 ? (
+              <div class="free-product">
+                <span class="free-badge">Бесплатный продукт</span>
                 <Button>Играть</Button>
               </div>
             ) : (
-              <div class="paid-game">
+              <div class="paid-product">
                 {hasDiscount && (
                   <div class="discount-block">
                     <span class="discount-badge">-{discountPercent}%</span>
@@ -132,57 +126,54 @@ const currentGame = game;
           }
         </div>
 
-        {/* Жанры */}
-        <div class="game-genres">
+        <div class="product-genres">
           <h3>Жанры:</h3>
           <div class="genres-list">
             {
-              currentGame.genres.map((genre) => (
-                <GameTag size="medium">{genre}</GameTag>
+              currentProduct.genres.map((genre) => (
+                <ProductTag size="medium">{genre}</ProductTag>
               ))
             }
           </div>
         </div>
 
-        {/* Платформы */}
-        <div class="game-platforms">
+        <div class="product-platforms">
           <h3>Платформы:</h3>
           <div class="platforms-list">
-            {currentGame.platforms.includes("windows") && <WinOsLogo />}
+            {currentProduct.platforms.includes("windows") && <WinOsLogo />}
             {
-              currentGame.platforms.includes("mac") && (
+              currentProduct.platforms.includes("mac") && (
                 <span class="platform">macOS</span>
               )
             }
             {
-              currentGame.platforms.includes("steamos") && (
+              currentProduct.platforms.includes("steamos") && (
                 <span class="platform">SteamOS</span>
               )
             }
             {
-              currentGame.platforms.includes("playstation") && (
+              currentProduct.platforms.includes("playstation") && (
                 <span class="platform">PlayStation</span>
               )
             }
             {
-              currentGame.platforms.includes("xbox") && (
+              currentProduct.platforms.includes("xbox") && (
                 <span class="platform">Xbox</span>
               )
             }
           </div>
         </div>
 
-        {/* Особенности */}
         {
-          Object.entries(currentGame.features).some(([_, value]) => value) && (
-            <div class="game-features">
+          Object.entries(currentProduct.features).some(([_, value]) => value) && (
+            <div class="product-features">
               <h3>Особенности:</h3>
               <ul class="features-list">
-                {currentGame.features.singlePlayer && <li>Одиночная игра</li>}
-                {currentGame.features.multiplayer && <li>Мультиплеер</li>}
-                {currentGame.features.coop && <li>Кооператив</li>}
-                {currentGame.features.pvp && <li>PvP</li>}
-                {currentGame.features.crossPlatform && <li>Кросс-платформа</li>}
+                {currentProduct.features.singlePlayer && <li>Одиночная игра</li>}
+                {currentProduct.features.multiplayer && <li>Мультиплеер</li>}
+                {currentProduct.features.coop && <li>Кооператив</li>}
+                {currentProduct.features.pvp && <li>PvP</li>}
+                {currentProduct.features.crossPlatform && <li>Кросс-платформа</li>}
               </ul>
             </div>
           )
@@ -190,21 +181,19 @@ const currentGame = game;
       </div>
     </div>
 
-    {/* Описание игры */}
-    <div class="game-description-section">
+    <div class="product-description-section">
       <h2>Описание</h2>
-      <p class="game-description-full">{currentGame.description.full}</p>
+      <p class="product-description-full">{currentProduct.description.full}</p>
     </div>
 
-    {/* Галерея скриншотов */}
     {
-      currentGame.screenshots.some((s) => s) && (
-        <div class="game-screenshots">
+      currentProduct.screenshots.some((s) => s) && (
+        <div class="product-screenshots">
           <h2>Скриншоты</h2>
           <div class="screenshots-grid">
-            {currentGame.screenshots.filter(Boolean).map((screenshot) => (
+            {currentProduct.screenshots.filter(Boolean).map((screenshot) => (
               <div class="screenshot-item">
-                <img src={screenshot} alt={`${currentGame.name} скриншот`} loading="lazy"/>
+                <img src={screenshot} alt={`${currentProduct.name} скриншот`} loading="lazy"/>
               </div>
             ))}
           </div>
@@ -212,9 +201,8 @@ const currentGame = game;
       )
     }
 
-    {/* Ссылка на Steam */}
     <div class="steam-link">
-      <a href={currentGame.steam.url} target="_blank" rel="noopener noreferrer">
+      <a href={currentProduct.steam.url} target="_blank" rel="noopener noreferrer">
         <SteamLogo /> Смотреть в Steam
       </a>
     </div>
@@ -222,33 +210,33 @@ const currentGame = game;
 </AppLayout>
 
 <style>
-  .game-page {
+  .product-page {
     max-width: 1200px;
     margin: 0 auto;
     padding: 20px;
   }
 
-  .game-nav {
+  .product-nav {
     margin-bottom: 30px;
   }
 
   .back-link {
-    color: var(--steam-color-text-secondary);
+    color: var(--app-color-text-secondary);
     text-decoration: none;
 
     &:hover {
-      color: var(--steam-color-primary);
+      color: var(--app-color-primary);
     }
   }
 
-  .game-container {
+  .product-container {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 40px;
     margin-bottom: 40px;
   }
 
-  .game-main-image {
+  .product-main-image {
     img {
       width: 100%;
       border-radius: 8px;
@@ -256,24 +244,24 @@ const currentGame = game;
     }
   }
 
-  .game-info {
-    background: var(--steam-color-bg-surface-10);
+  .product-info {
+    background: var(--app-color-bg-surface-10);
     padding: 30px;
     border-radius: 8px;
   }
 
-  .game-title {
+  .product-title {
     margin-bottom: 20px;
-    color: var(--steam-color-text-primary);
+    color: var(--app-color-text-primary);
   }
 
-  .game-meta {
+  .product-meta {
     margin-bottom: 25px;
-    color: var(--steam-color-text-secondary);
+    color: var(--app-color-text-secondary);
     font-size: 0.95rem;
 
     .label {
-      color: var(--steam-color-text-muted);
+      color: var(--app-color-text-muted);
       margin-right: 5px;
     }
 
@@ -282,13 +270,13 @@ const currentGame = game;
     }
   }
 
-  .game-rating {
+  .product-rating {
     display: flex;
     align-items: center;
     gap: 15px;
     margin-bottom: 25px;
     padding: 15px;
-    background: var(--steam-color-bg-highlight);
+    background: var(--app-color-bg-highlight);
     border-radius: 6px;
 
     .rating-score {
@@ -298,30 +286,30 @@ const currentGame = game;
     }
 
     .rating-count {
-      color: var(--steam-color-text-secondary);
+      color: var(--app-color-text-secondary);
     }
   }
 
-  .game-purchase {
+  .product-purchase {
     margin-bottom: 30px;
     padding: 20px;
-    background: var(--steam-color-bg-highlight);
+    background: var(--app-color-bg-highlight);
     border-radius: 6px;
 
-    .free-game {
+    .free-product {
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
 
     .free-badge {
-      background: var(--steam-color-accent-success);
+      background: var(--app-color-accent-success);
       padding: 5px 10px;
       border-radius: 3px;
       font-weight: bold;
     }
 
-    .paid-game {
+    .paid-product {
       .discount-block {
         display: flex;
         align-items: center;
@@ -330,7 +318,7 @@ const currentGame = game;
       }
 
       .discount-badge {
-        background: var(--steam-color-accent-success);
+        background: var(--app-color-accent-success);
         padding: 5px 10px;
         border-radius: 3px;
         font-weight: bold;
@@ -338,7 +326,7 @@ const currentGame = game;
 
       .old-price {
         text-decoration: line-through;
-        color: var(--steam-color-text-muted);
+        color: var(--app-color-text-muted);
       }
 
       .price-block {
@@ -352,20 +340,20 @@ const currentGame = game;
         font-weight: bold;
 
         &.with-discount {
-          color: var(--steam-color-accent-success);
+          color: var(--app-color-accent-success);
         }
       }
     }
   }
 
-  .game-genres,
-  .game-platforms,
-  .game-features {
+  .product-genres,
+  .product-platforms,
+  .product-features {
     margin-bottom: 25px;
 
     h3 {
       font-size: 1rem;
-      color: var(--steam-color-text-muted);
+      color: var(--app-color-text-muted);
       margin-bottom: 10px;
     }
   }
@@ -390,14 +378,14 @@ const currentGame = game;
     gap: 10px;
 
     li {
-      background: var(--steam-color-bg-surface-10);
+      background: var(--app-color-bg-surface-10);
       padding: 5px 12px;
       border-radius: 3px;
       font-size: 0.9rem;
     }
   }
 
-  .game-description-section {
+  .product-description-section {
     margin-bottom: 40px;
 
     h2 {
@@ -406,13 +394,13 @@ const currentGame = game;
     }
   }
 
-  .game-description-full {
+  .product-description-full {
     line-height: 1.7;
-    color: var(--steam-color-text-primary);
+    color: var(--app-color-text-primary);
     white-space: pre-line;
   }
 
-  .game-screenshots {
+  .product-screenshots {
     margin-bottom: 40px;
 
     h2 {
@@ -443,7 +431,7 @@ const currentGame = game;
     }
   }
 
-  .game-requirements {
+  .product-requirements {
     margin-bottom: 40px;
 
     h2 {
@@ -459,13 +447,13 @@ const currentGame = game;
 
   .requirements-min,
   .requirements-rec {
-    background: var(--steam-color-bg-surface-10);
+    background: var(--app-color-bg-surface-10);
     padding: 20px;
     border-radius: 6px;
 
     h3 {
       margin-bottom: 15px;
-      color: var(--steam-color-text-muted);
+      color: var(--app-color-text-muted);
     }
 
     ul {
@@ -488,15 +476,15 @@ const currentGame = game;
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      background: var(--steam-color-bg-surface-10);
+      background: var(--app-color-bg-surface-10);
       padding: 15px 30px;
       border-radius: 6px;
       text-decoration: none;
-      color: var(--steam-color-text-primary);
+      color: var(--app-color-text-primary);
       transition: background 0.2s;
 
       &:hover {
-        background: var(--steam-color-bg-highlight);
+        background: var(--app-color-bg-highlight);
       }
 
       svg {
@@ -507,7 +495,7 @@ const currentGame = game;
   }
 
   @media (max-width: 768px) {
-    .game-container {
+    .product-container {
       grid-template-columns: 1fr;
     }
 

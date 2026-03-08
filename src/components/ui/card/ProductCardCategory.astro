@@ -11,7 +11,7 @@ const { title, href, bgImageSrc, bgColor } = Astro.props;
 
 <a
   {href}
-  class="app-game-category"
+  class="app-product-category"
   style={`--_bg-image: url(${bgImageSrc}); --_bg-color: ${bgColor};`}
 >
   <span>{title}</span>
@@ -24,7 +24,7 @@ const { title, href, bgImageSrc, bgColor } = Astro.props;
     initial-value: 10%;
   }
 
-  .app-game-category {
+  .app-product-category {
     display: flex;
     align-items: center;
     justify-content: center;

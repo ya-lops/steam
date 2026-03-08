@@ -16,7 +16,7 @@ const { page } = Astro.props;
 ---
 
 <section
-  class="app-header flex items-center gap-12 py-4 px-6 bg-(--steam-color-bg-surface-10)"
+  class="app-header flex items-center gap-12 py-4 px-6 bg-(--app-color-bg-surface-10)"
   data-page={page}
 >
   <SteamLogo />
@@ -28,7 +28,7 @@ const { page } = Astro.props;
           <li>
             <a
               class="typo-heading-small uppercase"
-              class:list={page === item.id && "text-(--steam-color-primary)"}
+              class:list={page === item.id && "text-(--app-color-primary)"}
               href={item.href}
             >
               {item.label}
