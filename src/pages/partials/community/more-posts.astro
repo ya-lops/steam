@@ -1,0 +1,99 @@
+---
+// Серверный партиал подгрузки публикаций сообщества через HTMX (Infinite Scroll)
+export const partial = true;
+
+import HeartWishIcon from "@icons/heart.svg";
+import ChatIcon from "@icons/chat.svg";
+
+const additionalPosts = [
+  {
+    author: "NightCityRebel",
+    avatar: "https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/header.jpg",
+    game: "Cyberpunk 2077",
+    image: "https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/ss_87ea283ed7a2be783ffad38448ec6291a134ae5c.1920x1080.jpg",
+    caption: "Атмосфера Догтауна под дождем не сравнится ни с чем.",
+    likes: 830,
+    comments: 39,
+  },
+  {
+    author: "TarnishedOne",
+    avatar: "https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/header.jpg",
+    game: "ELDEN RING",
+    image: "https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/ss_37bc11e2f41851aa94c9ff8154e16d4c6d7d6f51.1920x1080.jpg",
+    caption: "Новый билд через силу и веру в действии. Боссы плавятся!",
+    likes: 1290,
+    comments: 74,
+  },
+];
+---
+
+{
+  additionalPosts.map((post) => (
+    <div
+      class="p-6 bg-(--app-color-bg-highlight) border border-white/5 shadow-xl flex flex-col gap-4 animate-fade-in-up"
+      x-data={`{ liked: false, likes: ${post.likes} }`}
+    >
+      <!-- Автор публикации -->
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <img
+            src={post.avatar}
+            alt={post.author}
+            class="w-10 h-10 object-cover border border-white/5 shrink-0"
+            loading="lazy"
+          />
+          <div>
+            <div class="text-sm font-bold text-white">{post.author}</div>
+            <div class="text-xs text-sky-400">играет в {post.game}</div>
+          </div>
+        </div>
+
+        <span class="text-xs text-gray-400">5 ч. назад</span>
+      </div>
+
+      <!-- Скриншот -->
+      <div class="overflow-hidden relative shadow-lg bg-black aspect-video border border-white/5">
+        <img
+          src={post.image}
+          alt={post.caption}
+          class="w-full h-full object-cover"
+          loading="lazy"
+        />
+      </div>
+
+      <p class="text-sm text-gray-300 leading-relaxed">{post.caption}</p>
+
+      <!-- Кнопки лайков и комментариев на Alpine.js -->
+      <div class="flex items-center justify-between pt-3 border-t border-white/5 text-xs text-gray-400">
+        <div class="flex items-center gap-5">
+          <button
+            type="button"
+            class="flex items-center gap-2 hover:text-red-400 transition-colors cursor-pointer"
+            :class="liked ? 'text-red-400 font-bold' : 'text-gray-300'"
+            @click="liked = !liked; likes = liked ? likes + 1 : likes - 1; if(window.SteamStore) window.SteamStore.showToast(liked ? 'Вы оценили скриншот!' : 'Оценка отменена', 'info')"
+          >
+            <span class="text-red-400">
+              <HeartWishIcon class="w-4 h-4" />
+            </span>
+            <span class="like-count font-bold" x-text="likes.toLocaleString()">
+              {post.likes}
+            </span>
+          </button>
+
+          <div class="flex items-center gap-2">
+            <ChatIcon class="w-4 h-4" />
+            <span>{post.comments} комментариев</span>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          class="hover:text-white transition-colors cursor-pointer"
+          @click="if(window.SteamStore) window.SteamStore.showToast('Ссылка скопирована в буфер', 'info')"
+        >
+          Поделиться
+        </button>
+      </div>
+    </div>
+  ))
+}

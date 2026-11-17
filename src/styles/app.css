@@ -1,14 +1,317 @@
 @layer app {
+  /* Прямые углы без скруглений для всего интерфейса в классическом стиле Steam */
+  *,
+  *::before,
+  *::after {
+    border-radius: 0 !important;
+  }
+
   body {
     display: grid;
     grid-template-rows: auto 1fr auto;
     min-height: 100dvh;
     background: var(--app-color-bg-surface-0);
     color: var(--app-color-text-primary);
-    @apply typo-body-medium;
+    font-family:
+      -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+      Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
   }
 
   main {
-    @apply pb-40;
+    padding-bottom: 50px;
+  }
+
+  /* Плавная прокрутка */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Четкая индикация фокуса для доступности */
+  *:focus-visible {
+    outline: 2px solid var(--app-color-primary);
+    outline-offset: 1px;
+  }
+
+  /* Карточка Steam с тонкими, ненавязчивыми рамками и плавным парением */
+  .steam-card {
+    background: var(--app-color-bg-highlight);
+    border: 1px solid var(--app-border-subtle);
+    transition:
+      transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
+      border-color 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+
+  .steam-card:hover {
+    border-color: var(--app-border-hover);
+    transform: translateY(-3px);
+    box-shadow:
+      0 12px 28px rgba(0, 0, 0, 0.5),
+      0 0 16px rgba(102, 192, 244, 0.05);
+  }
+
+  /* Кнопки Steam с прямыми углами и тактильным откликом при нажатии */
+  .steam-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 18px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    background: var(--app-color-secondary);
+    color: #ffffff;
+    transition:
+      background 0.2s cubic-bezier(0.2, 0.8, 0.2, 1),
+      border-color 0.2s ease,
+      transform 0.15s ease,
+      box-shadow 0.2s ease;
+  }
+
+  .steam-btn:hover {
+    background: var(--app-color-secondary-hover);
+    border-color: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  }
+
+  .steam-btn:active {
+    transform: scale(0.97);
+  }
+
+  /* Зеленая кнопка покупки / запуска игры с приглушенной границей */
+  .steam-btn-success {
+    background: linear-gradient(90deg, #75b022 0%, #588a1b 100%);
+    border: 1px solid rgba(0, 0, 0, 0.25);
+    color: #ffffff;
+    font-weight: 700;
+    transition:
+      background 0.2s cubic-bezier(0.2, 0.8, 0.2, 1),
+      border-color 0.2s ease,
+      box-shadow 0.25s ease,
+      transform 0.15s ease;
+  }
+
+  .steam-btn-success:hover {
+    background: linear-gradient(90deg, #8ed028 0%, #68a320 100%);
+    border-color: rgba(0, 0, 0, 0.35);
+    box-shadow: 0 4px 14px rgba(117, 176, 34, 0.25);
+  }
+
+  .steam-btn-success:active {
+    transform: scale(0.97);
+  }
+
+  /* Планка скидки в оригинальном стиле Steam без лишней рамки */
+  .steam-discount-badge {
+    background: #4c6b22;
+    color: #a4d007;
+    font-weight: 800;
+    font-size: 13px;
+    padding: 2px 7px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .steam-discount-badge:hover {
+    transform: scale(1.05);
+  }
+
+  /* Анимация пульсации сердечка при добавлении в вишлист */
+  @keyframes heartBeat {
+    0% {
+      transform: scale(1);
+    }
+    30% {
+      transform: scale(1.35);
+    }
+    50% {
+      transform: scale(0.95);
+    }
+    70% {
+      transform: scale(1.15);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  .is-wishlisted svg,
+  button[data-steam-action="toggle-wishlist"].is-wishlisted svg {
+    color: #f87171 !important;
+    animation: heartBeat 0.4s ease-out;
+  }
+
+  /* Анимации плавного появления */
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-fade-in-up {
+    animation: fadeInUp 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  }
+
+  @keyframes slideInRight {
+    from {
+      opacity: 0;
+      transform: translateX(14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  .animate-slide-in {
+    animation: slideInRight 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  }
+
+  /* Скелетонные заглушки со стильным шиммер-эффектом для серверных островов */
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+
+  .steam-skeleton {
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.02) 25%,
+      rgba(255, 255, 255, 0.06) 50%,
+      rgba(255, 255, 255, 0.02) 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.6s infinite linear;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+  }
+
+  /* Всплывающие уведомления (Steam Toasts) с прямыми углами и плавной анимацией вылета */
+  @keyframes toastSlideIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px) scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  .steam-toast-container {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    pointer-events: none;
+    max-width: 360px;
+  }
+
+  .steam-toast {
+    pointer-events: auto;
+    background: #19222d;
+    border: 1px solid rgba(102, 192, 244, 0.15);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    animation: toastSlideIn 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .toast-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 14px;
+  }
+
+  .toast-icon {
+    flex-shrink: 0;
+    color: var(--app-color-primary);
+    margin-top: 2px;
+  }
+
+  .toast-content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .toast-title {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--app-color-primary);
+    margin-bottom: 2px;
+  }
+
+  .toast-message {
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--app-color-text-primary);
+  }
+
+  .toast-close {
+    background: none;
+    border: none;
+    color: var(--app-color-text-secondary);
+    font-size: 16px;
+    cursor: pointer;
+    padding: 2px 4px;
+  }
+
+  .toast-close:hover {
+    color: #ffffff;
+  }
+
+  .toast-bar {
+    height: 2px;
+    background: var(--app-color-primary);
+    width: 100%;
+    animation: toastProgress 3.6s linear forwards;
+  }
+
+  @keyframes toastProgress {
+    from {
+      width: 100%;
+    }
+    to {
+      width: 0%;
+    }
+  }
+
+  /* Кастомная полоса прокрутки Steam */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #10151c;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #283747;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3b5066;
   }
 }

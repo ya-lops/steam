@@ -1,42 +1,42 @@
 ---
+// Страница отдельной игры магазина Steam (Product Details)
 import AppLayout from "@/layouts/AppLayout.astro";
-import Button from "@/components/ui/Button.astro";
 import ProductTag from "@/components/ui/ProductTag.astro";
-
 import WinOsLogo from "@icons/win-os-icon.svg";
 import SteamLogo from "@icons/steam-logo.svg";
+import HeartWishIcon from "@icons/heart.svg";
+import ExpandIcon from "@icons/expand.svg";
+import CloseIcon from "@icons/close.svg";
+import { getAllGames } from "@/lib/games";
 
-// Импортируем данные игр
-import gamesData from "../../data/games.json";
-
-// Функция для статической генерации всех страниц продуктов
+// Генерация статических путей для всех 20 игр из коллекции контента
 export async function getStaticPaths() {
+  const gamesData = await getAllGames();
   return gamesData.map((product) => ({
     params: { product: product.id.toString() },
     props: { product },
   }));
 }
 
-// Получаем пропсы из getStaticPaths
 const { product } = Astro.props;
 
-// Курс доллара
+// Курс конвертации доллара в рубли
 const USD_TO_RUB = 80;
 
 // Форматирование цены
 const formatPrice = (priceInUSD: number) => {
   if (priceInUSD === 0) return "Бесплатно";
   const priceInRub = priceInUSD * USD_TO_RUB;
-  return priceInRub.toFixed(1) + " ₽";
+  return priceInRub.toFixed(0) + " ₽";
 };
 
-// Проверка скидки
+// Проверка наличия скидки
 const hasDiscount = product.price.discount && product.price.discount > 0;
 const oldPrice = hasDiscount ? formatPrice(product.price.base) : null;
 const newPrice = formatPrice(product.price.current);
 const discountPercent = hasDiscount ? product.price.discount : null;
 
-// Форматирование даты
+// Форматирование даты выхода
 const formatDate = (dateString: string) => {
   return new Date(dateString).toLocaleDateString("ru-RU", {
     year: "numeric",
@@ -46,461 +46,350 @@ const formatDate = (dateString: string) => {
 };
 
 const currentProduct = product;
+const serializedScreenshots = JSON.stringify(
+  currentProduct.screenshots.filter(Boolean),
+);
 ---
 
 <AppLayout title={`${currentProduct.name} — Steam :RE`} page="store">
-  <main class="product-page">
-    <div class="product-nav">
-      <a href="/" class="back-link">← Вернуться в магазин</a>
-    </div>
+  <main
+    class="product-page py-8 px-4 max-w-6xl mx-auto animate-fade-in-up"
+    x-data={`{
+      activeImg: '${currentProduct.images.header}',
+      lightboxImg: '',
+      openLightbox(src) {
+        this.lightboxImg = src;
+        this.$refs.dialog.showModal();
+      },
+      closeLightbox() {
+        this.$refs.dialog.close();
+      }
+    }`}
+  >
+    <!-- Хлебные крошки навигации -->
+    <nav class="flex items-center gap-2 text-sm text-gray-400 mb-6">
+      <a href="/store" class="hover:text-white transition-colors">
+        Магазин
+      </a>
+      <span>›</span>
+      <a href="/store/browse" class="hover:text-white transition-colors">
+        Каталог
+      </a>
+      <span>›</span>
+      <a
+        href={`/store/browse?genre=${encodeURIComponent(currentProduct.genres[0])}`}
+        class="hover:text-white transition-colors"
+      >
+        {currentProduct.genres[0]}
+      </a>
+      <span>›</span>
+      <span class="text-white font-bold truncate">{currentProduct.name}</span>
+    </nav>
 
-    <div class="product-container">
-      <div class="product-main-image">
-        <img
-          src={currentProduct.images.header}
-          alt={currentProduct.name}
-          class="main-header"
-          fetchpriority="high"
-          loading="eager"
-        />
+    <!-- Верхний блок: Постер и мета-данные -->
+    <div class="grid grid-cols-1 lg:grid-cols-[1fr_400px] gap-8 mb-10">
+      <!-- Большое изображение и миниатюры с Alpine.js -->
+      <div class="flex flex-col gap-3">
+        <div class="grid grid-cols-1 grid-rows-1 overflow-hidden shadow-2xl bg-black/60 aspect-video border border-white/5 group">
+          <img
+            id="main-product-img"
+            :src="activeImg"
+            src={currentProduct.images.header}
+            alt={currentProduct.name}
+            class="col-start-1 row-start-1 w-full h-full object-cover transition-transform duration-500 group-hover:scale-102"
+            fetchpriority="high"
+          />
+          {hasDiscount && (
+            <div class="col-start-1 row-start-1 self-start justify-self-start m-3 pointer-events-none">
+              <span class="steam-discount-badge text-sm shadow-lg">
+                -{discountPercent}%
+              </span>
+            </div>
+          )}
+        </div>
+
+        <!-- 4 миниатюры скриншотов с реактивным переключением через Alpine.js -->
+        <div class="grid grid-cols-4 gap-2">
+          {currentProduct.screenshots.slice(0, 4).map((shot) => (
+            <div
+              class="aspect-video overflow-hidden cursor-pointer border border-white/5 hover:border-sky-400/40 transition-all duration-200 hover:scale-102 opacity-90 hover:opacity-100 bg-black/50"
+              @click={`activeImg = '${shot}'`}
+            >
+              <img
+                src={shot}
+                alt="thumb"
+                class="w-full h-full object-cover"
+                loading="lazy"
+              />
+            </div>
+          ))}
+        </div>
       </div>
 
-      <div class="product-info">
-        <h1 class="product-title typo-heading-xxlarge">{currentProduct.name}</h1>
+      <!-- Правая панель информации об игре -->
+      <div class="p-6 bg-(--app-color-bg-highlight) border border-white/5 shadow-xl flex flex-col justify-between">
+        <div>
+          <h1 class="text-3xl font-extrabold text-white mb-3 leading-tight">
+            {currentProduct.name}
+          </h1>
 
-        <div class="product-meta">
-          <div class="developer">
-            <span class="label">Разработчик:</span>
-            {currentProduct.developer}
-          </div>
-          <div class="publisher">
-            <span class="label">Издатель:</span>
-            {currentProduct.publisher}
-          </div>
-          <div class="release-date">
-            <span class="label">Дата выхода:</span>
-            {formatDate(currentProduct.releaseDate)}
-          </div>
-        </div>
+          <p class="text-sm text-gray-300 leading-relaxed mb-5">
+            {currentProduct.description.short ||
+              currentProduct.description.full}
+          </p>
 
-        {
-          currentProduct.ratings.score > 0 && (
-            <div class="product-rating">
-              <div class="rating-score">{currentProduct.ratings.score}%</div>
-              <div class="rating-count">
-                {currentProduct.ratings.totalPositive.toLocaleString()}{" "}
-                положительных
+          <!-- Отзывы пользователей -->
+          <div class="p-3.5 bg-white/[0.03] border border-white/5 mb-5 flex items-center justify-between">
+            <div>
+              <div class="text-xs text-gray-400 font-semibold uppercase">
+                Все отзывы:
+              </div>
+              <div class="text-sm font-bold text-sky-400 mt-0.5">
+                Очень положительные ({currentProduct.ratings.score}%)
               </div>
             </div>
-          )
-        }
-
-        <div class="product-purchase">
-          {
-            currentProduct.price.current === 0 ? (
-              <div class="free-product">
-                <span class="free-badge">Бесплатный продукт</span>
-                <Button>Играть</Button>
-              </div>
-            ) : (
-              <div class="paid-product">
-                {hasDiscount && (
-                  <div class="discount-block">
-                    <span class="discount-badge">-{discountPercent}%</span>
-                    <span class="old-price">{oldPrice}</span>
-                  </div>
-                )}
-                <div class="price-block">
-                  <span
-                    class="current-price"
-                    class:list={hasDiscount && "with-discount"}
-                  >
-                    {newPrice}
-                  </span>
-                  <Button variant={hasDiscount ? "success" : "primary"}>
-                    Купить
-                  </Button>
-                </div>
-              </div>
-            )
-          }
-        </div>
-
-        <div class="product-genres">
-          <h3>Жанры:</h3>
-          <div class="genres-list">
-            {
-              currentProduct.genres.map((genre) => (
-                <ProductTag size="medium">{genre}</ProductTag>
-              ))
-            }
-          </div>
-        </div>
-
-        <div class="product-platforms">
-          <h3>Платформы:</h3>
-          <div class="platforms-list">
-            {currentProduct.platforms.includes("windows") && <WinOsLogo />}
-            {
-              currentProduct.platforms.includes("mac") && (
-                <span class="platform">macOS</span>
-              )
-            }
-            {
-              currentProduct.platforms.includes("steamos") && (
-                <span class="platform">SteamOS</span>
-              )
-            }
-            {
-              currentProduct.platforms.includes("playstation") && (
-                <span class="platform">PlayStation</span>
-              )
-            }
-            {
-              currentProduct.platforms.includes("xbox") && (
-                <span class="platform">Xbox</span>
-              )
-            }
-          </div>
-        </div>
-
-        {
-          Object.entries(currentProduct.features).some(([_, value]) => value) && (
-            <div class="product-features">
-              <h3>Особенности:</h3>
-              <ul class="features-list">
-                {currentProduct.features.singlePlayer && <li>Одиночная игра</li>}
-                {currentProduct.features.multiplayer && <li>Мультиплеер</li>}
-                {currentProduct.features.coop && <li>Кооператив</li>}
-                {currentProduct.features.pvp && <li>PvP</li>}
-                {currentProduct.features.crossPlatform && <li>Кросс-платформа</li>}
-              </ul>
+            <div class="text-right text-xs text-gray-400 font-medium">
+              {currentProduct.ratings.totalPositive.toLocaleString()} обзоров
             </div>
-          )
-        }
+          </div>
+
+          <!-- Разработчик и дата -->
+          <div class="space-y-2.5 text-xs text-gray-300 mb-5">
+            <div class="flex justify-between">
+              <span class="text-gray-400">Дата выхода:</span>
+              <span class="text-white font-semibold">
+                {formatDate(currentProduct.releaseDate)}
+              </span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-gray-400">Разработчик:</span>
+              <span class="text-sky-400 font-semibold">
+                {currentProduct.developer}
+              </span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-gray-400">Издатель:</span>
+              <span class="text-white font-semibold">
+                {currentProduct.publisher}
+              </span>
+            </div>
+          </div>
+
+          <!-- Метки с рабочими ссылками -->
+          <div class="mb-5">
+            <div class="text-xs text-gray-400 mb-2 font-semibold uppercase">
+              Популярные метки:
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              {currentProduct.genres.map((g) => (
+                <ProductTag size="small" href={`/store/browse?genre=${encodeURIComponent(g)}`}>
+                  {g}
+                </ProductTag>
+              ))}
+            </div>
+          </div>
+
+          <!-- Платформы -->
+          <div class="flex items-center gap-2 text-xs text-gray-400 pt-3 border-t border-white/5">
+            <span>Платформы:</span>
+            <WinOsLogo class="w-4 h-4 text-gray-300" />
+            {currentProduct.platforms.includes("mac") && (
+              <span class="bg-white/10 px-2 py-0.5 text-xs">macOS</span>
+            )}
+            {currentProduct.platforms.includes("steamos") && (
+              <span class="bg-white/10 px-2 py-0.5 text-xs">SteamOS</span>
+            )}
+          </div>
+        </div>
+
+        <!-- Кнопка списка желаемого -->
+        <div class="pt-5 border-t border-white/5 mt-5">
+          <button
+            type="button"
+            class="w-full py-2.5 bg-white/5 hover:bg-red-500/20 text-gray-300 hover:text-red-400 font-bold text-xs transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 border border-white/5 flex items-center justify-center gap-2 cursor-pointer"
+            data-steam-action="toggle-wishlist"
+            data-game-id={currentProduct.id}
+            data-game-name={currentProduct.name}
+          >
+            <HeartWishIcon class="w-4 h-4" />
+            <span>Добавить в список желаемого</span>
+          </button>
+        </div>
       </div>
     </div>
 
-    <div class="product-description-section">
-      <h2>Описание</h2>
-      <p class="product-description-full">{currentProduct.description.full}</p>
-    </div>
+    <!-- Баннер покупки игры -->
+    <div class="p-6 md:p-8 bg-(--app-color-bg-highlight) border border-white/5 shadow-2xl mb-12 flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div>
+        <h2 class="text-2xl font-extrabold text-white">
+          Купить {currentProduct.name}
+        </h2>
+        <div class="flex items-center gap-2 mt-1 text-xs text-gray-300">
+          <span class="inline-block w-2.5 h-2.5 bg-emerald-400"></span>
+          <span>Включает все обновления и синхронизацию со Steam Cloud</span>
+        </div>
+      </div>
 
-    {
-      currentProduct.screenshots.some((s) => s) && (
-        <div class="product-screenshots">
-          <h2>Скриншоты</h2>
-          <div class="screenshots-grid">
-            {currentProduct.screenshots.filter(Boolean).map((screenshot) => (
-              <div class="screenshot-item">
-                <img src={screenshot} alt={`${currentProduct.name} скриншот`} loading="lazy"/>
-              </div>
-            ))}
+      <div class="flex items-center gap-4 shrink-0">
+        <div class="text-right">
+          {hasDiscount && (
+            <div class="flex items-center gap-2 justify-end mb-1">
+              <span class="steam-discount-badge text-xs">
+                -{discountPercent}%
+              </span>
+              <span class="text-sm line-through text-gray-500">{oldPrice}</span>
+            </div>
+          )}
+          <div
+            class="text-2xl font-black"
+            class:list={[
+              hasDiscount ? "text-(--app-color-accent-success)" : "text-white",
+            ]}
+          >
+            {newPrice}
           </div>
         </div>
-      )
-    }
 
-    <div class="steam-link">
-      <a href={currentProduct.steam.url} target="_blank" rel="noopener noreferrer">
-        <SteamLogo /> Смотреть в Steam
+        <button
+          type="button"
+          class="px-8 py-3.5 font-black text-sm uppercase tracking-wider transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 shadow-lg cursor-pointer"
+          class:list={[
+            currentProduct.price.current === 0
+              ? "bg-(--app-color-accent-success) hover:bg-lime-400 text-black border border-black/20"
+              : hasDiscount
+                ? "bg-(--app-color-accent-success) hover:bg-lime-400 text-black border border-black/20"
+                : "bg-(--app-color-secondary) hover:bg-(--app-color-secondary-hover) text-white border border-white/5",
+          ]}
+          data-steam-action="add-to-cart"
+          data-game-id={currentProduct.id}
+          data-game-name={currentProduct.name}
+        >
+          {currentProduct.price.current === 0
+            ? "Играть бесплатно"
+            : hasDiscount
+              ? `Купить со скидкой`
+              : "В корзину"}
+        </button>
+      </div>
+    </div>
+
+    <!-- Полное описание и языки -->
+    <div class="grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-8 mb-12">
+      <div class="p-6 bg-(--app-color-bg-highlight) border border-white/5 shadow-xl">
+        <h2 class="text-xl font-bold text-white mb-4 pb-2 border-b border-white/5 uppercase tracking-wide">
+          Об этой игре
+        </h2>
+        <p class="text-sm text-gray-300 leading-relaxed whitespace-pre-line mb-6">
+          {currentProduct.description.full}
+        </p>
+
+        <h3 class="text-xs font-bold uppercase tracking-wider text-sky-400 mb-3">
+          Особенности игры:
+        </h3>
+        <div class="grid grid-cols-2 gap-2 text-xs text-gray-300">
+          <div class="p-2.5 bg-white/5 border border-white/5">
+            👤 Одиночная игра
+          </div>
+          <div class="p-2.5 bg-white/5 border border-white/5">
+            👥 Сетевой мультиплеер
+          </div>
+          <div class="p-2.5 bg-white/5 border border-white/5">
+            🏆 Достижения Steam
+          </div>
+          <div class="p-2.5 bg-white/5 border border-white/5">
+            ☁️ Steam Cloud
+          </div>
+        </div>
+      </div>
+
+      <div class="p-6 bg-(--app-color-bg-highlight) border border-white/5 shadow-xl flex flex-col gap-4">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-white pb-2 border-b border-white/5">
+          Поддержка языков
+        </h3>
+        <div class="space-y-2 text-xs">
+          <div class="flex justify-between py-1 border-b border-white/5 text-gray-400 font-bold">
+            <span>Язык</span>
+            <span>Интерфейс / Озвучка</span>
+          </div>
+          <div class="flex justify-between py-1 text-gray-200">
+            <span>Русский</span>
+            <span class="text-emerald-400 font-bold">Полная поддержка ✓</span>
+          </div>
+          <div class="flex justify-between py-1 text-gray-200">
+            <span>English</span>
+            <span class="text-emerald-400 font-bold">Full Audio ✓</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Галерея скриншотов с полноэкранным просмотром -->
+    <div class="mb-12">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-xl font-bold text-white uppercase tracking-wide">
+          Галерея скриншотов
+        </h2>
+        <span class="text-xs text-gray-400">
+          Нажмите на скриншот для полноэкранного просмотра
+        </span>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        {currentProduct.screenshots.filter(Boolean).map((screenshot) => (
+          <div
+            class="screenshot-card aspect-video overflow-hidden border border-white/5 shadow-md cursor-pointer group grid grid-cols-1 grid-rows-1 bg-black/50 transition-all duration-200 hover:-translate-y-1 hover:border-sky-400/40"
+            @click={`openLightbox('${screenshot}')`}
+          >
+            <img
+              src={screenshot}
+              alt="Screenshot"
+              class="col-start-1 row-start-1 w-full h-full object-cover transition-transform duration-300 group-hover:scale-102"
+              loading="lazy"
+            />
+            <div class="col-start-1 row-start-1 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white pointer-events-none">
+              <ExpandIcon class="w-6 h-6" />
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Ссылка на официальный Steam -->
+    <div class="text-center pt-8 border-t border-white/5">
+      <a
+        href={currentProduct.steam.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-3 px-6 py-3 bg-white/5 hover:bg-white/10 text-white font-bold text-xs transition-colors border border-white/5 shadow"
+      >
+        <SteamLogo class="w-5 h-5" />
+        <span>Смотреть официальную страницу в Steam</span>
       </a>
     </div>
+
+    <!-- Нативный HTML5 диалог для полноэкранного просмотра скриншотов (Lightbox) без absolute -->
+    <dialog
+      x-ref="dialog"
+      @click.self="closeLightbox()"
+      class="bg-transparent p-0 m-auto max-w-6xl w-full max-h-[90vh] overflow-hidden border-0 backdrop:bg-black/90 backdrop:backdrop-blur-sm"
+    >
+      <div class="flex flex-col items-end gap-2 p-4">
+        <button
+          type="button"
+          @click="closeLightbox()"
+          class="text-gray-300 hover:text-white px-3 py-1.5 bg-black/80 hover:bg-black border border-white/10 cursor-pointer flex items-center gap-2 text-xs font-semibold"
+          aria-label="Закрыть полноэкранный просмотр"
+        >
+          <CloseIcon class="w-4 h-4" />
+          <span>Закрыть (Esc)</span>
+        </button>
+
+        <img
+          :src="lightboxImg"
+          alt="Полноэкранный скриншот"
+          class="max-w-full max-h-[82vh] object-contain border border-white/10 shadow-2xl mx-auto"
+        />
+      </div>
+    </dialog>
   </main>
 </AppLayout>
-
-<style>
-  .product-page {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 20px;
-  }
-
-  .product-nav {
-    margin-bottom: 30px;
-  }
-
-  .back-link {
-    color: var(--app-color-text-secondary);
-    text-decoration: none;
-
-    &:hover {
-      color: var(--app-color-primary);
-    }
-  }
-
-  .product-container {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 40px;
-    margin-bottom: 40px;
-  }
-
-  .product-main-image {
-    img {
-      width: 100%;
-      border-radius: 8px;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
-    }
-  }
-
-  .product-info {
-    background: var(--app-color-bg-surface-10);
-    padding: 30px;
-    border-radius: 8px;
-  }
-
-  .product-title {
-    margin-bottom: 20px;
-    color: var(--app-color-text-primary);
-  }
-
-  .product-meta {
-    margin-bottom: 25px;
-    color: var(--app-color-text-secondary);
-    font-size: 0.95rem;
-
-    .label {
-      color: var(--app-color-text-muted);
-      margin-right: 5px;
-    }
-
-    > div {
-      margin-bottom: 8px;
-    }
-  }
-
-  .product-rating {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    margin-bottom: 25px;
-    padding: 15px;
-    background: var(--app-color-bg-highlight);
-    border-radius: 6px;
-
-    .rating-score {
-      font-size: 2rem;
-      font-weight: bold;
-      color: #66c0f4;
-    }
-
-    .rating-count {
-      color: var(--app-color-text-secondary);
-    }
-  }
-
-  .product-purchase {
-    margin-bottom: 30px;
-    padding: 20px;
-    background: var(--app-color-bg-highlight);
-    border-radius: 6px;
-
-    .free-product {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .free-badge {
-      background: var(--app-color-accent-success);
-      padding: 5px 10px;
-      border-radius: 3px;
-      font-weight: bold;
-    }
-
-    .paid-product {
-      .discount-block {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        margin-bottom: 10px;
-      }
-
-      .discount-badge {
-        background: var(--app-color-accent-success);
-        padding: 5px 10px;
-        border-radius: 3px;
-        font-weight: bold;
-      }
-
-      .old-price {
-        text-decoration: line-through;
-        color: var(--app-color-text-muted);
-      }
-
-      .price-block {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-      }
-
-      .current-price {
-        font-size: 1.5rem;
-        font-weight: bold;
-
-        &.with-discount {
-          color: var(--app-color-accent-success);
-        }
-      }
-    }
-  }
-
-  .product-genres,
-  .product-platforms,
-  .product-features {
-    margin-bottom: 25px;
-
-    h3 {
-      font-size: 1rem;
-      color: var(--app-color-text-muted);
-      margin-bottom: 10px;
-    }
-  }
-
-  .genres-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .platforms-list {
-    display: flex;
-    gap: 15px;
-    align-items: center;
-  }
-
-  .features-list {
-    list-style: none;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-
-    li {
-      background: var(--app-color-bg-surface-10);
-      padding: 5px 12px;
-      border-radius: 3px;
-      font-size: 0.9rem;
-    }
-  }
-
-  .product-description-section {
-    margin-bottom: 40px;
-
-    h2 {
-      margin-bottom: 15px;
-      font-size: 1.5rem;
-    }
-  }
-
-  .product-description-full {
-    line-height: 1.7;
-    color: var(--app-color-text-primary);
-    white-space: pre-line;
-  }
-
-  .product-screenshots {
-    margin-bottom: 40px;
-
-    h2 {
-      margin-bottom: 20px;
-    }
-  }
-
-  .screenshots-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 20px;
-  }
-
-  .screenshot-item {
-    border-radius: 6px;
-    overflow: hidden;
-    aspect-ratio: 16/9;
-
-    img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.3s;
-
-      &:hover {
-        transform: scale(1.05);
-      }
-    }
-  }
-
-  .product-requirements {
-    margin-bottom: 40px;
-
-    h2 {
-      margin-bottom: 20px;
-    }
-  }
-
-  .requirements-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 30px;
-  }
-
-  .requirements-min,
-  .requirements-rec {
-    background: var(--app-color-bg-surface-10);
-    padding: 20px;
-    border-radius: 6px;
-
-    h3 {
-      margin-bottom: 15px;
-      color: var(--app-color-text-muted);
-    }
-
-    ul {
-      list-style: none;
-      padding: 0;
-
-      li {
-        margin-bottom: 10px;
-        font-size: 0.95rem;
-        line-height: 1.5;
-      }
-    }
-  }
-
-  .steam-link {
-    text-align: center;
-    margin-top: 40px;
-
-    a {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      background: var(--app-color-bg-surface-10);
-      padding: 15px 30px;
-      border-radius: 6px;
-      text-decoration: none;
-      color: var(--app-color-text-primary);
-      transition: background 0.2s;
-
-      &:hover {
-        background: var(--app-color-bg-highlight);
-      }
-
-      svg {
-        width: 24px;
-        height: 24px;
-      }
-    }
-  }
-
-  @media (max-width: 768px) {
-    .product-container {
-      grid-template-columns: 1fr;
-    }
-
-    .requirements-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-</style>

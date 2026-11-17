@@ -1,27 +1,39 @@
 ---
+// Основной макет приложения (App Layout)
 import BaseHead from "@/components/app/BaseHead.astro";
 import AppHeader from "@/components/app/AppHeader.astro";
 import AppFooter from "@/components/app/AppFooter.astro";
 import TooltipSimple from "@/components/ui/TooltipSimple.astro";
 
 const {
-  title = "Steam :Re",
-  description = "Steam :Re description",
+  title = "Steam :RE",
+  description = "Демо-проект магазина и приложения Steam",
   page,
 } = Astro.props;
 ---
 
-<html lang="en">
+<html lang="ru">
   <head>
     <BaseHead title={title} description={description} />
   </head>
 
   <body>
+    <!-- Главная шапка сайта -->
     <AppHeader {page} />
+
+    <!-- Основное содержимое страницы -->
     <main>
       <slot />
       <TooltipSimple />
     </main>
+
+    <!-- Подвал сайта -->
     <AppFooter />
+
+    <!-- Контейнер для всплывающих уведомлений -->
+    <div id="steam-toast-container" class="steam-toast-container"></div>
+
+    <!-- Клиентский менеджер состояния магазина -->
+    <script src="../scripts/steamStore.js"></script>
   </body>
 </html>

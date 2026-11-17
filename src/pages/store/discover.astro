@@ -1,0 +1,273 @@
+---
+// Страница «Очередь открытий» (Steam Discovery Queue) на Alpine.js
+import AppLayout from "@/layouts/AppLayout.astro";
+import StoreHeader from "@/components/store/StoreHeader.astro";
+import Container from "@/components/ui/Container.astro";
+import HeartWishIcon from "@icons/heart.svg";
+import ArrowRightIcon from "@icons/arrow-right.svg";
+import { getAllGames } from "@/lib/games";
+
+// Получаем игры для очереди открытий из коллекции контента
+const allGames = await getAllGames();
+const queueGames = allGames.slice(0, 10);
+---
+
+<AppLayout title="Очередь открытий — Steam :RE" page="store">
+  <StoreHeader subpage="discover" />
+
+  <Container
+    class="py-10 max-w-5xl animate-fade-in-up"
+    x-data="{
+      current: 0,
+      total: 10,
+      next() {
+        this.current++;
+        window.scrollTo({ top: 120, behavior: 'smooth' });
+      },
+      restart() {
+        this.current = 0;
+      }
+    }"
+  >
+    <!-- Шапка очереди открытий и индикатор прогресса -->
+    <div class="mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-white/5">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <span class="inline-block w-2.5 h-2.5 bg-sky-400"></span>
+          <h1 class="text-2xl md:text-3xl font-extrabold text-white">
+            Ваша персональная очередь открытий
+          </h1>
+        </div>
+        <p class="text-sm text-gray-300 mt-1">
+          Исследуйте персональные рекомендации магазина Steam :RE. Просмотрев 10
+          игр, вы получаете коллекционную карточку!
+        </p>
+      </div>
+
+      <div class="flex flex-col items-end min-w-[220px]">
+        <div class="flex items-center justify-between w-full text-xs font-bold text-gray-300 mb-2">
+          <span>Прогресс очереди:</span>
+          <span
+            id="queue-step-text"
+            class="text-sky-400 font-bold"
+            x-text="(current < total ? current + 1 : total) + ' из ' + total"
+          >
+            1 из 10
+          </span>
+        </div>
+        <div class="w-full h-3 bg-black/60 border border-white/5 overflow-hidden">
+          <div
+            id="queue-progress-bar"
+            class="h-full bg-(--app-color-primary) transition-all duration-300"
+            :style="`width: ${Math.min(100, ((current + 1) / total) * 100)}%;`"
+          ></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Контейнер карточек очереди -->
+    <div id="discover-card-container" class="relative">
+      {
+        queueGames.map((game, index) => {
+          const USD_TO_RUB = 80;
+          const priceRub =
+            game.price.current === 0
+              ? "Бесплатно"
+              : (game.price.current * USD_TO_RUB).toFixed(0) + " ₽";
+          const oldPriceRub = game.price.discount
+            ? (game.price.base * USD_TO_RUB).toFixed(0) + " ₽"
+            : null;
+
+          return (
+            <div
+              class="discover-card p-6 md:p-8 bg-(--app-color-bg-highlight) border border-white/5 shadow-2xl transition-all duration-300"
+              x-show={`current === ${index}`}
+              x-cloak
+            >
+              <!-- Заголовок и цена -->
+              <div class="flex items-start justify-between gap-4 mb-6">
+                <div>
+                  <div class="flex items-center gap-2 mb-1.5">
+                    <span class="text-xs font-bold uppercase tracking-wider text-(--app-color-primary) bg-white/5 px-2.5 py-1 border border-white/5">
+                      Рекомендация на основе ваших игр
+                    </span>
+                    {game.price.discount && (
+                      <span class="steam-discount-badge text-xs">
+                        -{game.price.discount}%
+                      </span>
+                    )}
+                  </div>
+                  <h2 class="text-3xl font-extrabold text-white">{game.name}</h2>
+                </div>
+
+                <div class="text-right shrink-0">
+                  {oldPriceRub && (
+                    <div class="text-xs line-through text-gray-500">
+                      {oldPriceRub}
+                    </div>
+                  )}
+                  <div
+                    class="text-2xl font-extrabold text-white"
+                    class:list={[
+                      game.price.discount && "text-(--app-color-accent-success)",
+                    ]}
+                  >
+                    {priceRub}
+                  </div>
+                </div>
+              </div>
+
+              <!-- Медиа: главный постер и скриншоты -->
+              <div
+                class="grid grid-cols-1 lg:grid-cols-[1fr_280px] gap-6 mb-8"
+                x-data={`{ activeShot: '${game.images.header}' }`}
+              >
+                <div class="overflow-hidden relative shadow-lg bg-black/60 aspect-video border border-white/5">
+                  <img
+                    :src="activeShot"
+                    src={game.images.header}
+                    alt={game.name}
+                    class="w-full h-full object-cover transition-all duration-300"
+                  />
+                </div>
+
+                <div class="flex flex-col gap-2">
+                  <div class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">
+                    Скриншоты игры:
+                  </div>
+                  <div class="grid grid-cols-2 lg:grid-cols-1 gap-2">
+                    {game.screenshots.slice(0, 3).map((shot) => (
+                      <div
+                        class="aspect-video overflow-hidden cursor-pointer border border-white/5 hover:border-sky-400/40 transition-all duration-200 hover:scale-102 bg-black/40"
+                        @click={`activeShot = '${shot}'`}
+                      >
+                        <img
+                          src={shot}
+                          alt="preview"
+                          class="w-full h-full object-cover"
+                          loading="lazy"
+                        />
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <!-- Информация об отзывах и дате -->
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-6 p-4 bg-white/[0.03] border border-white/5 mb-6 text-sm">
+                <div>
+                  <div class="text-xs text-gray-400">Общие отзывы:</div>
+                  <div class="font-bold text-sky-300 mt-0.5">
+                    Очень положительные ({game.ratings.score}%)
+                  </div>
+                </div>
+
+                <div>
+                  <div class="text-xs text-gray-400">Дата выхода:</div>
+                  <div class="font-semibold text-white mt-0.5">
+                    {game.releaseDate}
+                  </div>
+                </div>
+
+                <div>
+                  <div class="text-xs text-gray-400">Разработчик:</div>
+                  <div class="font-semibold text-white mt-0.5">
+                    {game.developer}
+                  </div>
+                </div>
+              </div>
+
+              <div class="mb-8">
+                <div class="text-xs text-gray-400 mb-2">Метки и жанры:</div>
+                <div class="flex flex-wrap gap-2">
+                  {game.genres.map((g) => (
+                    <a
+                      href={`/store/browse?genre=${encodeURIComponent(g)}`}
+                      class="px-3 py-1 bg-white/5 hover:bg-white/10 border border-white/5 text-xs font-medium text-gray-200 hover:text-white transition-colors"
+                    >
+                      {g}
+                    </a>
+                  ))}
+                </div>
+              </div>
+
+              <!-- Панель кнопок действий -->
+              <div class="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-white/5">
+                <div class="flex items-center gap-3">
+                  <button
+                    type="button"
+                    class="px-4 py-2.5 bg-white/5 hover:bg-red-500/20 text-gray-300 hover:text-red-400 font-semibold text-xs transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 border border-white/5 flex items-center gap-2 cursor-pointer"
+                    data-steam-action="toggle-wishlist"
+                    data-game-id={game.id}
+                    data-game-name={game.name}
+                  >
+                    <HeartWishIcon class="w-4 h-4" />
+                    <span>В список желаемого</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="px-5 py-2.5 bg-(--app-color-secondary) hover:bg-(--app-color-secondary-hover) text-white font-bold text-xs transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 border border-white/10 cursor-pointer shadow"
+                    data-steam-action="add-to-cart"
+                    data-game-id={game.id}
+                    data-game-name={game.name}
+                  >
+                    В корзину
+                  </button>
+
+                  <a
+                    href={`/product/${game.id}`}
+                    class="px-4 py-2.5 bg-white/5 hover:bg-white/10 text-gray-300 hover:text-white font-semibold text-xs border border-white/5 transition-all duration-200 hover:-translate-y-0.5"
+                  >
+                    Страница игры
+                  </a>
+                </div>
+
+                <!-- Кнопка перехода к следующей игре -->
+                <button
+                  type="button"
+                  @click="next()"
+                  class="px-6 py-2.5 bg-(--app-color-primary) hover:bg-sky-400 text-black font-extrabold text-sm transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 border border-black/20 flex items-center gap-2 cursor-pointer shadow-md"
+                >
+                  <span>Следующая в очереди</span>
+                  <ArrowRightIcon class="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+          );
+        })
+      }
+
+      <!-- Финальное окно завершения очереди -->
+      <div
+        id="queue-complete-card"
+        class="p-12 text-center bg-(--app-color-bg-highlight) border border-white/5 shadow-2xl animate-fade-in-up"
+        x-show="current >= total"
+        x-cloak
+      >
+        <h2 class="text-3xl font-extrabold text-white mb-2">
+          Очередь открытий завершена!
+        </h2>
+        <p class="text-gray-300 max-w-md mx-auto mb-6 text-sm">
+          Вы просмотрели все 10 рекомендованных игр. Вы получили коллекционную
+          карточку весенней распродажи Steam :RE!
+        </p>
+        <div class="flex items-center justify-center gap-4">
+          <button
+            type="button"
+            @click="restart()"
+            class="px-6 py-3 bg-(--app-color-secondary) hover:bg-(--app-color-secondary-hover) text-white font-bold text-xs transition-colors border border-white/10 cursor-pointer"
+          >
+            Начать новую очередь
+          </button>
+          <a
+            href="/store/browse"
+            class="px-6 py-3 bg-white/10 hover:bg-white/15 text-white font-semibold text-xs border border-white/10 transition-colors"
+          >
+            Перейти в каталог
+          </a>
+        </div>
+      </div>
+    </div>
+  </Container>
+</AppLayout>

@@ -1,0 +1,19 @@
+---
+// Секция специальных предложений и скидок
+export const partial = true;
+
+import StoreSection from "@/components/store/StoreSection.astro";
+import ProductCard from "@/components/ui/card/ProductCard.astro";
+import { getSpecialOffers } from "@/lib/games";
+
+// Получаем игры со скидками из коллекции контента
+const specialGames = await getSpecialOffers();
+---
+
+<StoreSection title="Специальные предложения" href="/store/browse?filter=discount">
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+    {specialGames.map((game) => (
+      <ProductCard productId={game.id} />
+    ))}
+  </div>
+</StoreSection>

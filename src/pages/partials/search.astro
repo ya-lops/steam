@@ -1,0 +1,65 @@
+---
+// Серверный партиал живого поиска через HTMX (HTMX Live Search)
+export const partial = true;
+
+import { getAllGames } from "@/lib/games";
+
+const url = new URL(Astro.request.url);
+const query = (url.searchParams.get("q") || "").toLowerCase().trim();
+
+const allGames = await getAllGames();
+
+const results = query
+  ? allGames.filter(
+      (g) =>
+        g.name.toLowerCase().includes(query) ||
+        g.genres.some((genre) => genre.toLowerCase().includes(query)),
+    )
+  : [];
+---
+
+{
+  results.length === 0 ? (
+    <div class="p-4 text-center text-sm text-(--app-color-text-secondary)">
+      {query ? `Ничего не найдено по запросу «${query}»` : "Начните вводить название игры или жанр..."}
+    </div>
+  ) : (
+    results.slice(0, 6).map((game) => {
+      const priceText =
+        game.price.current === 0
+          ? "Бесплатно"
+          : `${(game.price.current * 80).toFixed(0)} ₽`;
+      return (
+        <a
+          href={`/product/${game.id}`}
+          class="flex items-center gap-3 p-2.5 hover:bg-white/5 transition-all duration-150 hover:translate-x-1 group text-decoration-none"
+        >
+          <img
+            src={game.images.header}
+            alt={game.name}
+            class="w-20 h-10 object-cover border border-white/5 shrink-0 transition-transform group-hover:scale-104"
+            loading="lazy"
+          />
+          <div class="flex flex-col min-w-0 flex-1">
+            <span class="text-sm font-bold text-white group-hover:text-sky-400 truncate">
+              {game.name}
+            </span>
+            <span class="text-xs text-(--app-color-text-secondary) truncate">
+              {game.genres.slice(0, 2).join(", ")}
+            </span>
+          </div>
+          <div class="text-right shrink-0">
+            {game.price.discount ? (
+              <span class="steam-discount-badge text-xs mr-1.5">
+                -{game.price.discount}%
+              </span>
+            ) : null}
+            <span class="text-xs font-semibold text-white">
+              {priceText}
+            </span>
+          </div>
+        </a>
+      );
+    })
+  )
+}

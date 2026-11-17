@@ -1,0 +1,77 @@
+---
+// Серверный партиал каталога игр с поддержкой HTMX Infinite Scroll и серверной фильтрации
+export const partial = true;
+
+import ProductCard from "@/components/ui/card/ProductCard.astro";
+import { getAllGames } from "@/lib/games";
+
+const url = new URL(Astro.request.url);
+const genre = url.searchParams.get("genre") || "Все";
+const filter = url.searchParams.get("filter") || "";
+const sort = url.searchParams.get("sort") || "popular";
+const search = (url.searchParams.get("search") || "").toLowerCase().trim();
+const page = parseInt(url.searchParams.get("page") || "1", 10);
+const PAGE_SIZE = 8;
+
+const allGames = await getAllGames();
+
+// Фильтрация на сервере
+let filtered = allGames.filter((g) => {
+  if (genre !== "Все" && !g.genres.includes(genre)) return false;
+  if (filter === "discount" && (!g.price.discount || g.price.discount <= 0))
+    return false;
+  if (filter === "free" && g.price.current > 0) return false;
+  if (search && !g.name.toLowerCase().includes(search)) return false;
+  return true;
+});
+
+// Сортировка на сервере
+filtered.sort((a, b) => {
+  if (sort === "rating") return b.ratings.score - a.ratings.score;
+  if (sort === "price-asc") return a.price.current - b.price.current;
+  if (sort === "price-desc") return b.price.current - a.price.current;
+  if (sort === "discount")
+    return (b.price.discount || 0) - (a.price.discount || 0);
+  if (sort === "name") return a.name.localeCompare(b.name);
+  return b.popularity.currentPlayers - a.popularity.currentPlayers;
+});
+
+const totalCount = filtered.length;
+const startIndex = (page - 1) * PAGE_SIZE;
+const paginatedGames = filtered.slice(startIndex, startIndex + PAGE_SIZE);
+const hasMore = startIndex + PAGE_SIZE < totalCount;
+---
+
+{
+  paginatedGames.length === 0 && page === 1 ? (
+    <div class="col-span-full p-16 text-center bg-white/[0.02] border border-white/5">
+      <h3 class="text-xl font-bold text-white mb-2">Игры не найдены</h3>
+      <p class="text-sm text-(--app-color-text-secondary) mb-5">
+        Попробуйте изменить параметры поиска или фильтров
+      </p>
+    </div>
+  ) : (
+    <>
+      {paginatedGames.map((game) => (
+        <div class="browse-game-card-wrapper transition-all duration-200">
+          <ProductCard productId={game.id} />
+        </div>
+      ))}
+
+      {hasMore && (
+        <div
+          id="infinite-scroll-sentinel"
+          hx-get={`/partials/store/browse-items?page=${page + 1}&genre=${encodeURIComponent(genre)}&filter=${filter}&sort=${sort}&search=${encodeURIComponent(search)}`}
+          hx-trigger="revealed"
+          hx-swap="outerHTML"
+          class="col-span-full py-8 flex flex-col items-center justify-center gap-3 text-sky-400"
+        >
+          <div class="w-6 h-6 border-2 border-sky-400 border-t-transparent animate-spin" />
+          <span class="text-sm font-semibold tracking-wide">
+            HTMX загружает следующие игры каталога...
+          </span>
+        </div>
+      )}
+    </>
+  )
+}

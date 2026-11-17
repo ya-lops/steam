@@ -1,20 +1,42 @@
 ---
+// Метка/тег жанра игры (Product Tag)
+interface Props {
+  size?: "small" | "medium";
+  href?: string;
+}
 
+const { size = "medium", href } = Astro.props;
+const Tag = href ? "a" : "div";
 ---
 
-<div class="app-product-tag">
+<Tag
+  {href}
+  class="app-product-tag border border-white/5 cursor-pointer"
+  class:list={[
+    size === "small" ? "text-xs py-1 px-2.5" : "text-sm py-1.5 px-3",
+  ]}
+>
   <slot />
-</div>
+</Tag>
 
 <style>
   .app-product-tag {
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    text-align: center;
-    height: 30px;
-    padding-inline: calc(var(--spacing) * 3);
-    border-radius: 3px;
-    background: var(--app-color-bg-surface-10);
+    background: rgba(255, 255, 255, 0.04);
     color: var(--app-color-text-secondary);
+    font-weight: 500;
+    transition:
+      color 0.2s,
+      border-color 0.2s,
+      background-color 0.2s,
+      transform 0.15s;
+
+    &:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(102, 192, 244, 0.25);
+      transform: translateY(-1px);
+    }
   }
 </style>

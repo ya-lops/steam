@@ -1,0 +1,19 @@
+---
+// Секция лидеров продаж
+export const partial = true;
+
+import StoreSection from "@/components/store/StoreSection.astro";
+import ProductCardWide from "@/components/ui/card/ProductCardWide.astro";
+import { getBestsellers } from "@/lib/games";
+
+// Получаем бестселлеры из коллекции контента
+const bestsellerGames = await getBestsellers();
+---
+
+<StoreSection title="Лидеры продаж (Бестселлеры)" href="/store/browse">
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    {bestsellerGames.map((game, index) => (
+      <ProductCardWide productId={game.id} rank={index + 1} />
+    ))}
+  </div>
+</StoreSection>

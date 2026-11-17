@@ -1,4 +1,5 @@
 ---
+// Секция витрины магазина (Store Section)
 interface Props {
   title: string;
   href?: string;
@@ -8,9 +9,18 @@ const { title, href } = Astro.props;
 ---
 
 <section class="app-store-section">
-  <header class="flex justify-between items-center mb-3">
-    <div class="_title uppercase typo-heading-small">{title}</div>
-    {href && <a {href}>Смотреть все</a>}
+  <header class="flex justify-between items-center mb-4">
+    <div class="_title uppercase text-base md:text-lg font-bold text-white tracking-wide">
+      {title}
+    </div>
+    {href && (
+      <a
+        {href}
+        class="text-xs font-semibold px-3 py-1.5 bg-white/5 hover:bg-white/10 text-gray-300 hover:text-white border border-white/10 transition-colors"
+      >
+        Смотреть все →
+      </a>
+    )}
   </header>
   <slot />
 </section>

@@ -1,41 +1,125 @@
 ---
+// Подвал сайта Steam (App Footer)
 import Container from "@ui/Container.astro";
-
 import ValveLogo from "@icons/valve-logo.svg";
 import SteamLogoBig from "@icons/steam-logo-big.svg";
 ---
 
-<footer class="app-footer min-h-81 py-12 bg-(--app-color-bg-footer) typo-body-large">
+<footer class="app-footer py-12 bg-(--app-color-bg-footer) text-sm border-t border-white/5">
   <Container>
-    <section class="flex flex-wrap gap-4">
+    <section class="flex flex-wrap gap-5">
       <ValveLogo />
       <SteamLogoBig />
-      <p class="w-full mt-3 text-(--app-color-text-secondary)">
-        © 2026 ООО «СтимКлон». Все права защищены Роскомнадзором. Все товарные знаки принадлежат их владельцам, но мы всё равно их используем. НДС включён в цену, а совесть — нет.
+      <p class="w-full mt-4 text-(--app-color-text-secondary) text-sm leading-relaxed">
+        © 2026 Valve Corporation. Все права защищены. Все товарные знаки
+        являются собственностью соответствующих владельцев в США и других
+        странах. НДС включён во все цены, где это применимо.
       </p>
     </section>
+
     <section>
-      <nav class="flex gap-x-16">
-        <div class="_nav-group flex flex-col gap-4">
-          <a href="#">О компании</a>
-          <a href="#">Вакансии</a>
-          <a href="#">Steamworks</a>
-          <a href="#">Steam дистрибьюция</a>
-          <a href="#">Поддержка</a>
+      <nav class="flex gap-x-14">
+        <div class="_nav-group flex flex-col gap-2.5 text-sm">
+          <a
+            href="https://www.valvesoftware.com/ru/about"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-(--app-color-text-secondary) hover:text-white transition-colors"
+          >
+            О Valve
+          </a>
+          <a
+            href="https://www.valvesoftware.com/ru/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-(--app-color-text-secondary) hover:text-white transition-colors"
+          >
+            Вакансии
+          </a>
+          <a
+            href="https://partner.steamgames.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-(--app-color-text-secondary) hover:text-white transition-colors"
+          >
+            Steamworks
+          </a>
+          <a
+            href="https://partner.steamgames.com/steamdirect"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-(--app-color-text-secondary) hover:text-white transition-colors"
+          >
+            Дистрибьюция Steam
+          </a>
+          <a
+            href="/community"
+            class="text-(--app-color-text-secondary) hover:text-white transition-colors"
+          >
+            Служба поддержки
+          </a>
         </div>
-        <div class="_nav-group flex flex-col gap-4">
-          <a href="">Политика конфиденциальности</a>
-          <a href="">Правовые норма</a>
-          <a href="">Соглашения подписчика</a>
-          <a href="">Возврат</a>
-          <a href="">Cookies</a>
+        <div class="_nav-group flex flex-col gap-2.5 text-sm">
+          <a
+            href="https://store.steampowered.com/privacy_agreement/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-(--app-color-text-secondary) hover:text-white transition-colors"
+          >
+            Политика конфиденциальности
+          </a>
+          <a
+            href="https://store.steampowered.com/legal"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-(--app-color-text-secondary) hover:text-white transition-colors"
+          >
+            Правовая информация
+          </a>
+          <a
+            href="https://store.steampowered.com/subscriber_agreement/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-(--app-color-text-secondary) hover:text-white transition-colors"
+          >
+            Соглашение подписчика Steam
+          </a>
+          <a
+            href="https://store.steampowered.com/steam_refunds/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-(--app-color-text-secondary) hover:text-white transition-colors"
+          >
+            Возврат средств
+          </a>
+          <a
+            href="/store/browse"
+            class="text-(--app-color-text-secondary) hover:text-white transition-colors"
+          >
+            Каталог игр
+          </a>
         </div>
       </nav>
     </section>
+
     <section class="justify-self-end">
-      <div class="_links">
-        <a href="#1">Вконтакте</a>
-        <a href="#1">Xam</a>
+      <div class="_links flex gap-4 text-sm">
+        <a
+          href="https://vk.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-(--app-color-text-secondary) hover:text-sky-400 transition-colors"
+        >
+          ВКонтакте
+        </a>
+        <a
+          href="https://x.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-(--app-color-text-secondary) hover:text-sky-400 transition-colors"
+        >
+          X (Twitter)
+        </a>
       </div>
     </section>
   </Container>
@@ -45,8 +129,15 @@ import SteamLogoBig from "@icons/steam-logo-big.svg";
   .app-footer {
     .container {
       display: grid;
-      grid-template-columns: minmax(0,420px) minmax(0,1fr) auto;
-      gap: calc(var(--spacing) * 25);
+      grid-template-columns: minmax(0, 440px) minmax(0, 1fr) auto;
+      gap: calc(var(--spacing) * 16);
+    }
+  }
+
+  @media (max-width: 900px) {
+    .app-footer .container {
+      grid-template-columns: 1fr;
+      gap: 32px;
     }
   }
 </style>

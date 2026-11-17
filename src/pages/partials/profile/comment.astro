@@ -1,0 +1,32 @@
+---
+// Серверный партиал добавления комментария в профиль через HTMX
+export const partial = true;
+
+let commentText = "";
+if (Astro.request.method === "POST") {
+  try {
+    const formData = await Astro.request.formData();
+    commentText = (formData.get("comment") || "").toString().trim();
+  } catch {}
+}
+
+if (!commentText) {
+  commentText = "Отличный профиль и отличная коллекция игр!";
+}
+---
+
+<div class="p-3.5 bg-white/5 border border-white/5 flex gap-3 animate-fade-in-up">
+  <img
+    src="https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/header.jpg"
+    alt="You"
+    class="w-8 h-8 object-cover border border-white/5 shrink-0"
+    loading="lazy"
+  />
+  <div class="flex-1 min-w-0">
+    <div class="flex items-center gap-2">
+      <span class="text-xs font-bold text-sky-400">GamerPro (Вы)</span>
+      <span class="text-xs text-gray-500">Только что (через HTMX)</span>
+    </div>
+    <p class="text-xs text-gray-300 mt-1 break-words">{commentText}</p>
+  </div>
+</div>

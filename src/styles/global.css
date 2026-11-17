@@ -2,70 +2,85 @@
 
 @source not inline('container');
 
-
 @layer tailwind {
   @import "tailwindcss";
 
   @theme {
-    /* --*: initial; */
     --color-*: initial;
     --container-*: initial;
   }
 }
 
-/* Typography */
+/* Типографика с комфортными, читаемыми размерами шрифтов */
+@utility typo-heading-xxlarge {
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
 @utility typo-heading-large {
   font-size: 26px;
   font-weight: 700;
+  line-height: 1.25;
 }
 
 @utility typo-heading-medium {
-  font-size: 22px;
+  font-size: 20px;
   font-weight: 700;
+  line-height: 1.3;
 }
 
 @utility typo-heading-small {
-  font-size: 18px;
-  font-weight: 700;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
 }
 
 @utility typo-body-large {
   font-size: 16px;
   font-weight: 400;
+  line-height: 1.6;
 }
 
 @utility typo-body-medium {
   font-size: 14px;
   font-weight: 400;
+  line-height: 1.5;
 }
 
 @utility typo-body-small {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 400;
+  line-height: 1.4;
 }
 
 @layer app {
   :root {
-    --steam-color-text-primary: #f3f3f3;
-    --steam-color-text-secondary: #76808c;
-    --steam-color-bg-surface-0: #1b2838;
-    --steam-color-bg-surface-5: #182636;
-    --steam-color-bg-surface-10: #171d25;
-    --steam-color-bg-footer: #1e2329;
-    --steam-color-bg-highlight: #0e141b;
+    /* Основные цвета палитры Steam */
+    --app-color-text-primary: #e6e9ee;
+    --app-color-text-secondary: #8f98a0;
+    --app-color-text-muted: #6b7682;
 
-    /* --steam-color-bg-main: #171d25; */
-    /* --steam-color-bg-hover: #313843; */
-    /* --steam-color-bg-secondary: #202b3c; */
-    /* --steam-color-bg-tertiary: #1b2838; */
+    --app-color-bg-surface-0: #1b2838;
+    --app-color-bg-surface-5: #182636;
+    --app-color-bg-surface-10: #171d25;
+    --app-color-bg-footer: #171a21;
+    --app-color-bg-highlight: #0e141b;
 
-    --steam-color-primary: #66c0f4;
-    --steam-color-secondary: #4b619b;
-    --steam-color-accent-success: #a1cd44;
-    --steam-color-accent-danger: #cd5444;
-    --steam-color-accent-warning: #c1b15f;
+    /* Сдержанные акцентные цвета */
+    --app-color-primary: #66c0f4;
+    --app-color-secondary: #2a475e;
+    --app-color-secondary-hover: #315c82;
+    --app-color-accent-success: #a4d007;
+    --app-color-accent-danger: #c24230;
+    --app-color-accent-warning: #c1b15f;
+
+    /* Тонкие, не контрастные рамки в подлинном стиле Steam */
+    --app-border-subtle: rgba(255, 255, 255, 0.04);
+    --app-border-medium: rgba(255, 255, 255, 0.06);
+    --app-border-hover: rgba(102, 192, 244, 0.18);
   }
 }
 
-@import "./app.css"
-
+@import "./app.css";

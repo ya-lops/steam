@@ -1,11 +1,289 @@
 ---
+// Страница библиотеки игр Steam (Steam Library)
 import AppLayout from "@/layouts/AppLayout.astro";
+import PlayIcon from "@icons/play.svg";
+import DownloadIcon from "@icons/download.svg";
+import CheckIcon from "@icons/check.svg";
+import TrophyIcon from "@icons/trophy.svg";
+import { getAllGames } from "@/lib/games";
+
+// Получаем игры из коллекции контента
+const allGames = await getAllGames();
+
+const libraryGames = allGames.map((g, index) => {
+  const hours =
+    [
+      184, 942, 1420, 310, 480, 215, 64, 88, 12, 145, 230, 410, 340, 195, 84,
+      520, 680, 92, 430, 75,
+    ][index] || 50;
+  const installed = index % 2 === 0;
+  const achievementsTotal =
+    [
+      45, 60, 50, 38, 70, 54, 32, 28, 40, 65, 55, 78, 62, 52, 48, 50, 77, 63,
+      89, 51,
+    ][index] || 40;
+  const achievementsUnlocked = Math.floor(
+    achievementsTotal * (0.4 + (index % 5) * 0.12),
+  );
+
+  return {
+    ...g,
+    hours,
+    installed,
+    achievementsTotal,
+    achievementsUnlocked,
+    lastPlayed:
+      index === 0
+        ? "Сегодня"
+        : index === 1
+          ? "Вчера"
+          : `${index * 3 + 2} дн. назад`,
+  };
+});
 ---
 
-<AppLayout page="library">
-  учетная запись
-</AppLayout>
+<AppLayout title="Библиотека — Steam :RE" page="library">
+  <div
+    class="library-container min-h-[calc(100vh-140px)] grid grid-cols-1 md:grid-cols-[300px_1fr] bg-(--app-color-bg-surface-10)"
+    x-data={`{
+      selectedId: ${libraryGames[0].id},
+      search: '',
+      playingId: null,
+      togglePlay(id, name) {
+        if (this.playingId === id) {
+          this.playingId = null;
+          if (window.SteamStore) window.SteamStore.showToast('Игра «' + name + '» остановлена', 'info');
+        } else {
+          this.playingId = id;
+          if (window.SteamStore) window.SteamStore.showToast('Игра «' + name + '» запущена!', 'success');
+        }
+      }
+    }`}
+  >
+    <!-- Левая колонка: список игр библиотеки и поиск -->
+    <aside class="sidebar border-r border-white/5 bg-(--app-color-bg-highlight) flex flex-col h-[calc(100vh-140px)] sticky top-16">
+      <!-- Поле поиска на Alpine.js -->
+      <div class="p-4 border-b border-white/5">
+        <input
+          id="library-search-input"
+          type="text"
+          x-model="search"
+          placeholder="Поиск по библиотеке..."
+          class="w-full bg-black/40 border border-white/5 px-3.5 py-2 text-sm text-white placeholder-gray-400 focus:outline-none focus:border-sky-400/40 transition-colors"
+        />
+      </div>
 
-<style>
- 
-</style>
+      <!-- Заголовок списка игр -->
+      <div class="flex items-center justify-between px-4 py-2.5 text-xs font-bold text-gray-400 border-b border-white/5 uppercase tracking-wider bg-white/[0.02]">
+        <span>Все игры ({libraryGames.length})</span>
+        <span class="text-sky-400" title="Установленные игры">
+          <DownloadIcon class="w-4 h-4" />
+        </span>
+      </div>
+
+      <!-- Список игр с фильтрацией Alpine.js -->
+      <div
+        id="library-games-list"
+        class="flex-1 overflow-y-auto divide-y divide-white/5"
+      >
+        {libraryGames.map((game) => (
+          <button
+            type="button"
+            x-show={`search === '' || '${game.name.toLowerCase()}'.includes(search.toLowerCase())`}
+            @click={`selectedId = ${game.id}`}
+            class="library-game-item w-full flex items-center gap-3 px-4 py-3 text-left hover:bg-white/5 transition-all duration-150 cursor-pointer"
+            :class={`selectedId === ${game.id} ? 'bg-white/10 text-white font-bold border-l-4 border-sky-400/80 shadow-inner' : 'text-gray-300 hover:text-white'`}
+          >
+            <img
+              src={game.images.capsule || game.images.header}
+              alt={game.name}
+              class="w-8 h-8 object-cover border border-white/5 shrink-0"
+              loading="lazy"
+            />
+            <div class="flex-1 min-w-0">
+              <div class="text-sm truncate leading-tight">{game.name}</div>
+              <div class="text-xs text-gray-400 mt-0.5">
+                {game.hours} ч. в игре
+              </div>
+            </div>
+            {game.installed && (
+              <span
+                class="w-2 h-2 bg-emerald-400 shrink-0"
+                title="Установлена"
+              ></span>
+            )}
+          </button>
+        ))}
+      </div>
+    </aside>
+
+    <!-- Правая область: подробная информация о выбранной игре -->
+    <main id="library-main-view" class="relative overflow-y-auto">
+      {libraryGames.map((game) => {
+        const percent = Math.round(
+          (game.achievementsUnlocked / game.achievementsTotal) * 100,
+        );
+
+        return (
+          <div
+            class="library-game-pane"
+            x-show={`selectedId === ${game.id}`}
+            x-cloak
+          >
+            <!-- Главный баннер игры со стековой Grid-раскладкой (без absolute) -->
+            <div class="grid grid-cols-1 grid-rows-1 min-h-96 overflow-hidden bg-black/60 border-b border-white/5">
+              <img
+                src={game.images.background || game.images.header}
+                alt={game.name}
+                class="col-start-1 row-start-1 w-full h-full object-cover opacity-40 blur-sm scale-102"
+              />
+              <div class="col-start-1 row-start-1 w-full h-full bg-gradient-to-t from-(--app-color-bg-surface-10) via-(--app-color-bg-surface-10)/50 to-transparent pointer-events-none"></div>
+
+              <div class="col-start-1 row-start-1 self-end p-8 flex flex-col md:flex-row md:items-end justify-between gap-6 w-full">
+                <div class="flex items-end gap-6">
+                  <img
+                    src={game.images.header}
+                    alt={game.name}
+                    class="w-64 h-36 object-cover shadow-2xl border border-white/10 hidden sm:block"
+                  />
+                  <div>
+                    <h1 class="text-3xl md:text-4xl font-extrabold text-white tracking-wide">
+                      {game.name}
+                    </h1>
+                    <div class="flex items-center gap-3 mt-2 text-sm text-gray-300">
+                      <span class="bg-white/5 px-2 py-0.5 border border-white/5">
+                        Разработчик: {game.developer}
+                      </span>
+                      <span>•</span>
+                      <span>{game.genres.join(", ")}</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Большая кнопка запуска игры с прямыми углами -->
+                <div class="flex items-center gap-4">
+                  <button
+                    type="button"
+                    @click={`togglePlay(${game.id}, '${game.name}')`}
+                    class="px-10 py-4 text-white font-black text-lg uppercase tracking-wider flex items-center gap-3 cursor-pointer shadow-lg transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0"
+                    :class={`playingId === ${game.id} ? 'bg-red-700 hover:bg-red-600 border border-red-500' : 'steam-btn-success'`}
+                  >
+                    <PlayIcon class="w-5 h-5" />
+                    <span x-text={`playingId === ${game.id} ? 'Запущено (Остановить)' : 'Играть'`}>Играть</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Основное содержимое страницы игры -->
+            <div class="p-8 max-w-6xl flex flex-col gap-8">
+              <!-- Статистика игрового времени -->
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 p-5 bg-white/[0.03] border border-white/5">
+                <div>
+                  <div class="text-xs text-gray-400 font-semibold uppercase">
+                    Время в игре:
+                  </div>
+                  <div class="text-2xl font-black text-white mt-1">
+                    {game.hours} ч.
+                  </div>
+                  <div class="text-xs text-gray-400 mt-0.5">
+                    Последний запуск: {game.lastPlayed}
+                  </div>
+                </div>
+
+                <div>
+                  <div class="text-xs text-gray-400 font-semibold uppercase">
+                    Достижения:
+                  </div>
+                  <div class="text-2xl font-black text-sky-400 mt-1">
+                    {game.achievementsUnlocked} / {game.achievementsTotal}
+                  </div>
+                  <div class="text-xs text-gray-400 mt-0.5">
+                    Разблокировано {percent}%
+                  </div>
+                </div>
+
+                <div>
+                  <div class="text-xs text-gray-400 font-semibold uppercase">
+                    Облачные сохранения:
+                  </div>
+                  <div class="text-sm font-bold text-emerald-400 mt-1.5 flex items-center gap-1.5">
+                    <CheckIcon class="w-4 h-4" />
+                    <span>Актуально</span>
+                  </div>
+                  <div class="text-xs text-gray-400 mt-0.5">
+                    Синхронизировано со Steam Cloud
+                  </div>
+                </div>
+
+                <div>
+                  <div class="text-xs text-gray-400 font-semibold uppercase">
+                    Страница в магазине:
+                  </div>
+                  <a
+                    href={`/product/${game.id}`}
+                    class="inline-block mt-1.5 text-sm font-bold text-sky-400 hover:text-sky-300 underline"
+                  >
+                    Перейти в магазин →
+                  </a>
+                </div>
+              </div>
+
+              <!-- Блок достижений -->
+              <div class="p-6 bg-white/5 border border-white/10">
+                <div class="flex items-center justify-between mb-3">
+                  <h3 class="text-base font-bold text-white uppercase tracking-wider">
+                    Прогресс достижений
+                  </h3>
+                  <span class="text-sm font-bold text-sky-400">{percent}%</span>
+                </div>
+
+                <div class="w-full h-3 bg-black/60 border border-white/10 overflow-hidden mb-5">
+                  <div
+                    class="h-full bg-gradient-to-r from-sky-500 to-emerald-400"
+                    style={`width: ${percent}%;`}
+                  ></div>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                  {Array.from({ length: 4 }).map((_, aIdx) => (
+                    <div class="flex items-center gap-3 p-3 bg-black/40 border border-white/10">
+                      <div class="w-10 h-10 bg-sky-500/20 border border-sky-400/40 flex items-center justify-center text-sky-300 shrink-0">
+                        <TrophyIcon class="w-5 h-5" />
+                      </div>
+                      <div class="min-w-0">
+                        <div class="text-sm font-bold text-white truncate">
+                          Достижение #{aIdx + 1}
+                        </div>
+                        <div class="text-xs text-gray-400">Редкое (14.2%)</div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <!-- Галерея скриншотов -->
+              <div>
+                <h3 class="text-lg font-bold text-white uppercase tracking-wider mb-4">
+                  Скриншоты и медиа
+                </h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                  {game.screenshots.slice(0, 4).map((shot) => (
+                    <div class="aspect-video overflow-hidden border border-white/10 shadow group bg-black/40">
+                      <img
+                        src={shot}
+                        alt="screenshot"
+                        class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-102"
+                        loading="lazy"
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      })}
+    </main>
+  </div>
+</AppLayout>

@@ -1,29 +1,25 @@
 ---
+// Компонент кнопки Steam (Button)
 export interface Props {
   href?: string;
-  variant?: 'primary' | 'secondary' | 'info' | 'success';
-  size?: 'sm' | 'md' | 'lg';
+  variant?: "primary" | "secondary" | "info" | "success";
+  size?: "sm" | "md" | "lg";
   [key: string]: any;
 }
 
-const { 
-  href, 
-  variant = 'primary', 
-  size = 'md',
+const {
+  href,
+  variant = "primary",
+  size = "md",
   class: className,
-  ...rest 
+  ...rest
 } = Astro.props;
 
-const Tag = href ? 'a' : 'button';
+const Tag = href ? "a" : "button";
 ---
 
 <Tag
-  class:list={[
-    'app-button',
-    `+${variant}`,
-    `+${size}`,
-    className
-  ]}
+  class:list={["app-button", `+${variant}`, `+${size}`, className]}
   {...(href && { href })}
   {...rest}
 >
@@ -35,45 +31,62 @@ const Tag = href ? 'a' : 'button';
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 12px 28px;
-    border-radius: 3px;
+    gap: 8px;
+    padding: 9px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
     border: 1px solid var(--_border-color, var(--app-color-secondary));
     background: var(--_bg, none);
-    font-size: 16px;
-    cursor: pointer;
+    color: #ffffff;
+    transition:
+      background 0.15s ease,
+      border-color 0.15s ease;
 
     &:has(svg:only-child) {
-      padding: 12px;
+      padding: 9px;
     }
+  }
+
+  .app-button.\+sm {
+    padding: 6px 14px;
+    font-size: 12px;
+  }
+
+  .app-button.\+lg {
+    padding: 12px 28px;
+    font-size: 16px;
   }
 
   .app-button.\+primary {
     --_bg: var(--app-color-secondary);
-    --_border-color: var(--_bg);
+    --_border-color: rgba(255, 255, 255, 0.05);
 
     &:hover {
-      --_bg: color-mix(in oklab, var(--app-color-secondary), #fff 5%);
+      --_bg: var(--app-color-secondary-hover);
+      --_border-color: rgba(255, 255, 255, 0.1);
     }
   }
 
   .app-button.\+secondary {
-    --_bg: var(--app-color-bg-surface-10);
-    --_border-color: var(--_bg);
+    --_bg: rgba(255, 255, 255, 0.04);
+    --_border-color: rgba(255, 255, 255, 0.05);
 
     &:hover {
-      --_bg: color-mix(in oklab, var(--app-color-bg-surface-10), #fff 2%);
+      --_bg: rgba(255, 255, 255, 0.08);
+      --_border-color: rgba(255, 255, 255, 0.08);
     }
   }
 
   .app-button.\+success {
-    --_bg: var(--app-color-accent-success);
-    --_border-color: var(--_bg);
-    color: #000;
+    --_bg: linear-gradient(90deg, #75b022 0%, #588a1b 100%);
+    --_border-color: rgba(0, 0, 0, 0.25);
+    color: #ffffff;
     font-weight: 700;
-    font-size: 18px;
 
     &:hover {
-      --_bg: color-mix(in oklab, var(--app-color-accent-success), #000 10%);
+      --_bg: linear-gradient(90deg, #8ed028 0%, #68a320 100%);
+      --_border-color: rgba(0, 0, 0, 0.35);
     }
   }
 </style>

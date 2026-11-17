@@ -14,15 +14,15 @@
       "discount": null
     },
     "images": {
-      "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1808500/header.jpg",
-      "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1808500/capsule_231x87.jpg",
-      "background": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1808500/page_bg_generated_v6b.jpg"
+      "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/1808500/header.jpg",
+      "capsule": "https://cdn.cloudflare.steamstatic.com/steam/apps/1808500/capsule_231x87.jpg",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/1808500/page_bg_generated_v6b.jpg"
     },
     "screenshots": [
-      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1808500/5188aa2b07920afe9753409ea9fe3d1324cfc294/ss_5188aa2b07920afe9753409ea9fe3d1324cfc294.600x338.jpg",
-      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1808500/155fc161a45949e61f41e473282f9ed7ec221efe/ss_155fc161a45949e61f41e473282f9ed7ec221efe.600x338.jpg",
-      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1808500/1763664f3ea80080867eafa751685b7feec950c8/ss_1763664f3ea80080867eafa751685b7feec950c8.600x338.jpg",
-      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1808500/cb49dfbcd7175c86e297b35ffc54cf779708f0ae/ss_cb49dfbcd7175c86e297b35ffc54cf779708f0ae.600x338.jpg"
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/1808500/5188aa2b07920afe9753409ea9fe3d1324cfc294/ss_5188aa2b07920afe9753409ea9fe3d1324cfc294.600x338.jpg",
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/1808500/155fc161a45949e61f41e473282f9ed7ec221efe/ss_155fc161a45949e61f41e473282f9ed7ec221efe.600x338.jpg",
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/1808500/1763664f3ea80080867eafa751685b7feec950c8/ss_1763664f3ea80080867eafa751685b7feec950c8.600x338.jpg",
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/1808500/cb49dfbcd7175c86e297b35ffc54cf779708f0ae/ss_cb49dfbcd7175c86e297b35ffc54cf779708f0ae.600x338.jpg"
     ],
     "genres": ["Экшен", "Бесплатно"],
     "description": {
@@ -86,15 +86,15 @@
       "discount": null
     },
     "images": {
-      "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/header.jpg",
-      "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/capsule_231x87.jpg",
-      "background": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/page_bg_generated_v6b.jpg"
+      "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/730/header.jpg",
+      "capsule": "https://cdn.cloudflare.steamstatic.com/steam/apps/730/capsule_231x87.jpg",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/730/page_bg_generated_v6b.jpg"
     },
     "screenshots": [
-      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/ss_796601d9d67faf53486eeb26d0724347cea67ddc.1920x1080.jpg?t=1749053861",
-      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/ss_d830cfd0550fbb64d80e803e93c929c3abb02056.1920x1080.jpg?t=1749053861",
-      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/ss_0f8cf82d019c614760fd20801f2bb4001da7ea77.1920x1080.jpg?t=1749053861",
-      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/ss_2254a50f27951fb9028bc00b93a7f2ed7aac1e13.1920x1080.jpg?t=1749053861"
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/730/ss_796601d9d67faf53486eeb26d0724347cea67ddc.1920x1080.jpg?t=1749053861",
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/730/ss_d830cfd0550fbb64d80e803e93c929c3abb02056.1920x1080.jpg?t=1749053861",
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/730/ss_0f8cf82d019c614760fd20801f2bb4001da7ea77.1920x1080.jpg?t=1749053861",
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/730/ss_2254a50f27951fb9028bc00b93a7f2ed7aac1e13.1920x1080.jpg?t=1749053861"
     ],
     "genres": ["Экшен", "Шутер", "Мультиплеер"],
     "description": {
@@ -158,15 +158,15 @@
       "discount": null
     },
     "images": {
-      "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/570/header.jpg",
-      "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/570/capsule_231x87.jpg",
-      "background": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/570/page_bg_generated_v6b.jpg"
+      "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/570/header.jpg",
+      "capsule": "https://cdn.cloudflare.steamstatic.com/steam/apps/570/capsule_231x87.jpg",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/570/page_bg_generated_v6b.jpg"
     },
     "screenshots": [
-      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/570/ss_ad8eee787704745ccdecdfde3a5cd2733704898d.1920x1080.jpg?t=1769535998",
-      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/570/ss_c9118375a2400278590f29a3537769c986ef6e39.1920x1080.jpg?t=1769535998",
-      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/570/ss_e0a92f15a6631a8186df79182d0fe28b5e37d8cb.1920x1080.jpg?t=1769535998",
-      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/570/ss_1f3b5f5ccf8b159294914c3fe028128a787304b6.1920x1080.jpg?t=1769535998"
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/570/ss_ad8eee787704745ccdecdfde3a5cd2733704898d.1920x1080.jpg?t=1769535998",
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/570/ss_c9118375a2400278590f29a3537769c986ef6e39.1920x1080.jpg?t=1769535998",
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/570/ss_e0a92f15a6631a8186df79182d0fe28b5e37d8cb.1920x1080.jpg?t=1769535998",
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/570/ss_1f3b5f5ccf8b159294914c3fe028128a787304b6.1920x1080.jpg?t=1769535998"
     ],
     "genres": ["Стратегия", "MOBA", "Бесплатно"],
     "description": {
@@ -230,15 +230,15 @@
       "discount": null
     },
     "images": {
-      "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/578080/header.jpg",
-      "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/578080/capsule_231x87.jpg",
-      "background": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/578080/page_bg_generated_v6b.jpg"
+      "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/578080/header.jpg",
+      "capsule": "https://cdn.cloudflare.steamstatic.com/steam/apps/578080/capsule_231x87.jpg",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/578080/page_bg_generated_v6b.jpg"
     },
     "screenshots": [
-      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/578080/c16e2f2d122cae77a1cbaca19263df0f2d2214fa/ss_c16e2f2d122cae77a1cbaca19263df0f2d2214fa.1920x1080.jpg?t=1764817633",
-      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/578080/3ae78fac4c07e9a2e2955286014355d6b7f3c8c7/ss_3ae78fac4c07e9a2e2955286014355d6b7f3c8c7.1920x1080.jpg?t=1764817633",
-      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/578080/faa4f9f6caa9613f07fd1193a143f66e0fac489c/ss_faa4f9f6caa9613f07fd1193a143f66e0fac489c.1920x1080.jpg?t=1764817633",
-      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/578080/dfbecb503265d4ba705f7ffb60eff2460c936d70/ss_dfbecb503265d4ba705f7ffb60eff2460c936d70.1920x1080.jpg?t=1764817633"
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/578080/c16e2f2d122cae77a1cbaca19263df0f2d2214fa/ss_c16e2f2d122cae77a1cbaca19263df0f2d2214fa.1920x1080.jpg?t=1764817633",
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/578080/3ae78fac4c07e9a2e2955286014355d6b7f3c8c7/ss_3ae78fac4c07e9a2e2955286014355d6b7f3c8c7.1920x1080.jpg?t=1764817633",
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/578080/faa4f9f6caa9613f07fd1193a143f66e0fac489c/ss_faa4f9f6caa9613f07fd1193a143f66e0fac489c.1920x1080.jpg?t=1764817633",
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/578080/dfbecb503265d4ba705f7ffb60eff2460c936d70/ss_dfbecb503265d4ba705f7ffb60eff2460c936d70.1920x1080.jpg?t=1764817633"
     ],
     "genres": ["Экшен", "Королевская битва", "Шутер"],
     "description": {
@@ -302,15 +302,15 @@
       "discount": null
     },
     "images": {
-      "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/252490/header.jpg",
-      "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/252490/capsule_231x87.jpg",
-      "background": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/252490/page_bg_generated_v6b.jpg"
+      "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/252490/header.jpg",
+      "capsule": "https://cdn.cloudflare.steamstatic.com/steam/apps/252490/capsule_231x87.jpg",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/252490/page_bg_generated_v6b.jpg"
     },
     "screenshots": [
-      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/252490/ss_e825b087b95e51c3534383cfd75ad6e8038147c3.1920x1080.jpg?t=1771871433",
-      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/252490/ss_0e646f1a70e5cb8eed00efef8adb9579d40d5b2e.1920x1080.jpg?t=1771871433",
-      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/252490/ss_827f1bb38361eb3f7de91cff9be5b7176a05a9ac.1920x1080.jpg?t=1771871433",
-      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/252490/ss_c88939db635d959b25eb1bcf9b4c4dcdec04b3fe.1920x1080.jpg?t=1771871433"
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/252490/ss_e825b087b95e51c3534383cfd75ad6e8038147c3.1920x1080.jpg?t=1771871433",
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/252490/ss_0e646f1a70e5cb8eed00efef8adb9579d40d5b2e.1920x1080.jpg?t=1771871433",
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/252490/ss_827f1bb38361eb3f7de91cff9be5b7176a05a9ac.1920x1080.jpg?t=1771871433",
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/252490/ss_c88939db635d959b25eb1bcf9b4c4dcdec04b3fe.1920x1080.jpg?t=1771871433"
     ],
     "genres": ["Выживание", "Мультиплеер", "Открытый мир"],
     "description": {
@@ -374,9 +374,9 @@
       "discount": null
     },
     "images": {
-      "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/header.jpg",
-      "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/capsule_231x87.jpg",
-      "background": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/page_bg_generated_v6b.jpg"
+      "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/1086940/header.jpg",
+      "capsule": "https://cdn.cloudflare.steamstatic.com/steam/apps/1086940/capsule_231x87.jpg",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/1086940/page_bg_generated_v6b.jpg"
     },
     "screenshots": [
       "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1086940/ss_c73bc54415178c07fef85f54ee26621728c77504.1920x1080.jpg?t=1765505948",
@@ -446,15 +446,15 @@
       "discount": null
     },
     "images": {
-      "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1623730/header.jpg",
-      "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1623730/capsule_231x87.jpg",
-      "background": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1623730/page_bg_generated_v6b.jpg"
+      "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/1623730/header.jpg",
+      "capsule": "https://cdn.cloudflare.steamstatic.com/steam/apps/1623730/capsule_231x87.jpg",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/1623730/page_bg_generated_v6b.jpg"
     },
     "screenshots": [
-      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1623730/ss_f81b7c4f20be3b99f76a1415c4cdb9b444c99b97.1920x1080.jpg?t=1770887635",
-      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1623730/ss_0c8cbc20442b948c91b02d9e1b41bf0638a07c08.1920x1080.jpg?t=1770887635",
-      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1623730/ss_b7165373da28ac0088fb89c6444aa2de6dd68bca.1920x1080.jpg?t=1770887635",
-      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1623730/ss_27258f5e9161bbffe37393e3b6752ad3bc1233c1.1920x1080.jpg?t=1770887635"
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/1623730/ss_f81b7c4f20be3b99f76a1415c4cdb9b444c99b97.1920x1080.jpg?t=1770887635",
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/1623730/ss_0c8cbc20442b948c91b02d9e1b41bf0638a07c08.1920x1080.jpg?t=1770887635",
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/1623730/ss_b7165373da28ac0088fb89c6444aa2de6dd68bca.1920x1080.jpg?t=1770887635",
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/1623730/ss_27258f5e9161bbffe37393e3b6752ad3bc1233c1.1920x1080.jpg?t=1770887635"
     ],
     "genres": ["Экшен", "Приключение", "Открытый мир", "Выживание"],
     "description": {
@@ -518,15 +518,15 @@
       "discount": null
     },
     "images": {
-      "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/275850/header.jpg",
-      "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/275850/capsule_231x87.jpg",
-      "background": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/275850/page_bg_generated_v6b.jpg"
+      "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/275850/header.jpg",
+      "capsule": "https://cdn.cloudflare.steamstatic.com/steam/apps/275850/capsule_231x87.jpg",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/275850/page_bg_generated_v6b.jpg"
     },
     "screenshots": [
-      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/275850/251992eb497ebef3bbd6e81e2c3e80a00d2770a6/ss_251992eb497ebef3bbd6e81e2c3e80a00d2770a6.1920x1080.jpg?t=1770822722",
-      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/275850/71f533720e58e1fb5dd61f23388abfe4f9caa6b5/ss_71f533720e58e1fb5dd61f23388abfe4f9caa6b5.1920x1080.jpg?t=1770822722",
-      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/275850/ss_32256c21c6bfd9032debf56e1af47029e6d9f9b0.1920x1080.jpg?t=1770822722",
-      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/275850/47005e90c31a62121610cbf29ce3dcc3c49dfa96/ss_47005e90c31a62121610cbf29ce3dcc3c49dfa96.1920x1080.jpg?t=1770822722"
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/275850/251992eb497ebef3bbd6e81e2c3e80a00d2770a6/ss_251992eb497ebef3bbd6e81e2c3e80a00d2770a6.1920x1080.jpg?t=1770822722",
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/275850/71f533720e58e1fb5dd61f23388abfe4f9caa6b5/ss_71f533720e58e1fb5dd61f23388abfe4f9caa6b5.1920x1080.jpg?t=1770822722",
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/275850/ss_32256c21c6bfd9032debf56e1af47029e6d9f9b0.1920x1080.jpg?t=1770822722",
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/275850/47005e90c31a62121610cbf29ce3dcc3c49dfa96/ss_47005e90c31a62121610cbf29ce3dcc3c49dfa96.1920x1080.jpg?t=1770822722"
     ],
     "genres": ["Экшен", "Приключение", "Открытый мир", "Выживание"],
     "description": {
@@ -590,15 +590,15 @@
       "discount": null
     },
     "images": {
-      "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2050650/header.jpg",
-      "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2050650/capsule_231x87.jpg",
-      "background": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2050650/page_bg_generated_v6b.jpg"
+      "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/2050650/header.jpg",
+      "capsule": "https://cdn.cloudflare.steamstatic.com/steam/apps/2050650/capsule_231x87.jpg",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/2050650/page_bg_generated_v6b.jpg"
     },
     "screenshots": [
-      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1145350/ss_ef0f63061d0a0a9a7e46f3b84f125d25330e8f19.1920x1080.jpg?t=1765831644",
-      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1145350/ss_1845cb4482de047d4780ce9f95b2c5b53714c65e.1920x1080.jpg?t=1765831644",
-      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1145350/ss_c8d2b18451a2cc4d5b4fdd78ed84a5e64e051eac.1920x1080.jpg?t=1765831644",
-      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1145350/ss_93a2b3a39788031aac115b2edeebcefe585d6c8d.1920x1080.jpg?t=1765831644"
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/1145350/ss_ef0f63061d0a0a9a7e46f3b84f125d25330e8f19.1920x1080.jpg?t=1765831644",
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/1145350/ss_1845cb4482de047d4780ce9f95b2c5b53714c65e.1920x1080.jpg?t=1765831644",
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/1145350/ss_c8d2b18451a2cc4d5b4fdd78ed84a5e64e051eac.1920x1080.jpg?t=1765831644",
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/1145350/ss_93a2b3a39788031aac115b2edeebcefe585d6c8d.1920x1080.jpg?t=1765831644"
     ],
     "genres": ["Экшен", "Ролевая", "Рогалик"],
     "description": {
@@ -662,15 +662,15 @@
       "discount": null
     },
     "images": {
-      "header": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/413150/header.jpg",
-      "capsule": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/413150/capsule_231x87.jpg",
-      "background": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/413150/page_bg_generated_v6b.jpg"
+      "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/413150/header.jpg",
+      "capsule": "https://cdn.cloudflare.steamstatic.com/steam/apps/413150/capsule_231x87.jpg",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/413150/page_bg_generated_v6b.jpg"
     },
     "screenshots": [
-      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/413150/ss_b887651a93b0525739049eb4194f633de2df75be.1920x1080.jpg?t=1754692865",
-      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/413150/ss_d836f0a5b0447fb6a2bdb0a6ac5f954949d3c41e.1920x1080.jpg?t=1754692865",
-      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/413150/ss_1812b87f1fbbdf7205e8b8e2559c834e8ce2f323.1920x1080.jpg?t=1754692865",
-      "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/413150/ss_37f15ea893ec1fa7c9e73106f512e98161bac61b.1920x1080.jpg?t=1754692865"
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/413150/ss_b887651a93b0525739049eb4194f633de2df75be.1920x1080.jpg?t=1754692865",
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/413150/ss_d836f0a5b0447fb6a2bdb0a6ac5f954949d3c41e.1920x1080.jpg?t=1754692865",
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/413150/ss_1812b87f1fbbdf7205e8b8e2559c834e8ce2f323.1920x1080.jpg?t=1754692865",
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/413150/ss_37f15ea893ec1fa7c9e73106f512e98161bac61b.1920x1080.jpg?t=1754692865"
     ],
     "genres": ["Симулятор фермы", "Ролевая игра", "Инди"],
     "description": {
@@ -718,5 +718,741 @@
       }
     ],
     "lastUpdated": "2026-02-25T10:00:00Z"
+  },
+  {
+    "id": 1091500,
+    "name": "Cyberpunk 2077",
+    "type": "game",
+    "developer": "CD PROJEKT RED",
+    "publisher": "CD PROJEKT RED",
+    "releaseDate": "2020-12-10",
+    "platforms": ["windows"],
+    "price": {
+      "base": 59.99,
+      "current": 29.99,
+      "currency": "USD",
+      "discount": 50
+    },
+    "images": {
+      "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/header.jpg",
+      "capsule": "https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/capsule_231x87.jpg",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/page_bg_generated_v6b.jpg"
+    },
+    "screenshots": [
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/ss_87ea283ed7a2be783ffad38448ec6291a134ae5c.1920x1080.jpg",
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/ss_ee75c3ef59c049d5a9d821217e4ef4608770a83e.1920x1080.jpg",
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/ss_c8c8da636ea1f8f3fc76d756852bb04c86518cb4.1920x1080.jpg",
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/ss_b8a3e74287ff27d2c3df4262dd271b3dc5ef6fe1.1920x1080.jpg"
+    ],
+    "genres": ["Ролевая игра", "Киберпанк", "Открытый мир", "Экшен"],
+    "description": {
+      "short": "Cyberpunk 2077 — приключенческая ролевая игра с открытым миром в футуристическом мегаполисе Найт-Сити.",
+      "full": "Вы играете за V, наёмника в поисках уникального импланта, являющегося ключом к бессмертию. Исследуйте огромный и опасный город Найт-Сити, развивайте персонажа и влияйте на ход захватывающей истории своими решениями."
+    },
+    "steam": {
+      "appid": 1091500,
+      "requiredAge": 18,
+      "isFree": false,
+      "releaseStatus": "released",
+      "url": "https://store.steampowered.com/app/1091500/Cyberpunk_2077/"
+    },
+    "ratings": {
+      "totalPositive": 685400,
+      "totalNegative": 98120,
+      "score": 87
+    },
+    "popularity": {
+      "currentPlayers": 48920,
+      "peakAllTime": 1054388,
+      "peakLast30Days": 78500
+    },
+    "features": {
+      "singlePlayer": true,
+      "multiplayer": false,
+      "coop": false,
+      "pvp": false,
+      "crossPlatform": false
+    },
+    "languages": [
+      {
+        "code": "ru",
+        "name": "Русский",
+        "interface": true,
+        "audio": true,
+        "subtitles": true
+      },
+      {
+        "code": "en",
+        "name": "English",
+        "interface": true,
+        "audio": true,
+        "subtitles": true
+      }
+    ],
+    "lastUpdated": "2026-02-24T10:00:00Z"
+  },
+  {
+    "id": 292030,
+    "name": "The Witcher 3: Wild Hunt",
+    "type": "game",
+    "developer": "CD PROJEKT RED",
+    "publisher": "CD PROJEKT RED",
+    "releaseDate": "2015-05-18",
+    "platforms": ["windows", "steamos"],
+    "price": {
+      "base": 39.99,
+      "current": 9.99,
+      "currency": "USD",
+      "discount": 75
+    },
+    "images": {
+      "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/292030/header.jpg",
+      "capsule": "https://cdn.cloudflare.steamstatic.com/steam/apps/292030/capsule_231x87.jpg",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/292030/page_bg_generated_v6b.jpg"
+    },
+    "screenshots": [
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/292030/ss_107600c1337e0d08d2f7d32a37126078170d2718.1920x1080.jpg",
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/292030/ss_ed33364273ecb8e39268f7cf5eb6340db598ae9b.1920x1080.jpg",
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/292030/ss_272eaae4e54ee0d8d57849e794356e80b2a7aa6a.1920x1080.jpg",
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/292030/ss_8d348a58f44ff9ebdd552ccb1da8dbe8ebc7aa78.1920x1080.jpg"
+    ],
+    "genres": ["Открытый мир", "Ролевая игра", "Фэнтези", "Глубокий сюжет"],
+    "description": {
+      "short": "Культовая сюжетная ролевая игра в мире темного фэнтези от CD PROJEKT RED.",
+      "full": "Вы — Геральт из Ривии, профессиональный охотник на чудовищ. В разоренном войной мире вам предстоит разыскать Цири — Дитя Предназначения, живое оружие невероятной силы."
+    },
+    "steam": {
+      "appid": 292030,
+      "requiredAge": 18,
+      "isFree": false,
+      "releaseStatus": "released",
+      "url": "https://store.steampowered.com/app/292030/The_Witcher_3_Wild_Hunt/"
+    },
+    "ratings": {
+      "totalPositive": 742100,
+      "totalNegative": 25400,
+      "score": 96
+    },
+    "popularity": {
+      "currentPlayers": 29500,
+      "peakAllTime": 103329,
+      "peakLast30Days": 38400
+    },
+    "features": {
+      "singlePlayer": true,
+      "multiplayer": false,
+      "coop": false,
+      "pvp": false,
+      "crossPlatform": false
+    },
+    "languages": [
+      {
+        "code": "ru",
+        "name": "Русский",
+        "interface": true,
+        "audio": true,
+        "subtitles": true
+      },
+      {
+        "code": "en",
+        "name": "English",
+        "interface": true,
+        "audio": true,
+        "subtitles": true
+      }
+    ],
+    "lastUpdated": "2026-02-24T10:00:00Z"
+  },
+  {
+    "id": 1245620,
+    "name": "ELDEN RING",
+    "type": "game",
+    "developer": "FromSoftware Inc.",
+    "publisher": "FromSoftware Inc., Bandai Namco Entertainment",
+    "releaseDate": "2022-02-25",
+    "platforms": ["windows", "steamos"],
+    "price": {
+      "base": 59.99,
+      "current": 41.99,
+      "currency": "USD",
+      "discount": 30
+    },
+    "images": {
+      "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/header.jpg",
+      "capsule": "https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/capsule_231x87.jpg",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/page_bg_generated_v6b.jpg"
+    },
+    "screenshots": [
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/ss_37bc11e2f41851aa94c9ff8154e16d4c6d7d6f51.1920x1080.jpg",
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/ss_c160da2f5b5b15be8fa4f69f8c6ebae6a9e1e956.1920x1080.jpg",
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/ss_86835ba80d463b2fcfd43bf724641c6f49744c80.1920x1080.jpg",
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/ss_32103328e3b5df5b12da61bb08013e83c276329c.1920x1080.jpg"
+    ],
+    "genres": ["Souls-like", "Темное фэнтези", "Открытый мир", "Экшен"],
+    "description": {
+      "short": "Новый ролевой экшен от FromSoftware в фэнтезийном мире, созданном Хидэтакой Миядзаки и Джорджем Р. Р. Мартином.",
+      "full": "Восстань, погасшая душа! Междуземье ждет своего повелителя. Исследуйте захватывающий дух мир верхом на верном скакуне, побеждайте грозных полубогов и овладейте силой Кольца Элден."
+    },
+    "steam": {
+      "appid": 1245620,
+      "requiredAge": 16,
+      "isFree": false,
+      "releaseStatus": "released",
+      "url": "https://store.steampowered.com/app/1245620/ELDEN_RING/"
+    },
+    "ratings": {
+      "totalPositive": 642800,
+      "totalNegative": 54100,
+      "score": 92
+    },
+    "popularity": {
+      "currentPlayers": 67300,
+      "peakAllTime": 953426,
+      "peakLast30Days": 95100
+    },
+    "features": {
+      "singlePlayer": true,
+      "multiplayer": true,
+      "coop": true,
+      "pvp": true,
+      "crossPlatform": false
+    },
+    "languages": [
+      {
+        "code": "ru",
+        "name": "Русский",
+        "interface": true,
+        "audio": false,
+        "subtitles": true
+      },
+      {
+        "code": "en",
+        "name": "English",
+        "interface": true,
+        "audio": true,
+        "subtitles": true
+      }
+    ],
+    "lastUpdated": "2026-02-24T10:00:00Z"
+  },
+  {
+    "id": 1174180,
+    "name": "Red Dead Redemption 2",
+    "type": "game",
+    "developer": "Rockstar Games",
+    "publisher": "Rockstar Games",
+    "releaseDate": "2019-12-05",
+    "platforms": ["windows"],
+    "price": {
+      "base": 59.99,
+      "current": 19.79,
+      "currency": "USD",
+      "discount": 67
+    },
+    "images": {
+      "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/header.jpg",
+      "capsule": "https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/capsule_231x87.jpg",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/page_bg_generated_v6b.jpg"
+    },
+    "screenshots": [
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/ss_5fa5fb40bf1d871be399ec6f1aa921f08a94ee7e.1920x1080.jpg",
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/ss_8d348a58f44ff9ebdd552ccb1da8dbe8ebc7aa78.1920x1080.jpg",
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/ss_c539df052a6a66a1a4574977aa8eb2f71f654b0c.1920x1080.jpg",
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/ss_9fb51e707dc8793b5843a8ce904b7bc5a4e5186b.1920x1080.jpg"
+    ],
+    "genres": ["Открытый мир", "Вестерн", "Приключение", "Шутер"],
+    "description": {
+      "short": "Эпическая сага о жизни банды Ван дер Линде на закате эпохи Дикого Запада.",
+      "full": "Америка, 1899 год. Артур Морган и другие подручные Датча ван дер Линде вынуждены пуститься в бега. Их банде предстоит грабить, красть и пробивать себе дорогу через суровую глушь самого сердца Америки."
+    },
+    "steam": {
+      "appid": 1174180,
+      "requiredAge": 18,
+      "isFree": false,
+      "releaseStatus": "released",
+      "url": "https://store.steampowered.com/app/1174180/Red_Dead_Redemption_2/"
+    },
+    "ratings": {
+      "totalPositive": 520400,
+      "totalNegative": 49800,
+      "score": 91
+    },
+    "popularity": {
+      "currentPlayers": 42100,
+      "peakAllTime": 77655,
+      "peakLast30Days": 52300
+    },
+    "features": {
+      "singlePlayer": true,
+      "multiplayer": true,
+      "coop": false,
+      "pvp": true,
+      "crossPlatform": false
+    },
+    "languages": [
+      {
+        "code": "ru",
+        "name": "Русский",
+        "interface": true,
+        "audio": false,
+        "subtitles": true
+      },
+      {
+        "code": "en",
+        "name": "English",
+        "interface": true,
+        "audio": true,
+        "subtitles": true
+      }
+    ],
+    "lastUpdated": "2026-02-24T10:00:00Z"
+  },
+  {
+    "id": 553850,
+    "name": "HELLDIVERS™ 2",
+    "type": "game",
+    "developer": "Arrowhead Game Studios",
+    "publisher": "PlayStation Publishing LLC",
+    "releaseDate": "2024-02-08",
+    "platforms": ["windows", "playstation"],
+    "price": {
+      "base": 39.99,
+      "current": 39.99,
+      "currency": "USD",
+      "discount": null
+    },
+    "images": {
+      "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/553850/header.jpg",
+      "capsule": "https://cdn.cloudflare.steamstatic.com/steam/apps/553850/capsule_231x87.jpg",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/553850/page_bg_generated_v6b.jpg"
+    },
+    "screenshots": [
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/553850/ss_86835ba80d463b2fcfd43bf724641c6f49744c80.1920x1080.jpg",
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/553850/ss_37bc11e2f41851aa94c9ff8154e16d4c6d7d6f51.1920x1080.jpg",
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/553850/ss_ee75c3ef59c049d5a9d821217e4ef4608770a83e.1920x1080.jpg",
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/553850/ss_b8a3e74287ff27d2c3df4262dd271b3dc5ef6fe1.1920x1080.jpg"
+    ],
+    "genres": [
+      "Экшен",
+      "Кооператив",
+      "Шутер от третьего лица",
+      "Научная фантастика"
+    ],
+    "description": {
+      "short": "Сражайтесь за свободу в охваченной враждебными ордами галактике в ураганном кооперативном шутере.",
+      "full": "Вступайте в ряды Адских Десантников и несите управляемую демократию во все уголки галактики в кооперативе до четырех игроков с видом от третьего лица."
+    },
+    "steam": {
+      "appid": 553850,
+      "requiredAge": 18,
+      "isFree": false,
+      "releaseStatus": "released",
+      "url": "https://store.steampowered.com/app/553850/HELLDIVERS_2/"
+    },
+    "ratings": {
+      "totalPositive": 412000,
+      "totalNegative": 78000,
+      "score": 84
+    },
+    "popularity": {
+      "currentPlayers": 58200,
+      "peakAllTime": 458709,
+      "peakLast30Days": 72000
+    },
+    "features": {
+      "singlePlayer": false,
+      "multiplayer": true,
+      "coop": true,
+      "pvp": false,
+      "crossPlatform": true
+    },
+    "languages": [
+      {
+        "code": "ru",
+        "name": "Русский",
+        "interface": true,
+        "audio": false,
+        "subtitles": true
+      },
+      {
+        "code": "en",
+        "name": "English",
+        "interface": true,
+        "audio": true,
+        "subtitles": true
+      }
+    ],
+    "lastUpdated": "2026-02-24T10:00:00Z"
+  },
+  {
+    "id": 1172470,
+    "name": "Apex Legends",
+    "type": "game",
+    "developer": "Respawn Entertainment",
+    "publisher": "Electronic Arts",
+    "releaseDate": "2020-11-04",
+    "platforms": ["windows", "steamos"],
+    "price": {
+      "base": 0,
+      "current": 0,
+      "currency": "USD",
+      "discount": null
+    },
+    "images": {
+      "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/1172470/header.jpg",
+      "capsule": "https://cdn.cloudflare.steamstatic.com/steam/apps/1172470/capsule_231x87.jpg",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/1172470/page_bg_generated_v6b.jpg"
+    },
+    "screenshots": [
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/1172470/ss_ee75c3ef59c049d5a9d821217e4ef4608770a83e.1920x1080.jpg",
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/1172470/ss_86835ba80d463b2fcfd43bf724641c6f49744c80.1920x1080.jpg",
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/1172470/ss_c160da2f5b5b15be8fa4f69f8c6ebae6a9e1e956.1920x1080.jpg",
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/1172470/ss_37bc11e2f41851aa94c9ff8154e16d4c6d7d6f51.1920x1080.jpg"
+    ],
+    "genres": [
+      "Бесплатно",
+      "Королевская битва",
+      "Шутер от первого лица",
+      "Мультиплеер"
+    ],
+    "description": {
+      "short": "Бесплатный геройский шутер в жанре «королевская битва», где легендарные персонажи сражаются за славу и богатство.",
+      "full": "Освойте уникальный арсенал мощного оружия и способностей легендарных бойцов в командных битвах за звание чемпиона арены Apex."
+    },
+    "steam": {
+      "appid": 1172470,
+      "requiredAge": 16,
+      "isFree": true,
+      "releaseStatus": "released",
+      "url": "https://store.steampowered.com/app/1172470/Apex_Legends/"
+    },
+    "ratings": {
+      "totalPositive": 560000,
+      "totalNegative": 145000,
+      "score": 79
+    },
+    "popularity": {
+      "currentPlayers": 135000,
+      "peakAllTime": 624473,
+      "peakLast30Days": 210000
+    },
+    "features": {
+      "singlePlayer": false,
+      "multiplayer": true,
+      "coop": true,
+      "pvp": true,
+      "crossPlatform": true
+    },
+    "languages": [
+      {
+        "code": "ru",
+        "name": "Русский",
+        "interface": true,
+        "audio": true,
+        "subtitles": true
+      },
+      {
+        "code": "en",
+        "name": "English",
+        "interface": true,
+        "audio": true,
+        "subtitles": true
+      }
+    ],
+    "lastUpdated": "2026-02-24T10:00:00Z"
+  },
+  {
+    "id": 271590,
+    "name": "Grand Theft Auto V",
+    "type": "game",
+    "developer": "Rockstar North",
+    "publisher": "Rockstar Games",
+    "releaseDate": "2015-04-14",
+    "platforms": ["windows"],
+    "price": {
+      "base": 29.98,
+      "current": 14.99,
+      "currency": "USD",
+      "discount": 50
+    },
+    "images": {
+      "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/271590/header.jpg",
+      "capsule": "https://cdn.cloudflare.steamstatic.com/steam/apps/271590/capsule_231x87.jpg",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/271590/page_bg_generated_v6b.jpg"
+    },
+    "screenshots": [
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/271590/ss_8d348a58f44ff9ebdd552ccb1da8dbe8ebc7aa78.1920x1080.jpg",
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/271590/ss_5fa5fb40bf1d871be399ec6f1aa921f08a94ee7e.1920x1080.jpg",
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/271590/ss_9fb51e707dc8793b5843a8ce904b7bc5a4e5186b.1920x1080.jpg",
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/271590/ss_c539df052a6a66a1a4574977aa8eb2f71f654b0c.1920x1080.jpg"
+    ],
+    "genres": ["Открытый мир", "Экшен", "Мультиплеер", "Криминал"],
+    "description": {
+      "short": "Криминальный боевик с открытым миром, снискавший всемирное признание критиков.",
+      "full": "Чтобы выжить в городе, где нельзя доверять никому, юный уличный ловчила, отошедший от дел грабитель банков и пугающий психопат должны совершить серию дерзких налетов."
+    },
+    "steam": {
+      "appid": 271590,
+      "requiredAge": 18,
+      "isFree": false,
+      "releaseStatus": "released",
+      "url": "https://store.steampowered.com/app/271590/Grand_Theft_Auto_V/"
+    },
+    "ratings": {
+      "totalPositive": 1250000,
+      "totalNegative": 215000,
+      "score": 85
+    },
+    "popularity": {
+      "currentPlayers": 112000,
+      "peakAllTime": 364548,
+      "peakLast30Days": 145000
+    },
+    "features": {
+      "singlePlayer": true,
+      "multiplayer": true,
+      "coop": true,
+      "pvp": true,
+      "crossPlatform": false
+    },
+    "languages": [
+      {
+        "code": "ru",
+        "name": "Русский",
+        "interface": true,
+        "audio": false,
+        "subtitles": true
+      },
+      {
+        "code": "en",
+        "name": "English",
+        "interface": true,
+        "audio": true,
+        "subtitles": true
+      }
+    ],
+    "lastUpdated": "2026-02-24T10:00:00Z"
+  },
+  {
+    "id": 367520,
+    "name": "Hollow Knight",
+    "type": "game",
+    "developer": "Team Cherry",
+    "publisher": "Team Cherry",
+    "releaseDate": "2017-02-24",
+    "platforms": ["windows", "mac", "steamos"],
+    "price": {
+      "base": 14.99,
+      "current": 7.49,
+      "currency": "USD",
+      "discount": 50
+    },
+    "images": {
+      "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/367520/header.jpg",
+      "capsule": "https://cdn.cloudflare.steamstatic.com/steam/apps/367520/capsule_231x87.jpg",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/367520/page_bg_generated_v6b.jpg"
+    },
+    "screenshots": [
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/367520/ss_c8c8da636ea1f8f3fc76d756852bb04c86518cb4.1920x1080.jpg",
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/367520/ss_ee75c3ef59c049d5a9d821217e4ef4608770a83e.1920x1080.jpg",
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/367520/ss_37bc11e2f41851aa94c9ff8154e16d4c6d7d6f51.1920x1080.jpg",
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/367520/ss_b8a3e74287ff27d2c3df4262dd271b3dc5ef6fe1.1920x1080.jpg"
+    ],
+    "genres": ["Метроидвания", "Сложная", "Платформер", "2D"],
+    "description": {
+      "short": "Завораживающее приключение в мрачном подземном королевстве жуков и героев.",
+      "full": "Исследуйте переплетающиеся пещеры древнего королевства Халлоунест, сразитесь с зараженными тварями и подружитесь с чудными жуками в классическом 2D-приключении с рисованной анимацией."
+    },
+    "steam": {
+      "appid": 367520,
+      "requiredAge": 0,
+      "isFree": false,
+      "releaseStatus": "released",
+      "url": "https://store.steampowered.com/app/367520/Hollow_Knight/"
+    },
+    "ratings": {
+      "totalPositive": 320000,
+      "totalNegative": 9200,
+      "score": 97
+    },
+    "popularity": {
+      "currentPlayers": 18400,
+      "peakAllTime": 20324,
+      "peakLast30Days": 22000
+    },
+    "features": {
+      "singlePlayer": true,
+      "multiplayer": false,
+      "coop": false,
+      "pvp": false,
+      "crossPlatform": false
+    },
+    "languages": [
+      {
+        "code": "ru",
+        "name": "Русский",
+        "interface": true,
+        "audio": false,
+        "subtitles": true
+      },
+      {
+        "code": "en",
+        "name": "English",
+        "interface": true,
+        "audio": true,
+        "subtitles": true
+      }
+    ],
+    "lastUpdated": "2026-02-24T10:00:00Z"
+  },
+  {
+    "id": 105600,
+    "name": "Terraria",
+    "type": "game",
+    "developer": "Re-Logic",
+    "publisher": "Re-Logic",
+    "releaseDate": "2011-05-16",
+    "platforms": ["windows", "mac", "steamos"],
+    "price": {
+      "base": 9.99,
+      "current": 4.99,
+      "currency": "USD",
+      "discount": 50
+    },
+    "images": {
+      "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/105600/header.jpg",
+      "capsule": "https://cdn.cloudflare.steamstatic.com/steam/apps/105600/capsule_231x87.jpg",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/105600/page_bg_generated_v6b.jpg"
+    },
+    "screenshots": [
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/105600/ss_37bc11e2f41851aa94c9ff8154e16d4c6d7d6f51.1920x1080.jpg",
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/105600/ss_86835ba80d463b2fcfd43bf724641c6f49744c80.1920x1080.jpg",
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/105600/ss_c160da2f5b5b15be8fa4f69f8c6ebae6a9e1e956.1920x1080.jpg",
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/105600/ss_ee75c3ef59c049d5a9d821217e4ef4608770a83e.1920x1080.jpg"
+    ],
+    "genres": ["Песочница", "Выживание", "2D", "Кооператив", "Приключение"],
+    "description": {
+      "short": "Копайте, сражайтесь, исследуйте и стройте! Весь мир — ваша игровая площадка.",
+      "full": "Бесконечное двухмерное приключение с процедурной генерацией, сотнями видов оружия, монстров, боссов и неограниченными возможностями для строительства."
+    },
+    "steam": {
+      "appid": 105600,
+      "requiredAge": 0,
+      "isFree": false,
+      "releaseStatus": "released",
+      "url": "https://store.steampowered.com/app/105600/Terraria/"
+    },
+    "ratings": {
+      "totalPositive": 1100000,
+      "totalNegative": 21000,
+      "score": 97
+    },
+    "popularity": {
+      "currentPlayers": 45000,
+      "peakAllTime": 489886,
+      "peakLast30Days": 61000
+    },
+    "features": {
+      "singlePlayer": true,
+      "multiplayer": true,
+      "coop": true,
+      "pvp": true,
+      "crossPlatform": false
+    },
+    "languages": [
+      {
+        "code": "ru",
+        "name": "Русский",
+        "interface": true,
+        "audio": false,
+        "subtitles": true
+      },
+      {
+        "code": "en",
+        "name": "English",
+        "interface": true,
+        "audio": true,
+        "subtitles": true
+      }
+    ],
+    "lastUpdated": "2026-02-24T10:00:00Z"
+  },
+  {
+    "id": 620,
+    "name": "Portal 2",
+    "type": "game",
+    "developer": "Valve",
+    "publisher": "Valve",
+    "releaseDate": "2011-04-18",
+    "platforms": ["windows", "mac", "steamos"],
+    "price": {
+      "base": 9.99,
+      "current": 1.99,
+      "currency": "USD",
+      "discount": 80
+    },
+    "images": {
+      "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/620/header.jpg",
+      "capsule": "https://cdn.cloudflare.steamstatic.com/steam/apps/620/capsule_231x87.jpg",
+      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/620/page_bg_generated_v6b.jpg"
+    },
+    "screenshots": [
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/620/ss_ee75c3ef59c049d5a9d821217e4ef4608770a83e.1920x1080.jpg",
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/620/ss_86835ba80d463b2fcfd43bf724641c6f49744c80.1920x1080.jpg",
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/620/ss_37bc11e2f41851aa94c9ff8154e16d4c6d7d6f51.1920x1080.jpg",
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/620/ss_b8a3e74287ff27d2c3df4262dd271b3dc5ef6fe1.1920x1080.jpg"
+    ],
+    "genres": [
+      "Головоломка",
+      "Кооператив",
+      "От первого лица",
+      "Классика",
+      "Юмор"
+    ],
+    "description": {
+      "short": "Инновационная головоломка от первого лица от Valve с одиночной кампанией и совместной игрой.",
+      "full": "Используйте портальную пушку, чтобы перемещаться в пространстве лабораторий Aperture Science под саркастические комментарии искусственного интеллекта GLaDOS."
+    },
+    "steam": {
+      "appid": 620,
+      "requiredAge": 0,
+      "isFree": false,
+      "releaseStatus": "released",
+      "url": "https://store.steampowered.com/app/620/Portal_2/"
+    },
+    "ratings": {
+      "totalPositive": 360000,
+      "totalNegative": 4500,
+      "score": 98
+    },
+    "popularity": {
+      "currentPlayers": 4200,
+      "peakAllTime": 71221,
+      "peakLast30Days": 6500
+    },
+    "features": {
+      "singlePlayer": true,
+      "multiplayer": true,
+      "coop": true,
+      "pvp": false,
+      "crossPlatform": true
+    },
+    "languages": [
+      {
+        "code": "ru",
+        "name": "Русский",
+        "interface": true,
+        "audio": true,
+        "subtitles": true
+      },
+      {
+        "code": "en",
+        "name": "English",
+        "interface": true,
+        "audio": true,
+        "subtitles": true
+      }
+    ],
+    "lastUpdated": "2026-02-24T10:00:00Z"
   }
 ]

@@ -1,13 +1,43 @@
 ---
+// Подменю магазина Steam (Store Subnavigation)
 import PageHeader from "@components/app/PageHeader.astro";
+
+interface Props {
+  subpage?: "home" | "browse" | "discover" | "wishlist" | "cart";
+}
+
+const { subpage = "home" } = Astro.props;
+
+const subnavItems = [
+  { id: "home", label: "Главная", href: "/store" },
+  { id: "browse", label: "Каталог", href: "/store/browse" },
+  { id: "discover", label: "Очередь открытий", href: "/store/discover" },
+  { id: "wishlist", label: "Список желаемого", href: "/store/wishlist" },
+  { id: "cart", label: "Корзина", href: "/store/cart" },
+];
 ---
 
 <PageHeader>
-  <div class="_nav">
-    <a class="+current" href="/store">Главная</a>
-    <a href="/store/browse">Каталог</a>
-    <a href="/store/discover">Discover</a>
-    <a href="/store/wishlist">Избранное</a>
-    <a href="/store/cart">Корзина</a>
-  </div>
+  <nav class="store-subnav flex items-center justify-between w-full max-w-[1388px] mx-auto px-6 py-2.5">
+    <div class="flex items-center gap-2 overflow-x-auto">
+      {subnavItems.map((item) => (
+        <a
+          href={item.href}
+          class="subnav-link px-4 py-2 text-sm font-semibold transition-all duration-200 border hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
+          class:list={[
+            subpage === item.id
+              ? "bg-(--app-color-secondary) text-white border-white/10 font-bold shadow-md"
+              : "text-(--app-color-text-secondary) hover:text-white hover:bg-white/5 border-transparent",
+          ]}
+        >
+          {item.label}
+        </a>
+      ))}
+    </div>
+
+    <div class="hidden md:flex items-center gap-3 text-sm text-(--app-color-text-secondary)">
+      <span class="inline-block w-2.5 h-2.5 bg-emerald-500"></span>
+      <span>Скидки весенней распродажи активны</span>
+    </div>
+  </nav>
 </PageHeader>

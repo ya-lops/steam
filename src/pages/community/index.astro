@@ -1,0 +1,351 @@
+---
+// Страница Центра Сообщества (Steam Community Hub) на HTMX + Alpine.js
+import AppLayout from "@/layouts/AppLayout.astro";
+import Container from "@/components/ui/Container.astro";
+import HeartWishIcon from "@icons/heart.svg";
+import ChatIcon from "@icons/chat.svg";
+import CloseIcon from "@icons/close.svg";
+
+const communityPosts = [
+  {
+    author: "CyberSamurai",
+    avatar:
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/header.jpg",
+    game: "Cyberpunk 2077",
+    image:
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/ss_87ea283ed7a2be783ffad38448ec6291a134ae5c.1920x1080.jpg",
+    caption:
+      "Ночной вид на Джапан-таун с трассировкой лучей Overdrive. Невероятная атмосфера!",
+    likes: 1420,
+    comments: 84,
+  },
+  {
+    author: "EldenLord",
+    avatar:
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/header.jpg",
+    game: "ELDEN RING",
+    image:
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/ss_37bc11e2f41851aa94c9ff8154e16d4c6d7d6f51.1920x1080.jpg",
+    caption: "Перед битвой у Древа Эрд. 120 попыток, но победа будет за нами!",
+    likes: 2150,
+    comments: 132,
+  },
+  {
+    author: "DemocracyOfficer",
+    avatar:
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/553850/header.jpg",
+    game: "HELLDIVERS™ 2",
+    image:
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/553850/ss_ee75c3ef59c049d5a9d821217e4ef4608770a83e.1920x1080.jpg",
+    caption: "Успешная эвакуация на уровне сложности 9! За Супер-Землю!",
+    likes: 980,
+    comments: 45,
+  },
+  {
+    author: "GeraltOfRivia",
+    avatar:
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/292030/header.jpg",
+    game: "The Witcher 3: Wild Hunt",
+    image:
+      "https://cdn.cloudflare.steamstatic.com/steam/apps/292030/ss_107600c1337e0d08d2f7d32a37126078170d2718.1920x1080.jpg",
+    caption:
+      "Закат на Скеллиге под любимый саундтрек. Лучшая игра всех времён.",
+    likes: 3410,
+    comments: 210,
+  },
+];
+
+const workshopMods = [
+  {
+    title: "HD Reworked Project 4K",
+    game: "The Witcher 3",
+    subs: "1.2M",
+    rating: "★★★★★",
+    author: "HalkHogan",
+  },
+  {
+    title: "Clean Competitive Radar HUD",
+    game: "Counter-Strike 2",
+    subs: "840K",
+    rating: "★★★★★",
+    author: "ViperCS",
+  },
+  {
+    title: "UI Improvements & Inventory Sorting",
+    game: "Baldur's Gate 3",
+    subs: "620K",
+    rating: "★★★★★",
+    author: "Norbyte",
+  },
+  {
+    title: "Better Fast Travel & Map Waypoints",
+    game: "Cyberpunk 2077",
+    subs: "450K",
+    rating: "★★★★☆",
+    author: "NexusTeam",
+  },
+];
+---
+
+<AppLayout title="Центр сообщества — Steam :RE" page="community">
+  <Container class="py-10 max-w-6xl animate-fade-in-up" x-data="{ uploadOpen: false }">
+    <!-- Шапка сообщества с мягкими рамками -->
+    <div class="p-8 bg-(--app-color-bg-highlight) border border-white/5 shadow-2xl mb-8">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-(--app-color-primary) bg-white/5 px-2.5 py-1 border border-white/5">
+            Сообщество игроков
+          </span>
+          <h1 class="text-3xl md:text-4xl font-extrabold text-white mt-2">
+            Центр активности сообщества
+          </h1>
+          <p class="text-sm text-gray-300 mt-1 max-w-xl">
+            Смотрите лучшие скриншоты, загружайте модификации из Мастерской,
+            обсуждайте тактики и делитесь творчеством с другими игроками.
+          </p>
+        </div>
+
+        <div>
+          <button
+            type="button"
+            @click="$refs.uploadDialog.showModal()"
+            class="px-5 py-2.5 bg-(--app-color-secondary) hover:bg-(--app-color-secondary-hover) text-white font-bold text-xs transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 border border-white/10 cursor-pointer shadow"
+          >
+            + Загрузить скриншот
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Сетка активности сообщества и Мастерской -->
+    <div class="grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-8">
+      <!-- Лента публикаций с HTMX Infinite Scroll -->
+      <div class="flex flex-col gap-6" id="community-posts-container">
+        <div class="flex items-center justify-between pb-2 border-b border-white/5">
+          <h2 class="text-base font-bold text-white uppercase tracking-wider">
+            Популярные скриншоты
+          </h2>
+          <span class="text-xs text-sky-400 font-bold">Сегодня в тренде</span>
+        </div>
+
+        {
+          communityPosts.map((post) => (
+            <div
+              class="p-6 bg-(--app-color-bg-highlight) border border-white/5 shadow-xl flex flex-col gap-4 transition-all duration-200 hover:border-white/10 hover:shadow-2xl"
+              x-data={`{ liked: false, likes: ${post.likes} }`}
+            >
+              <!-- Автор публикации -->
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <img
+                    src={post.avatar}
+                    alt={post.author}
+                    class="w-10 h-10 object-cover border border-white/5 shrink-0"
+                    loading="lazy"
+                  />
+                  <div>
+                    <div class="text-sm font-bold text-white">{post.author}</div>
+                    <div class="text-xs text-sky-400">играет в {post.game}</div>
+                  </div>
+                </div>
+
+                <span class="text-xs text-gray-400">3 ч. назад</span>
+              </div>
+
+              <!-- Скриншот -->
+              <div class="overflow-hidden relative shadow-lg bg-black aspect-video border border-white/5 group">
+                <img
+                  src={post.image}
+                  alt={post.caption}
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-102"
+                  loading="lazy"
+                />
+              </div>
+
+              <p class="text-sm text-gray-300 leading-relaxed">{post.caption}</p>
+
+              <!-- Кнопки лайков и комментариев на Alpine.js -->
+              <div class="flex items-center justify-between pt-3 border-t border-white/5 text-xs text-gray-400">
+                <div class="flex items-center gap-5">
+                  <button
+                    type="button"
+                    class="flex items-center gap-2 hover:text-red-400 transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer"
+                    :class="liked ? 'text-red-400 font-bold' : 'text-gray-300'"
+                    @click="liked = !liked; likes = liked ? likes + 1 : likes - 1; if(window.SteamStore) window.SteamStore.showToast(liked ? 'Вы оценили скриншот!' : 'Оценка отменена', 'info')"
+                  >
+                    <span class="text-red-400">
+                      <HeartWishIcon class="w-4 h-4" />
+                    </span>
+                    <span class="like-count font-bold" x-text="likes.toLocaleString()">
+                      {post.likes}
+                    </span>
+                  </button>
+
+                  <div class="flex items-center gap-2">
+                    <ChatIcon class="w-4 h-4" />
+                    <span>{post.comments} комментариев</span>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  class="hover:text-white transition-colors cursor-pointer"
+                  @click="if(window.SteamStore) window.SteamStore.showToast('Ссылка скопирована в буфер', 'info')"
+                >
+                  Поделиться
+                </button>
+              </div>
+            </div>
+          ))
+        }
+
+        <!-- HTMX триггер для динамической подгрузки следующих скриншотов -->
+        <div
+          id="community-scroll-sentinel"
+          hx-get="/partials/community/more-posts"
+          hx-trigger="revealed"
+          hx-swap="outerHTML"
+          class="p-6 bg-white/[0.02] border border-white/5 text-center text-sky-400 flex flex-col items-center gap-2"
+        >
+          <div class="w-5 h-5 border-2 border-sky-400 border-t-transparent animate-spin" />
+          <span class="text-xs font-semibold">HTMX загружает следующие публикации сообщества...</span>
+        </div>
+      </div>
+
+      <!-- Мастерская и Горячие темы -->
+      <div class="flex flex-col gap-6">
+        <!-- Мастерская Steam -->
+        <div class="p-5 bg-(--app-color-bg-highlight) border border-white/10 shadow-xl">
+          <div class="flex items-center justify-between pb-3 border-b border-white/10 mb-4">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-sky-400">
+              Мастерская Steam (Моды)
+            </h3>
+            <span class="text-xs text-gray-400">Топ недели</span>
+          </div>
+
+          <div class="flex flex-col gap-3">
+            {
+              workshopMods.map((mod) => (
+                <div
+                  class="p-3 bg-white/5 border border-white/5 flex flex-col gap-2"
+                  x-data="{ subscribed: false }"
+                >
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="min-w-0">
+                      <div class="text-xs font-bold text-white truncate">
+                        {mod.title}
+                      </div>
+                      <div class="text-xs text-gray-400 mt-0.5">
+                        {mod.game} • {mod.author}
+                      </div>
+                    </div>
+                    <span class="text-xs text-amber-400 font-bold shrink-0">
+                      {mod.rating}
+                    </span>
+                  </div>
+
+                  <div class="flex items-center justify-between pt-1 text-xs">
+                    <span class="text-gray-400">{mod.subs} подписчиков</span>
+                    <button
+                      type="button"
+                      @click="subscribed = !subscribed; if(window.SteamStore) window.SteamStore.showToast(subscribed ? 'Модификация добавлена в очередь загрузки' : 'Подписка отменена', 'info')"
+                      class="px-3 py-1 font-bold text-xs border transition-colors cursor-pointer"
+                      :class="subscribed ? 'bg-emerald-600 text-white border-black/20' : 'bg-white/5 hover:bg-(--app-color-secondary) text-white border-white/5'"
+                      x-text="subscribed ? 'Подписан ✓' : '+ Подписаться'"
+                    >
+                      + Подписаться
+                    </button>
+                  </div>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+
+        <!-- Обсуждения -->
+        <div class="p-5 bg-(--app-color-bg-highlight) border border-white/10 shadow-xl">
+          <div class="flex items-center justify-between pb-3 border-b border-white/10 mb-4">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-white">
+              Горячие обсуждения
+            </h3>
+            <span class="text-xs text-emerald-400 font-bold">Live</span>
+          </div>
+
+          <div class="flex flex-col gap-3">
+            {
+              [
+                {
+                  title: "Патч 2.13: лучшие билды для Phantom Liberty",
+                  replies: 284,
+                  game: "Cyberpunk 2077",
+                },
+                {
+                  title: "Гайд по победе над Маленией на чистом парировании",
+                  replies: 512,
+                  game: "ELDEN RING",
+                },
+                {
+                  title: "Советы новичкам по зачистке автоматов",
+                  replies: 198,
+                  game: "HELLDIVERS™ 2",
+                },
+                {
+                  title: "Новая операция в CS2: слухи и дата выхода",
+                  replies: 890,
+                  game: "Counter-Strike 2",
+                },
+              ].map((disc) => (
+                <div
+                  class="p-3 bg-white/[0.02] hover:bg-white/5 transition-colors border border-transparent hover:border-white/5 cursor-pointer"
+                  onclick="if(window.SteamStore) window.SteamStore.showToast('Переход к ветке обсуждения...', 'info')"
+                >
+                  <div class="text-xs font-bold text-white hover:text-sky-300 transition-colors leading-snug">
+                    {disc.title}
+                  </div>
+                  <div class="flex items-center gap-2 mt-1 text-xs text-gray-400">
+                    <span class="text-sky-400 font-semibold">{disc.game}</span>
+                    <span>•</span>
+                    <span>{disc.replies} ответов</span>
+                  </div>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Нативный HTML5 диалог для загрузки скриншота -->
+    <dialog
+      x-ref="uploadDialog"
+      class="bg-(--app-color-bg-surface-10) text-white border border-white/10 p-8 shadow-2xl max-w-md w-full m-auto backdrop:bg-black/85 backdrop:backdrop-blur-sm"
+    >
+      <div class="flex items-center justify-between mb-4 border-b border-white/10 pb-3">
+        <h3 class="text-lg font-bold">Загрузка скриншота</h3>
+        <button
+          type="button"
+          @click="$refs.uploadDialog.close()"
+          class="text-gray-400 hover:text-white"
+        >
+          <CloseIcon class="w-4 h-4" />
+        </button>
+      </div>
+
+      <div class="flex flex-col gap-4 text-sm text-gray-300">
+        <p>
+          Скриншоты автоматически импортируются из оверлея Steam по нажатию клавиши <kbd class="px-2 py-0.5 bg-black/40 border border-white/10 text-white font-mono">F12</kbd>.
+        </p>
+        <div class="p-6 border-2 border-dashed border-white/15 bg-black/20 text-center text-xs text-gray-400">
+          Перетащите файл изображения (.jpg, .png) или выберите из галереи Steam
+        </div>
+        <button
+          type="button"
+          @click="$refs.uploadDialog.close(); if(window.SteamStore) window.SteamStore.showToast('Скриншот успешно отправлен на модерацию', 'success')"
+          class="w-full py-2.5 bg-(--app-color-primary) text-black font-bold uppercase tracking-wider text-xs hover:bg-sky-300 transition-colors cursor-pointer"
+        >
+          Опубликовать
+        </button>
+      </div>
+    </dialog>
+  </Container>
+</AppLayout>

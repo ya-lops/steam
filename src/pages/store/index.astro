@@ -1,105 +1,66 @@
 ---
+// Главная страница магазина Steam (Steam Store Homepage)
 import StoreHeader from "@/components/store/StoreHeader.astro";
-import StoreSection from "@/components/store/StoreSection.astro";
-import ProductCard from "@/components/ui/card/ProductCard.astro";
-import ProductCardCategory from "@/components/ui/card/ProductCardCategory.astro";
-import ProductCardFeature from "@/components/ui/card/ProductCardFeature.astro";
 import Container from "@/components/ui/Container.astro";
 import AppLayout from "@/layouts/AppLayout.astro";
+import SectionFeatured from "@/pages/partials/store/SectionFeatured.astro";
+import SectionSpecials from "@/pages/partials/store/SectionSpecials.astro";
+import SectionCategories from "@/pages/partials/store/SectionCategories.astro";
+import SectionFree from "@/pages/partials/store/SectionFree.astro";
+import SectionBestsellers from "@/pages/partials/store/SectionBestsellers.astro";
+import ProductCardSkeleton from "@/components/ui/card/ProductCardSkeleton.astro";
 
 import HeroImg from "@/assets/images/store/home_header_bg.png";
 
 const { hero = HeroImg } = Astro.props;
 ---
 
-<AppLayout page="store">
-  <StoreHeader />
+<AppLayout title="Магазин Steam :RE" page="store">
+  <StoreHeader subpage="home" />
 
-  <div class="app-store-hero bg-accent-success">
-    <img src={hero.src} fetchpriority="high" loading="eager" />
+  <!-- Главная витрина магазина со стильным нативным фоном Steam в естественном потоке (без абсолютного позиционирования и отрицательных отступов) -->
+  <div
+    class="store-hero-wrapper bg-no-repeat bg-top pt-6 pb-12"
+    style={`background-image: linear-gradient(to bottom, rgba(27, 40, 56, 0.4) 0%, rgba(27, 40, 56, 0.9) 450px, #1b2838 650px), url('${hero.src}'); background-size: 100% auto;`}
+  >
+    <Container class="flex flex-col gap-16">
+      <div id="section-featured" class="animate-fade-in-up">
+        <SectionFeatured />
+      </div>
+
+      <!-- Серверный остров: Специальные предложения со скелетоном -->
+      <div id="section-specials" class="animate-fade-in-up">
+        <SectionSpecials server:defer>
+          <div slot="fallback" class="flex flex-col gap-4">
+            <div class="h-6 w-52 steam-skeleton"></div>
+            <ProductCardSkeleton count={3} />
+          </div>
+        </SectionSpecials>
+      </div>
+
+      <div id="section-categories" class="animate-fade-in-up">
+        <SectionCategories />
+      </div>
+
+      <!-- Серверный остров: Лидеры продаж со скелетоном -->
+      <div id="section-bestsellers" class="animate-fade-in-up">
+        <SectionBestsellers server:defer>
+          <div slot="fallback" class="flex flex-col gap-4">
+            <div class="h-6 w-44 steam-skeleton"></div>
+            <ProductCardSkeleton count={3} />
+          </div>
+        </SectionBestsellers>
+      </div>
+
+      <!-- Серверный остров: Бесплатные игры со скелетоном -->
+      <div id="section-free" class="animate-fade-in-up">
+        <SectionFree server:defer>
+          <div slot="fallback" class="flex flex-col gap-4">
+            <div class="h-6 w-48 steam-skeleton"></div>
+            <ProductCardSkeleton count={3} />
+          </div>
+        </SectionFree>
+      </div>
+    </Container>
   </div>
-
-  <Container class="flex flex-col gap-40">
-    <StoreSection title="Популярное и рекомендуемое">
-      <ProductCardFeature />
-    </StoreSection>
-
-    <StoreSection
-      title="Специальные предложения"
-      href="#more-special-products-link"
-    >
-      <div class="grid grid-cols-3 gap-4">
-        <ProductCard productId={1086940} />
-        <ProductCard productId={275850} />
-        <ProductCard productId={413150} />
-      </div>
-    </StoreSection>
-
-    <StoreSection title="Категории">
-      <div class="grid grid-cols-5 gap-4">
-        <ProductCardCategory
-          href="#link-category"
-          title="Файтинг"
-          bgColor="#171124"
-          bgImageSrc="https://store.akamai.steamstatic.com/categories/homepageimage/category/fighting_martial_arts?cc=us&l=russian&v=2"
-        />
-        <ProductCardCategory
-          href="#link-category"
-          title="Бесплатные"
-          bgColor="#0E1325"
-          bgImageSrc="https://store.akamai.steamstatic.com/categories/homepageimage/freetoplay?cc=us&l=russian&v=2"
-        />
-        <ProductCardCategory
-          href="#link-category"
-          title="Казуальные"
-          bgColor="#23374B"
-          bgImageSrc="https://store.akamai.steamstatic.com/categories/homepageimage/category/casual?cc=us&l=russian&v=2"
-        />
-        <ProductCardCategory
-          href="#link-category"
-          title="Спорт"
-          bgColor="#163F24"
-          bgImageSrc="https://store.akamai.steamstatic.com/categories/homepageimage/category/sports?cc=us&l=russian&v=2"
-        />
-        <ProductCardCategory
-          href="#link-category"
-          title="Симулятор"
-          bgColor="#583C1A"
-          bgImageSrc="https://store.akamai.steamstatic.com/categories/homepageimage/category/simulation?cc=us&l=russian&v=2"
-        />
-      </div>
-    </StoreSection>
-
-    <StoreSection title="Бесплатные" href="#more-free-products-link">
-      <div class="grid grid-cols-3 gap-4">
-        <ProductCard free />
-        <ProductCard free />
-        <ProductCard free />
-      </div>
-    </StoreSection>
-
-    <StoreSection title="Бестселлеры" href="#more-bestsellers-products-link">
-      <div class="grid grid-cols-2 gap-4">
-        <ProductCard productId={1086940} wide />
-        <ProductCard productId={730} wide />
-        <ProductCard productId={570} wide />
-        <ProductCard productId={578080} wide />
-        <ProductCard productId={252490} wide />
-        <ProductCard productId={1623730} wide />
-      </div>
-    </StoreSection>
-  </Container>
 </AppLayout>
-
-<style>
-  .app-store-hero {
-    display: flex;
-    justify-content: center;
-    padding-bottom: 400px;
-    margin-bottom: -350px;
-    background-image: linear-gradient(
-      #040011 60%,
-      var(--app-color-bg-surface-0)
-    );
-  }
-</style>

@@ -1,0 +1,221 @@
+---
+// Страница каталога всех игр магазина (Store Browse) на HTMX + Alpine.js
+import AppLayout from "@/layouts/AppLayout.astro";
+import StoreHeader from "@/components/store/StoreHeader.astro";
+import Container from "@/components/ui/Container.astro";
+import ProductCard from "@/components/ui/card/ProductCard.astro";
+import { getAllGames } from "@/lib/games";
+
+// Получаем все игры из коллекции контента
+const gamesData = await getAllGames();
+
+const genres = [
+  "Все",
+  "Экшен",
+  "Ролевая игра",
+  "Шутер",
+  "Открытый мир",
+  "Бесплатно",
+  "Кооператив",
+  "Выживание",
+  "Головоломка",
+  "Киберпанк",
+];
+
+// Чтение начальных параметров из URL запроса
+const url = Astro.url;
+const initialGenre = url.searchParams.get("genre") || "Все";
+const initialFilter = url.searchParams.get("filter") || "";
+const initialSort = url.searchParams.get("sort") || "popular";
+const initialSearch = (url.searchParams.get("search") || "").toLowerCase().trim();
+
+// Серверная фильтрация первой порции игр под URL-параметры
+let filteredGames = gamesData.filter((g) => {
+  if (initialGenre !== "Все" && !g.genres.includes(initialGenre)) return false;
+  if (initialFilter === "discount" && (!g.price.discount || g.price.discount <= 0))
+    return false;
+  if (initialFilter === "free" && g.price.current > 0) return false;
+  if (initialSearch && !g.name.toLowerCase().includes(initialSearch)) return false;
+  return true;
+});
+
+filteredGames.sort((a, b) => {
+  if (initialSort === "rating") return b.ratings.score - a.ratings.score;
+  if (initialSort === "price-asc") return a.price.current - b.price.current;
+  if (initialSort === "price-desc") return b.price.current - a.price.current;
+  if (initialSort === "discount")
+    return (b.price.discount || 0) - (a.price.discount || 0);
+  if (initialSort === "name") return a.name.localeCompare(b.name);
+  return b.popularity.currentPlayers - a.popularity.currentPlayers;
+});
+
+const initialGames = filteredGames.slice(0, 8);
+const hasMoreInitial = filteredGames.length > 8;
+---
+
+<AppLayout title="Каталог игр — Steam :RE" page="store">
+  <StoreHeader subpage="browse" />
+
+  <Container
+    class="py-10 flex flex-col gap-8 animate-fade-in-up"
+    x-data={`{
+      currentGenre: '${initialGenre.replace(/'/g, "\\'")}',
+      filter: '${initialFilter}',
+      sort: '${initialSort}',
+      search: '${initialSearch.replace(/'/g, "\\'")}',
+      reset() {
+        this.currentGenre = 'Все';
+        this.filter = '';
+        this.sort = 'popular';
+        this.search = '';
+        $nextTick(() => {
+          htmx.trigger('#browse-filters-form', 'submit');
+        });
+      }
+    }`}
+  >
+    <!-- Заголовок и форма фильтрации через HTMX с мягкими, ненавязчивыми рамками -->
+    <form
+      id="browse-filters-form"
+      hx-get="/partials/store/browse-items"
+      hx-target="#browse-games-grid"
+      hx-swap="innerHTML"
+      hx-trigger="submit, change from:select, change from:input[type='hidden']"
+      class="flex flex-col gap-6 pb-6 border-b border-white/5"
+      @submit.prevent="htmx.trigger($el, 'submit')"
+    >
+      <input type="hidden" name="genre" :value="currentGenre" />
+      <input type="hidden" name="filter" :value="filter" />
+      <input type="hidden" name="page" value="1" />
+
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h1 class="text-3xl font-extrabold text-white tracking-wide">
+            Каталог игр
+          </h1>
+          <p class="text-sm text-(--app-color-text-secondary) mt-1">
+            Всего доступно{" "}
+            <span class="text-sky-400 font-bold">
+              {gamesData.length}
+            </span>{" "}
+            игр в каталоге Steam :RE
+          </p>
+        </div>
+
+        <!-- Поле поиска и выпадающий список сортировки -->
+        <div class="flex flex-wrap items-center gap-3">
+          <input
+            type="text"
+            name="search"
+            x-model="search"
+            placeholder="Поиск по названию..."
+            hx-get="/partials/store/browse-items"
+            hx-trigger="input changed delay:250ms, search"
+            hx-target="#browse-games-grid"
+            hx-include="#browse-filters-form"
+            class="bg-(--app-color-bg-highlight) border border-white/5 px-3.5 py-2 text-sm text-white placeholder-gray-400 focus:outline-none focus:border-(--app-color-primary)/40 transition-colors w-60"
+          />
+
+          <select
+            name="sort"
+            x-model="sort"
+            @change="htmx.trigger('#browse-filters-form', 'submit')"
+            class="bg-(--app-color-bg-highlight) border border-white/5 px-3 py-2 text-sm text-gray-200 focus:outline-none focus:border-(--app-color-primary)/40 transition-colors cursor-pointer"
+          >
+            <option value="popular">По популярности</option>
+            <option value="rating">По рейтингу</option>
+            <option value="price-asc">Сначала дешевле</option>
+            <option value="price-desc">Сначала дороже</option>
+            <option value="discount">По размеру скидки</option>
+            <option value="name">По алфавиту</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Кнопки фильтрации по жанрам с прямыми углами и плавным переключением -->
+      <div class="flex items-center gap-2 overflow-x-auto pb-2">
+        {
+          genres.map((genre) => (
+            <button
+              type="button"
+              @click={`currentGenre = '${genre}'; htmx.trigger('#browse-filters-form', 'submit')`}
+              class="px-4 py-2 text-sm font-semibold transition-all duration-200 border cursor-pointer shrink-0 hover:-translate-y-0.5 active:translate-y-0"
+              :class={`currentGenre === '${genre}' ? 'bg-(--app-color-secondary) text-white border-sky-400/40 font-bold shadow-md' : 'bg-white/5 text-gray-300 hover:bg-white/10 hover:text-white border-white/5'`}
+            >
+              {genre}
+            </button>
+          ))
+        }
+      </div>
+
+      <!-- Быстрые переключатели: Скидки / Бесплатные на Alpine -->
+      <div class="flex items-center gap-3">
+        <button
+          type="button"
+          @click="filter = (filter === 'discount' ? '' : 'discount'); htmx.trigger('#browse-filters-form', 'submit')"
+          class="px-3.5 py-1.5 border border-white/5 bg-white/5 text-xs font-semibold text-gray-300 transition-all duration-200 cursor-pointer hover:-translate-y-0.5"
+          :class="filter === 'discount' ? 'border-emerald-500/40 text-emerald-400 bg-emerald-950/40 font-bold shadow' : 'hover:border-emerald-400/30 hover:text-emerald-400'"
+        >
+          🔥 Только со скидкой
+        </button>
+
+        <button
+          type="button"
+          @click="filter = (filter === 'free' ? '' : 'free'); htmx.trigger('#browse-filters-form', 'submit')"
+          class="px-3.5 py-1.5 border border-white/5 bg-white/5 text-xs font-semibold text-gray-300 transition-all duration-200 cursor-pointer hover:-translate-y-0.5"
+          :class="filter === 'free' ? 'border-sky-500/40 text-sky-400 bg-sky-950/40 font-bold shadow' : 'hover:border-sky-400/30 hover:text-sky-400'"
+        >
+          🎁 Бесплатные
+        </button>
+
+        <button
+          type="button"
+          @click="reset()"
+          class="text-xs text-gray-400 hover:text-white ml-auto transition-colors cursor-pointer"
+        >
+          Сбросить фильтры
+        </button>
+      </div>
+    </form>
+
+    <!-- Сетка карточек с HTMX Infinite Scroll -->
+    <div
+      id="browse-games-grid"
+      class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"
+    >
+      {
+        initialGames.length === 0 ? (
+          <div class="col-span-full p-16 text-center bg-white/[0.02] border border-white/5">
+            <h3 class="text-xl font-bold text-white mb-2">Игры не найдены</h3>
+            <p class="text-sm text-(--app-color-text-secondary) mb-5">
+              Попробуйте изменить параметры поиска или фильтров
+            </p>
+          </div>
+        ) : (
+          initialGames.map((game) => (
+            <div class="browse-game-card-wrapper transition-all duration-200">
+              <ProductCard productId={game.id} />
+            </div>
+          ))
+        )
+      }
+
+      {
+        hasMoreInitial && (
+          <div
+            id="infinite-scroll-sentinel"
+            hx-get={`/partials/store/browse-items?page=2&genre=${encodeURIComponent(initialGenre)}&filter=${initialFilter}&sort=${initialSort}&search=${encodeURIComponent(initialSearch)}`}
+            hx-trigger="revealed"
+            hx-swap="outerHTML"
+            class="col-span-full py-8 flex flex-col items-center justify-center gap-3 text-sky-400"
+          >
+            <div class="w-6 h-6 border-2 border-sky-400 border-t-transparent animate-spin" />
+            <span class="text-sm font-semibold tracking-wide">
+              HTMX загружает следующие игры каталога...
+            </span>
+          </div>
+        )
+      }
+    </div>
+  </Container>
+</AppLayout>

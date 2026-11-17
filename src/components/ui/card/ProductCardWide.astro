@@ -1,0 +1,131 @@
+---
+// Широкая карточка игры для списков бестселлеров (Product Card Wide)
+import HeartWishIcon from "@icons/heart.svg";
+import WinOsLogo from "@icons/win-os-icon.svg";
+import { getGameById, getAllGames } from "@/lib/games";
+
+interface Props {
+  productId: number;
+  rank?: number;
+}
+
+const { productId, rank } = Astro.props;
+
+// Получаем игру из коллекции контента
+let product = await getGameById(productId);
+if (!product) {
+  const all = await getAllGames();
+  product = all[0];
+}
+
+const USD_TO_RUB = 80;
+
+const formatPrice = (priceInUSD: number) => {
+  if (priceInUSD === 0) return "Бесплатно";
+  const priceInRub = priceInUSD * USD_TO_RUB;
+  return priceInRub.toFixed(0) + " ₽";
+};
+
+const hasDiscount = product.price.discount && product.price.discount > 0;
+const oldPrice = hasDiscount ? formatPrice(product.price.base) : null;
+const newPrice = formatPrice(product.price.current);
+const discountPercent = hasDiscount ? product.price.discount : null;
+---
+
+<article class="app-product-card-wide group flex items-center justify-between gap-4 p-3.5 bg-(--app-color-bg-highlight) border border-white/5 hover:border-(--app-color-primary)/25 hover:shadow-xl hover:-translate-y-0.5 transition-all duration-200">
+  <a
+    href={`/product/${product.id}`}
+    class="flex items-center gap-4 flex-1 min-w-0"
+  >
+    {rank && (
+      <span class="rank-badge w-8 h-8 flex items-center justify-center bg-white/5 font-extrabold text-sm text-(--app-color-primary) border border-white/5 flex-shrink-0">
+        #{rank}
+      </span>
+    )}
+
+    <!-- Постер игры без абсолютных бейджей -->
+    <div class="capsule-wrap w-36 md:w-44 h-18 md:h-22 flex-shrink-0 overflow-hidden bg-black/40">
+      <img
+        src={product.images.capsule || product.images.header}
+        alt={product.name}
+        loading="lazy"
+        class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-104"
+      />
+    </div>
+
+    <!-- Текстовая информация -->
+    <div class="flex-1 min-w-0 flex flex-col justify-center">
+      <h3 class="font-bold text-base text-white group-hover:text-(--app-color-primary) transition-colors truncate">
+        {product.name}
+      </h3>
+
+      <div class="flex items-center gap-2 mt-1">
+        <WinOsLogo class="w-3.5 h-3.5 text-gray-400" />
+        <div class="flex items-center gap-1.5 overflow-hidden">
+          {product.genres.slice(0, 3).map((g) => (
+            <span class="text-xs text-(--app-color-text-secondary) bg-white/[0.04] px-2 py-0.5 truncate">
+              {g}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <div class="text-xs text-gray-400 mt-1.5 flex items-center gap-2">
+        <span class="text-sky-300 font-bold">{product.ratings.score}%</span>
+        <span>положительных отзывов</span>
+      </div>
+    </div>
+  </a>
+
+  <!-- Действия и цена в естественном потоке (без absolute) -->
+  <div class="flex items-center gap-3.5 flex-shrink-0">
+    <button
+      type="button"
+      class="p-2.5 bg-white/[0.04] hover:bg-red-500/20 text-gray-400 hover:text-red-400 border border-white/5 transition-colors cursor-pointer"
+      data-steam-action="toggle-wishlist"
+      data-game-id={product.id}
+      data-game-name={product.name}
+      title="Добавить в список желаемого"
+    >
+      <HeartWishIcon class="w-4 h-4" />
+    </button>
+
+    <div class="flex items-center gap-2 min-w-[75px] justify-end">
+      {hasDiscount && (
+        <span class="steam-discount-badge text-xs">
+          -{discountPercent}%
+        </span>
+      )}
+      <div class="text-right">
+        {hasDiscount && (
+          <div class="text-xs line-through text-gray-500">{oldPrice}</div>
+        )}
+        <div
+          class="text-base font-bold"
+          class:list={[
+            hasDiscount ? "text-(--app-color-accent-success)" : "text-white",
+          ]}
+        >
+          {newPrice}
+        </div>
+      </div>
+    </div>
+
+    <button
+      type="button"
+      class="px-4 py-2 font-bold text-xs shadow-sm transition-colors cursor-pointer"
+      class:list={[
+        product.price.current === 0
+          ? "bg-(--app-color-accent-success) hover:bg-lime-400 text-black border border-black/20"
+          : hasDiscount
+            ? "bg-(--app-color-accent-success) hover:bg-lime-400 text-black border border-black/20"
+            : "bg-(--app-color-secondary) hover:bg-(--app-color-secondary-hover) text-white border border-white/5",
+      ]}
+      data-steam-action="add-to-cart"
+      data-game-id={product.id}
+      data-game-name={product.name}
+    >
+      {product.price.current === 0 ? "Играть" : "В корзину"}
+    </button>
+  </div>
+</article>

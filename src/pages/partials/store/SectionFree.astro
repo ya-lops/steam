@@ -1,0 +1,19 @@
+---
+// Секция бесплатных игр (Free-to-Play)
+export const partial = true;
+
+import StoreSection from "@/components/store/StoreSection.astro";
+import ProductCard from "@/components/ui/card/ProductCard.astro";
+import { getFreeGames } from "@/lib/games";
+
+// Получаем бесплатные игры из коллекции контента
+const freeGames = await getFreeGames();
+---
+
+<StoreSection title="Бесплатные игры (Free-to-Play)" href="/store/browse?filter=free">
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+    {freeGames.map((game) => (
+      <ProductCard productId={game.id} free />
+    ))}
+  </div>
+</StoreSection>
