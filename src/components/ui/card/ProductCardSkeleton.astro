@@ -1,34 +1,52 @@
 ---
-// Компонент скелетонной заглушки для серверных островов (Server Islands) с прямыми углами
-interface Props {
+// Компонент скелетонной заглушки для карточек игр (Product Card Skeleton)
+export interface Props {
+  id?: string;
   count?: number;
+  class?: string;
+  style?: string;
 }
 
-const { count = 3 } = Astro.props;
+const {
+  id,
+  count = 3,
+  class: className,
+  style,
+} = Astro.props;
 ---
 
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+<div
+  {...(id && { id })}
+  class:list={[
+    "app-product-card-skeleton grid grid-cols-1 md:grid-cols-[repeat(2,minmax(0,1fr))] lg:grid-cols-[repeat(3,minmax(0,1fr))] gap-5",
+    className,
+  ]}
+  {...(style && { style })}
+  data-cmp="ProductCardSkeleton"
+>
   {
     Array.from({ length: count }).map(() => (
-      <div class="steam-card p-3 flex flex-col gap-3">
-        <!-- Заглушка постера игры с анимацией шиммера -->
-        <div class="w-full aspect-[16/9] steam-skeleton relative" />
-
-        <!-- Заглушка названия -->
-        <div class="h-5 w-3/4 steam-skeleton mt-1" />
-
-        <!-- Заглушка тегов и платформ -->
-        <div class="flex items-center gap-2 mt-auto">
-          <div class="h-4 w-16 steam-skeleton" />
-          <div class="h-4 w-12 steam-skeleton" />
-        </div>
-
-        <!-- Заглушка планки цен -->
-        <div class="flex items-center justify-between pt-2 border-t border-white/5">
-          <div class="h-6 w-14 steam-skeleton" />
-          <div class="h-6 w-20 steam-skeleton" />
+      <div class="_card p-4 flex flex-col gap-3 rounded-[5px]">
+        <div class="_poster w-full aspect-[379/197] steam-skeleton rounded-[3px]" />
+        <div class="_title h-5 w-3/4 steam-skeleton rounded-[3px] mt-1" />
+        <div class="_footer flex items-center justify-between pt-3 mt-auto">
+          <div class="h-6 w-14 steam-skeleton rounded-[3px]" />
+          <div class="h-8 w-24 steam-skeleton rounded-[3px]" />
         </div>
       </div>
     ))
   }
 </div>
+
+<style>
+  .app-product-card-skeleton {
+    & ._card {
+      background: var(--app-surface-card);
+      box-shadow: var(--app-edge-specular), var(--app-shadow-md);
+    }
+
+    & ._footer {
+      border-top: 1px solid rgba(128, 176, 224, 0.08);
+    }
+  }
+</style>

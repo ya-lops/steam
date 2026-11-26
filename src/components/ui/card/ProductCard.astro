@@ -1,144 +1,158 @@
 ---
-// Карточка продукта в магазине Steam (Product Card)
+// Карточка продукта в магазине Steam (Product Card) по дизайн-системе Figma (node 426:4456 / 426:4574)
 import ProductCardTooltip from "./ProductCardTooltip.astro";
+import Price from "@/components/ui/Price.astro";
+import Button from "@/components/ui/Button.astro";
 import HeartWishIcon from "@icons/heart.svg";
+import WinOsLogo from "@icons/win-os-icon.svg";
+import DownloadIcon from "@icons/download.svg";
 import { getGameById, getAllGames } from "@/lib/games";
 
-interface Props {
+export interface Props {
+  id?: string;
   free?: boolean;
   wide?: boolean;
+  inlineScroll?: boolean;
   productId?: number;
+  class?: string;
+  style?: string;
 }
 
-const { free, wide, productId = 730 } = Astro.props;
+const {
+  id,
+  free,
+  wide,
+  inlineScroll = false,
+  productId = 730,
+  class: className,
+  style,
+} = Astro.props;
 
-// Получаем игру из коллекции контента
 let product = await getGameById(productId);
 if (!product) {
   const all = await getAllGames();
   product = all[0];
 }
 
-// Курс конвертации доллара в рубли
+const uid = `${product.id}-${Math.random().toString(36).slice(2, 7)}`;
+const anchorName = `--card-${uid}`;
+const tooltipId = `product-tooltip-${uid}`;
+
 const USD_TO_RUB = 80;
 
-// Форматирование отображения цены
 const formatPrice = (priceInUSD: number) => {
   if (priceInUSD === 0) return "Бесплатно";
   const priceInRub = priceInUSD * USD_TO_RUB;
   return priceInRub.toFixed(0) + " ₽";
 };
 
-// Проверка наличия скидки
-const hasDiscount = product.price.discount && product.price.discount > 0;
+const hasDiscount = Boolean(product.price.discount && product.price.discount > 0);
 const oldPrice = hasDiscount ? formatPrice(product.price.base) : null;
 const newPrice = formatPrice(product.price.current);
 const discountPercent = hasDiscount ? product.price.discount : null;
+const isFree = free || product.price.current === 0;
+
+const combinedStyle = [`anchor-name: ${anchorName}`, style]
+  .filter(Boolean)
+  .join("; ");
 ---
 
-<article class:list={["app-product-card group", wide && "+wide"]}>
-  <!-- Ссылка на страницу игры охватывает постер, заголовок и жанры -->
-  <a href={`/product/${product.id}`} class="block group/link cursor-pointer">
-    <div class="_product-main-image overflow-hidden bg-black/40">
+<article
+  {...(id && { id })}
+  class:list={[
+    "app-product-card +spotlight-surface group flex flex-col justify-between p-3 sm:p-4 rounded-[5px] relative min-w-0",
+    inlineScroll ? "+scroll-inline-item" : "+scroll-card",
+    wide && "as-wide",
+    hasDiscount && "is-discounted",
+    isFree && "is-free",
+    className,
+  ]}
+  data-tooltip-id={tooltipId}
+  style={combinedStyle}
+  data-cmp="ProductCard"
+>
+  <a
+    href={`/product/${product.id}`}
+    class="_card-link block cursor-pointer min-w-0"
+    aria-describedby={tooltipId}
+  >
+    <!-- Постер игры с мягкой виньеткой и кинематографичным зумом -->
+    <div class="_poster relative overflow-hidden rounded-[3px] bg-black/50 aspect-[379/197]">
       <img
-        src={wide ? product.images.capsule : product.images.header}
+        src={product.images.header}
         alt={product.name}
         loading="lazy"
-        class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-104"
+        class="_poster-img w-full h-full object-cover"
       />
+      <div class="_poster-vignette" aria-hidden="true"></div>
     </div>
 
-    <!-- Заголовок игры с комфортным размером шрифта -->
-    <header class="_product-title text-base font-bold text-white group-hover/link:text-(--app-color-primary) transition-colors truncate mt-3">
-      {product.name}
+    <!-- Заголовок игры -->
+    <header class="_title-wrap min-h-[40px] sm:h-[48px] flex items-center py-1 mt-1.5 sm:mt-2">
+      <h3 class="_title text-[16px] sm:text-[18px] lg:text-[20px] font-bold text-(--app-color-text-main) truncate leading-tight">
+        {product.name}
+      </h3>
     </header>
-
-    <!-- Жанровые метки без избыточных границ -->
-    <div class="flex items-center gap-1.5 mt-1.5">
-      {product.genres.slice(0, 2).map((g) => (
-        <span class="bg-white/[0.04] px-2 py-0.5 text-xs text-gray-300">
-          {g}
-        </span>
-      ))}
-    </div>
   </a>
 
-  <!-- Блок цены и кнопок действий в естественном потоке (без absolute) -->
-  <div class="_product-offer flex items-center gap-2 mt-4 pt-3 border-t border-white/5">
-    {product.price.current > 0 ? (
-      <>
+  <!-- Нижняя панель действий -->
+  <div class="_footer flex flex-wrap items-center justify-between gap-2 mt-2 pt-3">
+    <div class="_os text-(--app-color-text-dim) shrink-0" title="Windows">
+      <WinOsLogo class="w-4 h-4 sm:w-5 sm:h-5" />
+    </div>
+
+    {isFree ? (
+      <div class="_actions flex items-center gap-2 sm:gap-3 ml-auto flex-wrap justify-end">
+        <span class="_free-label text-[14px] sm:text-[16px] font-bold text-(--app-color-text-main)">
+          Бесплатно
+        </span>
+
+        <Button
+          variant="success"
+          size="medium"
+          data-steam-action="add-to-cart"
+          data-game-id={product.id}
+          data-game-name={product.name}
+          aria-label="Скачать бесплатно"
+          class="min-w-[96px] sm:min-w-[106px]"
+        >
+          <DownloadIcon class="w-4 h-4" />
+          <span>Скачать</span>
+        </Button>
+      </div>
+    ) : (
+      <div class="_actions flex items-center gap-2 sm:gap-2.5 ml-auto flex-wrap justify-end">
+        {hasDiscount && (
+          <span class="_timer text-[12px] text-(--app-color-text-dim) hidden xl:inline-block">
+            До 2 нояб.
+          </span>
+        )}
+
+        <Price
+          basePrice={oldPrice}
+          currentPrice={newPrice}
+          discount={discountPercent}
+          size="medium"
+        />
+
         <button
           type="button"
-          class="wishlist-btn p-2 bg-white/[0.04] hover:bg-red-500/20 text-gray-400 hover:text-red-400 border border-white/5 transition-colors cursor-pointer"
+          class="_wishlist-btn h-[38px] w-[40px] sm:h-[42px] sm:w-[44px] flex items-center justify-center text-(--app-color-text-main) hover:text-red-400 rounded-[3px] transition-all cursor-pointer shrink-0"
           data-steam-action="toggle-wishlist"
           data-game-id={product.id}
           data-game-name={product.name}
-          title="Добавить в список желаемого"
+          aria-label="Добавить в список желаемого"
+          data-tooltip="В список желаемого"
         >
           <HeartWishIcon class="w-4 h-4" />
         </button>
-
-        <div class="_price ml-auto flex items-center gap-2">
-          {hasDiscount && (
-            <span class="steam-discount-badge text-xs">
-              -{discountPercent}%
-            </span>
-          )}
-          <div class="text-right">
-            {hasDiscount && (
-              <div class="_old-price text-xs line-through text-gray-500">
-                {oldPrice}
-              </div>
-            )}
-            <div
-              class="_new-price text-base font-bold"
-              class:list={[
-                hasDiscount
-                  ? "text-(--app-color-accent-success)"
-                  : "text-white",
-              ]}
-            >
-              {newPrice}
-            </div>
-          </div>
-        </div>
-
-        <button
-          type="button"
-          class="cart-btn px-4 py-2 font-bold text-xs transition-colors shadow-sm cursor-pointer"
-          class:list={[
-            hasDiscount
-              ? "bg-(--app-color-accent-success) hover:bg-lime-400 text-black border border-black/20"
-              : "bg-(--app-color-secondary) hover:bg-(--app-color-secondary-hover) text-white border border-white/5",
-          ]}
-          data-steam-action="add-to-cart"
-          data-game-id={product.id}
-          data-game-name={product.name}
-          title="Добавить в корзину"
-        >
-          {hasDiscount ? "Купить" : "В корзину"}
-        </button>
-      </>
-    ) : (
-      <>
-        <span class="text-xs font-bold text-(--app-color-accent-success) uppercase tracking-wider">
-          Free to Play
-        </span>
-        <button
-          type="button"
-          class="cart-btn ml-auto px-5 py-2 font-bold text-xs bg-(--app-color-accent-success) hover:bg-lime-400 text-black border border-black/20 transition-colors cursor-pointer"
-          data-steam-action="add-to-cart"
-          data-game-id={product.id}
-          data-game-name={product.name}
-        >
-          Играть
-        </button>
-      </>
+      </div>
     )}
   </div>
 
-  <!-- Всплывающая подсказка при наведении -->
   <ProductCardTooltip
+    id={tooltipId}
+    anchorName={anchorName}
     product={{
       name: product.name,
       description: product.description.full,
@@ -146,52 +160,88 @@ const discountPercent = hasDiscount ? product.price.discount : null;
       screenshots: product.screenshots,
       genres: product.genres,
     }}
-    class="_product-tooltip"
   />
 </article>
 
 <style>
   .app-product-card {
-    padding: 14px;
-    background: var(--app-color-bg-highlight);
-    border: 1px solid var(--app-border-subtle);
+    background: var(--app-surface-card);
+    box-shadow: var(--app-edge-specular), var(--app-shadow-md);
     transition:
-      transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
-      border-color 0.25s ease,
-      box-shadow 0.25s ease;
+      transform var(--app-duration-normal) var(--app-ease-luxury),
+      box-shadow var(--app-duration-normal) var(--app-ease-luxury),
+      background var(--app-duration-normal) ease;
 
-    &:hover {
-      transform: translateY(-4px);
-      box-shadow:
-        0 14px 30px rgba(0, 0, 0, 0.55),
-        0 0 20px rgba(102, 192, 244, 0.08);
-      border-color: var(--app-border-hover);
-      anchor-name: --product-card;
+    & ._card-link {
+      text-decoration: none;
+    }
 
-      ._product-tooltip {
-        display: block;
-        position: fixed;
-        position-anchor: --product-card;
-        top: anchor(top);
-        z-index: 30;
-        align-self: anchor-center;
-        position-area: end;
-        position-try-fallbacks: flip-inline;
+    & ._title {
+      font-family: var(--app-font-display);
+      transition: color var(--app-duration-fast) ease;
+    }
+
+    & ._poster-img {
+      transition: transform 620ms var(--app-ease-luxury), filter var(--app-duration-normal) ease;
+    }
+
+    & ._poster-vignette {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        transparent 52%,
+        rgba(8, 12, 18, 0.72) 100%
+      );
+      pointer-events: none;
+      opacity: 0.75;
+      transition: opacity var(--app-duration-normal) ease;
+    }
+
+    & ._footer {
+      border-top: 1px solid rgba(128, 176, 224, 0.08);
+    }
+
+    & ._wishlist-btn {
+      background: rgba(24, 32, 44, 0.85);
+      box-shadow: var(--app-edge-specular);
+
+      &:hover {
+        background: rgba(48, 30, 36, 0.9);
+        box-shadow: inset 0 0 0 1px rgba(205, 84, 68, 0.35), 0 0 14px rgba(205, 84, 68, 0.18);
       }
     }
 
-    ._product-tooltip {
-      display: none;
+    &:hover {
+      background: var(--app-surface-card-hover);
+      transform: translateY(-5px);
+      z-index: 25;
+      box-shadow:
+        var(--app-edge-specular-hover),
+        var(--app-shadow-lg),
+        var(--app-shadow-glow);
+
+      & ._title {
+        color: var(--app-color-primary);
+      }
+
+      & ._poster-img {
+        transform: scale(1.055);
+        filter: brightness(1.06);
+      }
+
+      & ._poster-vignette {
+        opacity: 0.4;
+      }
     }
-  }
 
-  .app-product-card.\+wide {
-    display: grid;
-    grid-template-columns: 260px minmax(0, 1fr);
-    gap: 16px;
-
-    ._product-main-image {
-      grid-row: 1 / 4;
+    &.is-discounted:hover,
+    &.is-free:hover {
+      box-shadow:
+        inset 0 1px 0 rgba(190, 232, 110, 0.25),
+        inset 0 0 0 1px rgba(161, 205, 68, 0.28),
+        var(--app-shadow-lg),
+        var(--app-shadow-glow-success);
     }
   }
 </style>

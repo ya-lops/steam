@@ -1,15 +1,20 @@
 ---
-// Секция «Популярное и рекомендуемое» с интерактивной каруселью
+// Секция «FEATURED» с интерактивной каруселью и атмосферным ореолом (node 634:15152)
 export const partial = true;
 
-import StoreSection from "@/components/store/StoreSection.astro";
+import Price from "@/components/ui/Price.astro";
+import ProductTag from "@/components/ui/ProductTag.astro";
+import Button from "@/components/ui/Button.astro";
 import WinOsLogo from "@icons/win-os-icon.svg";
 import HeartWishIcon from "@icons/heart.svg";
 import ArrowLeftIcon from "@icons/arrow-left.svg";
 import ArrowRightIcon from "@icons/arrow-right.svg";
+import PauseIcon from "@icons/pause.svg";
+import PlayIcon from "@icons/play.svg";
+import DownloadIcon from "@icons/download.svg";
+import CartIcon from "@icons/cart.svg";
 import { getFeaturedGames } from "@/lib/games";
 
-// Получаем рекомендуемые игры из коллекции контента
 const featuredGames = await getFeaturedGames();
 
 const USD_TO_RUB = 80;
@@ -19,260 +24,348 @@ const formatPrice = (p: number) => {
 };
 ---
 
-<StoreSection title="Популярное и рекомендуемое">
-  <div class="featured-carousel-wrapper overflow-hidden bg-(--app-color-bg-highlight) border border-white/5 shadow-2xl">
-    <!-- Слайды карусели со стековой CSS Grid раскладкой в естественном потоке (без абсолютного позиционирования) -->
-    <div id="featured-slides" class="featured-slides-grid min-h-[440px]">
-      {featuredGames.map((game, index) => {
-        const hasDiscount = game.price.discount && game.price.discount > 0;
-        const oldPrice = hasDiscount ? formatPrice(game.price.base) : null;
-        const newPrice = formatPrice(game.price.current);
+<section class="app-section-featured flex flex-col gap-5 relative" data-cmp="SectionFeatured">
+  <!-- Заголовок секции -->
+  <header class="_header flex flex-wrap justify-between items-center gap-3">
+    <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+      <span class="_accent-bar shrink-0" aria-hidden="true"></span>
+      <h2 class="_title text-[16px] sm:text-[18px] md:text-[20px] font-bold text-(--app-color-text-main) tracking-[0.06em] uppercase">
+        ПОПУЛЯРНОЕ И РЕКОМЕНДУЕМОЕ
+      </h2>
+    </div>
 
-        return (
-          <div
-            class="featured-slide transition-all duration-300 ease-out p-6 grid grid-cols-1 lg:grid-cols-[1fr_360px] gap-6"
-            class:list={[
-              index === 0
-                ? "opacity-100 pointer-events-auto visible"
-                : "opacity-0 pointer-events-none invisible",
-            ]}
-            data-slide-index={index}
-          >
-            <!-- Левая часть: большой главный скриншот со стековой CSS Grid раскладкой -->
-            <a
-              href={`/product/${game.id}`}
-              class="main-image-wrap group shadow-xl grid grid-cols-1 grid-rows-1 h-[380px] bg-black/60 border border-white/5 overflow-hidden"
+    <span class="_showcase-badge hidden sm:inline-flex items-center gap-2 px-3 py-1 rounded-[3px] text-[11px] font-semibold uppercase tracking-wider shrink-0">
+      <span class="_pulse-dot" aria-hidden="true"></span>
+      <span>Подборка редакции</span>
+    </span>
+  </header>
+
+  <!-- Атмосферное свечение за карточкой, синхронизированное с активным слайдом -->
+  <div class="_carousel-stage relative">
+    <div
+      id="featured-ambient-halo"
+      class="_ambient-halo"
+      style={`--_halo-img: url('${featuredGames[0]?.images.header || ""}')`}
+      aria-hidden="true"
+    >
+    </div>
+
+    <!-- Обертка карусели со стрелками по бокам -->
+    <div class="_carousel-wrapper +glass-panel p-2.5 sm:p-4 md:p-5 flex items-center justify-between gap-2 sm:gap-3 relative z-10">
+      <button
+        id="featured-prev-btn"
+        type="button"
+        class="_carousel-arrow hidden sm:flex shrink-0 w-10 h-10 items-center justify-center rounded-[3px] text-(--app-color-text-dim) hover:text-white transition-all cursor-pointer"
+        aria-label="Предыдущий слайд"
+      >
+        <ArrowLeftIcon class="w-5 h-5" />
+      </button>
+
+      <!-- Слайды карусели со стековой раскладкой -->
+      <div id="featured-slides" class="_slides-container flex-1 min-w-0 grid grid-cols-1 grid-rows-1">
+        {featuredGames.map((game, index) => {
+          const hasDiscount = Boolean(game.price.discount && game.price.discount > 0);
+          const oldPrice = hasDiscount ? formatPrice(game.price.base) : null;
+          const newPrice = formatPrice(game.price.current);
+          const isFree = game.price.current === 0;
+
+          return (
+            <div
+              class:list={[
+                "featured-slide +spotlight-surface col-start-1 row-start-1 rounded-[5px] p-3 sm:p-4 md:p-5 grid grid-cols-1 lg:grid-cols-[minmax(0,1.58fr)_minmax(0,1fr)] gap-4 md:gap-6 items-center",
+                index === 0 ? "is-active" : "is-inactive",
+              ]}
+              data-slide-index={index}
+              data-halo-src={game.images.header}
             >
-              <img
-                src={game.images.header}
-                alt={game.name}
-                class="col-start-1 row-start-1 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-103 slide-main-img"
-                id={`featured-main-img-${index}`}
-              />
-              <div class="col-start-1 row-start-1 flex flex-col justify-end p-6 bg-gradient-to-t from-black/85 via-black/20 to-transparent pointer-events-none">
-                <div>
-                  <span class="inline-block px-3 py-1 bg-(--app-color-primary)/15 text-(--app-color-primary) font-bold text-xs uppercase tracking-wider mb-2 border border-(--app-color-primary)/25">
-                    Рекомендуем вам
-                  </span>
-                  <h2 class="text-3xl font-extrabold text-white tracking-wide group-hover:text-sky-300 transition-colors">
-                    {game.name}
-                  </h2>
-                </div>
-              </div>
-            </a>
+              <!-- Главное изображение -->
+              <a
+                href={`/product/${game.id}`}
+                class="_main-image-link block overflow-hidden rounded-[3px] bg-black/60 aspect-[766/458] relative group cursor-pointer"
+              >
+                <img
+                  src={game.images.header}
+                  alt={game.name}
+                  class="_main-img w-full h-full object-cover slide-main-img"
+                  id={`featured-main-img-${index}`}
+                  fetchpriority={index === 0 ? "high" : "auto"}
+                />
+                <div class="_main-vignette" aria-hidden="true"></div>
+                {hasDiscount && (
+                  <span class="_hero-discount-pill">-{game.price.discount}%</span>
+                )}
+              </a>
 
-            <!-- Правая часть: мета-данные и миниатюры скриншотов -->
-            <div class="flex flex-col justify-between">
-              <div>
-                <a href={`/product/${game.id}`} class="block group/title">
-                  <h3 class="text-xl font-bold text-white group-hover/title:text-(--app-color-primary) transition-colors mb-2">
-                    {game.name}
-                  </h3>
-                </a>
-                <p class="text-sm text-gray-300 line-clamp-3 leading-relaxed mb-4">
-                  {game.description.short || game.description.full}
-                </p>
+              <!-- Правая колонка мета-данных -->
+              <div class="_meta-col flex flex-col justify-between gap-3.5 sm:gap-4 h-full min-w-0">
+                <div class="_info-block flex flex-col gap-2">
+                  <a href={`/product/${game.id}`} class="_title-link block">
+                    <h3 class="_game-title text-[20px] sm:text-[23px] lg:text-[27px] font-extrabold text-(--app-color-text-main) transition-colors leading-tight">
+                      {game.name}
+                    </h3>
+                  </a>
 
-                <!-- 4 скриншота, подменяющие главный кадр при наведении -->
-                <div class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">
-                  Скриншоты из игры:
+                  <p class="_game-desc text-[13px] sm:text-[14px] text-(--app-color-text-secondary) line-clamp-3 leading-relaxed">
+                    {game.description.short || game.description.full}
+                  </p>
                 </div>
-                <div class="grid grid-cols-2 gap-2 mb-4">
+
+                <!-- 4 миниатюры скриншотов -->
+                <div class="_thumbnails-grid grid grid-cols-[repeat(4,minmax(0,1fr))] sm:grid-cols-[repeat(2,minmax(0,1fr))] gap-1.5 sm:gap-2.5">
                   {game.screenshots.slice(0, 4).map((shot) => (
                     <div
-                      class="screenshot-thumb aspect-video overflow-hidden cursor-pointer border border-white/5 hover:border-(--app-color-primary)/40 transition-all duration-200 hover:scale-102 bg-black/40"
+                      class="screenshot-thumb aspect-[230/111] overflow-hidden rounded-[3px] bg-black/50 cursor-pointer transition-all"
                       data-target-img={`featured-main-img-${index}`}
                       data-swap-src={shot}
                       data-original-src={game.images.header}
                     >
                       <img
                         src={shot}
-                        alt="preview"
-                        class="w-full h-full object-cover"
+                        alt={`Скриншот ${game.name}`}
+                        class="_thumb-img w-full h-full object-cover"
                         loading="lazy"
                       />
                     </div>
                   ))}
                 </div>
 
-                <!-- Метки и платформы -->
-                <div class="flex items-center justify-between gap-2 mb-4">
-                  <div class="flex flex-wrap gap-1.5">
-                    {game.genres.slice(0, 3).map((genre) => (
-                      <a
-                        href={`/store/browse?genre=${encodeURIComponent(genre)}`}
-                        class="bg-white/5 hover:bg-white/10 border border-white/5 hover:border-white/10 text-xs text-gray-300 hover:text-white px-2.5 py-1 transition-colors"
-                      >
+                <!-- Теги и ОС -->
+                <div class="_tags-row flex items-center justify-between gap-2">
+                  <div class="_tags-list flex flex-wrap gap-1.5">
+                    {game.genres.slice(0, 4).map((genre) => (
+                      <ProductTag size="small" href={`/store/browse?genre=${encodeURIComponent(genre)}`}>
                         {genre}
-                      </a>
+                      </ProductTag>
                     ))}
                   </div>
-                  <div class="text-gray-400" title="Windows">
-                    <WinOsLogo class="w-4 h-4" />
+
+                  <div class="_os text-(--app-color-text-dim) shrink-0" title="Windows">
+                    <WinOsLogo class="w-5 h-5" />
                   </div>
                 </div>
-              </div>
 
-              <!-- Блок цены и покупки -->
-              <div class="pt-4 border-t border-white/5 flex items-center justify-between gap-3">
-                <button
-                  type="button"
-                  class="p-2.5 bg-white/5 hover:bg-red-500/20 text-gray-400 hover:text-red-400 border border-white/5 transition-colors flex items-center gap-2 text-xs font-semibold cursor-pointer active:scale-97"
-                  data-steam-action="toggle-wishlist"
-                  data-game-id={game.id}
-                  data-game-name={game.name}
-                  title="В список желаемого"
-                >
-                  <HeartWishIcon class="w-4 h-4" />
-                  <span>В желаемое</span>
-                </button>
-
-                <div class="flex items-center gap-3">
-                  <div class="text-right">
-                    {hasDiscount && (
-                      <span class="text-xs line-through text-gray-500 mr-2">
-                        {oldPrice}
-                      </span>
-                    )}
-                    <span
-                      class="text-base font-extrabold"
-                      class:list={[
-                        hasDiscount
-                          ? "text-(--app-color-accent-success)"
-                          : "text-white",
-                      ]}
-                    >
-                      {newPrice}
-                    </span>
-                  </div>
-
+                <!-- Панель покупки и вишлиста -->
+                <div class="_actions-row flex flex-wrap items-center justify-between gap-3 pt-3">
                   <button
                     type="button"
-                    class="px-5 py-2.5 font-bold text-xs shadow-md transition-all duration-200 flex items-center gap-1.5 cursor-pointer active:scale-97"
-                    class:list={[
-                      game.price.current === 0
-                        ? "bg-(--app-color-accent-success) hover:bg-lime-400 text-black border border-black/20"
-                        : hasDiscount
-                          ? "bg-(--app-color-accent-success) hover:bg-lime-400 text-black border border-black/20"
-                          : "bg-(--app-color-secondary) hover:bg-(--app-color-secondary-hover) text-white border border-white/5",
-                    ]}
-                    data-steam-action="add-to-cart"
+                    class="_wishlist-btn h-[42px] sm:h-[44px] px-3.5 sm:px-5 flex items-center gap-2 text-(--app-color-text-main) hover:text-red-400 rounded-[3px] transition-all cursor-pointer text-[13px] sm:text-[14px] font-medium"
+                    data-steam-action="toggle-wishlist"
                     data-game-id={game.id}
                     data-game-name={game.name}
+                    aria-label="В список желаемого"
                   >
-                    {hasDiscount
-                      ? `Купить (-${game.price.discount}%)`
-                      : game.price.current === 0
-                        ? "Играть"
-                        : "В корзину"}
+                    <span>В желаемое</span>
+                    <HeartWishIcon class="w-4 h-4" />
                   </button>
+
+                  <div class="_cta-group flex items-center justify-end gap-2.5 sm:gap-3 ml-auto">
+                    <Price
+                      basePrice={oldPrice}
+                      currentPrice={newPrice}
+                      discount={hasDiscount ? game.price.discount : undefined}
+                      size="medium"
+                    />
+
+                    <Button
+                      variant={isFree ? "success" : "primary"}
+                      size="medium"
+                      data-steam-action="add-to-cart"
+                      data-game-id={game.id}
+                      data-game-name={game.name}
+                      aria-label={isFree ? "Скачать бесплатно" : "Купить"}
+                      class="h-[42px] sm:h-[44px] px-5 sm:px-7"
+                    >
+                      {isFree ? (
+                        <DownloadIcon class="w-4 h-4" />
+                      ) : (
+                        <CartIcon class="w-4 h-4" />
+                      )}
+                      <span>{isFree ? "Скачать" : "Купить"}</span>
+                    </Button>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-        );
-      })}
-    </div>
-
-    <!-- Панель управления каруселью -->
-    <div class="carousel-controls px-6 py-3 bg-black/40 border-t border-white/5 flex items-center justify-between">
-      <!-- Стрелки переключения -->
-      <div class="flex items-center gap-1.5">
-        <button
-          id="featured-prev-btn"
-          class="p-2 hover:bg-white/10 text-gray-300 hover:text-white transition-all duration-200 border border-white/5 hover:border-white/10 active:scale-95 cursor-pointer"
-          aria-label="Предыдущий слайд"
-        >
-          <ArrowLeftIcon class="w-4 h-4" />
-        </button>
-        <button
-          id="featured-next-btn"
-          class="p-2 hover:bg-white/10 text-gray-300 hover:text-white transition-all duration-200 border border-white/5 hover:border-white/10 active:scale-95 cursor-pointer"
-          aria-label="Следующий слайд"
-        >
-          <ArrowRightIcon class="w-4 h-4" />
-        </button>
+          );
+        })}
       </div>
 
-      <!-- Вкладки-индикаторы карусели -->
-      <div class="flex items-center gap-2 overflow-x-auto">
-        {featuredGames.map((game, idx) => (
-          <button
-            class="carousel-indicator-btn flex items-center gap-2 px-3.5 py-1.5 text-xs font-semibold transition-all duration-200 border cursor-pointer hover:-translate-y-0.5 active:translate-y-0"
-            class:list={[
-              idx === 0
-                ? "bg-(--app-color-secondary) text-white border-white/10 font-bold shadow-md"
-                : "bg-white/5 text-gray-400 hover:bg-white/10 hover:text-white border-white/5",
-            ]}
-            data-indicator-index={idx}
-          >
-            <span>
-              {game.name.length > 18 ? game.name.slice(0, 18) + "…" : game.name}
-            </span>
-          </button>
-        ))}
-      </div>
-
-      <div class="text-xs text-gray-400 hidden sm:flex items-center gap-2">
-        <span class="inline-block w-2 h-2 bg-sky-400 animate-pulse"></span>
-        <span>Автопереключение</span>
-      </div>
+      <button
+        id="featured-next-btn"
+        type="button"
+        class="_carousel-arrow hidden sm:flex shrink-0 w-10 h-10 items-center justify-center rounded-[3px] text-(--app-color-text-dim) hover:text-white transition-all cursor-pointer"
+        aria-label="Следующий слайд"
+      >
+        <ArrowRightIcon class="w-5 h-5" />
+      </button>
     </div>
   </div>
-</StoreSection>
+
+  <!-- Индикаторы с прогрессом автопереключения + мобильные стрелки и кнопка паузы (WCAG 2.2.2) -->
+  <div class="_controls-bar flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 pt-1">
+    <button
+      id="featured-mobile-prev-btn"
+      type="button"
+      class="_carousel-arrow sm:hidden w-8 h-8 inline-flex items-center justify-center rounded-[3px] text-(--app-color-text-dim) hover:text-white transition-all cursor-pointer"
+      aria-label="Предыдущий слайд"
+    >
+      <ArrowLeftIcon class="w-4 h-4" />
+    </button>
+
+    <div class="_indicators-bar flex items-center gap-2 sm:gap-2.5">
+      {featuredGames.map((game, idx) => (
+        <button
+          type="button"
+          class:list={[
+            "featured-indicator-bar h-2 rounded-[40px] cursor-pointer relative overflow-hidden",
+            idx === 0 && "is-active",
+          ]}
+          data-indicator-index={idx}
+          aria-current={idx === 0 ? "true" : "false"}
+          aria-label={`Слайд ${idx + 1}: ${game.name}`}
+        />
+      ))}
+    </div>
+
+    <button
+      id="featured-mobile-next-btn"
+      type="button"
+      class="_carousel-arrow sm:hidden w-8 h-8 inline-flex items-center justify-center rounded-[3px] text-(--app-color-text-dim) hover:text-white transition-all cursor-pointer"
+      aria-label="Следующий слайд"
+    >
+      <ArrowRightIcon class="w-4 h-4" />
+    </button>
+
+    <button
+      id="featured-pause-btn"
+      type="button"
+      class="_pause-btn h-7 px-2.5 inline-flex items-center gap-1.5 rounded-[3px] text-[11px] font-medium text-(--app-color-text-dim) hover:text-(--app-color-text-main) transition-all cursor-pointer"
+      aria-label="Пауза автопрокрутки"
+    >
+      <span class="_icon-pause inline-flex"><PauseIcon class="w-3 h-3" /></span>
+      <span class="_icon-play hidden"><PlayIcon class="w-3 h-3" /></span>
+      <span class="_pause-text">Пауза</span>
+    </button>
+  </div>
+</section>
 
 <script is:inline>
-  // Скрипт переключения слайдов карусели
   (function initFeaturedCarousel() {
-    const slides = document.querySelectorAll(".featured-slide");
-    const indicators = document.querySelectorAll(".carousel-indicator-btn");
+    const root = document.querySelector('[data-cmp="SectionFeatured"]');
+    if (!root) return;
+
+    const slides = root.querySelectorAll(".featured-slide");
+    const indicators = root.querySelectorAll(".featured-indicator-bar");
     const prevBtn = document.getElementById("featured-prev-btn");
     const nextBtn = document.getElementById("featured-next-btn");
+    const mobilePrevBtn = document.getElementById("featured-mobile-prev-btn");
+    const mobileNextBtn = document.getElementById("featured-mobile-next-btn");
+    const slidesContainer = document.getElementById("featured-slides");
+    const pauseBtn = document.getElementById("featured-pause-btn");
+    const halo = document.getElementById("featured-ambient-halo");
 
     if (!slides.length) return;
 
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let currentIndex = 0;
+    let isPaused = prefersReducedMotion;
     const total = slides.length;
     let timer = null;
+
+    const updatePauseUi = () => {
+      if (!pauseBtn) return;
+      root.classList.toggle("is-paused", isPaused);
+      const pauseIcon = pauseBtn.querySelector("._icon-pause");
+      const playIcon = pauseBtn.querySelector("._icon-play");
+      const labelEl = pauseBtn.querySelector("._pause-text");
+      pauseIcon?.classList.toggle("hidden", isPaused);
+      playIcon?.classList.toggle("hidden", !isPaused);
+      if (labelEl) labelEl.textContent = isPaused ? "Продолжить" : "Пауза";
+      pauseBtn.setAttribute(
+        "aria-label",
+        isPaused ? "Возобновить автопрокрутку" : "Пауза автопрокрутки",
+      );
+    };
 
     const setSlide = (idx) => {
       currentIndex = (idx + total) % total;
 
       slides.forEach((slide, i) => {
         const active = i === currentIndex;
-        slide.classList.toggle("opacity-100", active);
-        slide.classList.toggle("pointer-events-auto", active);
-        slide.classList.toggle("visible", active);
-        slide.classList.toggle("opacity-0", !active);
-        slide.classList.toggle("pointer-events-none", !active);
-        slide.classList.toggle("invisible", !active);
+        slide.classList.toggle("is-active", active);
+        slide.classList.toggle("is-inactive", !active);
+        if (active && halo) {
+          const src = slide.getAttribute("data-halo-src");
+          if (src) halo.style.setProperty("--_halo-img", `url('${src}')`);
+        }
       });
 
       indicators.forEach((ind, i) => {
         const active = i === currentIndex;
-        ind.className = active
-          ? "carousel-indicator-btn flex items-center gap-2 px-3.5 py-1.5 text-xs font-bold transition-all duration-200 border bg-(--app-color-secondary) text-white border-white/10"
-          : "carousel-indicator-btn flex items-center gap-2 px-3.5 py-1.5 text-xs font-semibold transition-all duration-200 border bg-white/5 text-gray-400 hover:bg-white/10 hover:text-white border-white/5";
+        ind.classList.remove("is-active");
+        void ind.offsetWidth;
+        ind.classList.toggle("is-active", active);
+        ind.setAttribute("aria-current", active ? "true" : "false");
       });
+    };
+
+    const stopTimer = () => {
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+      }
     };
 
     const startTimer = () => {
       stopTimer();
+      if (isPaused) return;
       timer = setInterval(() => setSlide(currentIndex + 1), 6000);
     };
 
-    const stopTimer = () => {
-      if (timer) clearInterval(timer);
-    };
-
-    prevBtn?.addEventListener("click", () => {
+    const goPrev = () => {
       setSlide(currentIndex - 1);
       startTimer();
-    });
+    };
 
-    nextBtn?.addEventListener("click", () => {
+    const goNext = () => {
       setSlide(currentIndex + 1);
       startTimer();
+    };
+
+    prevBtn?.addEventListener("click", goPrev);
+    nextBtn?.addEventListener("click", goNext);
+    mobilePrevBtn?.addEventListener("click", goPrev);
+    mobileNextBtn?.addEventListener("click", goNext);
+
+    // Свайп влево/вправо на сенсорных экранах
+    let touchStartX = 0;
+    slidesContainer?.addEventListener(
+      "touchstart",
+      (e) => {
+        touchStartX = e.changedTouches[0]?.clientX || 0;
+      },
+      { passive: true },
+    );
+    slidesContainer?.addEventListener(
+      "touchend",
+      (e) => {
+        const delta = (e.changedTouches[0]?.clientX || 0) - touchStartX;
+        if (Math.abs(delta) > 48) {
+          if (delta > 0) goPrev();
+          else goNext();
+        }
+      },
+      { passive: true },
+    );
+
+    pauseBtn?.addEventListener("click", () => {
+      isPaused = !isPaused;
+      updatePauseUi();
+      if (isPaused) {
+        stopTimer();
+      } else {
+        startTimer();
+      }
     });
 
     indicators.forEach((ind) => {
@@ -283,8 +376,8 @@ const formatPrice = (p: number) => {
       });
     });
 
-    // Подмена основного изображения при наведении на скриншот
-    document.querySelectorAll(".screenshot-thumb").forEach((thumb) => {
+    // Подмена главного кадра при наведении на скриншот с плавной вспышкой
+    root.querySelectorAll(".screenshot-thumb").forEach((thumb) => {
       const targetId = thumb.getAttribute("data-target-img");
       const swapSrc = thumb.getAttribute("data-swap-src");
       const originalSrc = thumb.getAttribute("data-original-src");
@@ -293,25 +386,237 @@ const formatPrice = (p: number) => {
       if (targetImg && swapSrc) {
         thumb.addEventListener("mouseenter", () => {
           targetImg.src = swapSrc;
+          thumb.classList.add("is-hovered");
         });
         thumb.addEventListener("mouseleave", () => {
           if (originalSrc) targetImg.src = originalSrc;
+          thumb.classList.remove("is-hovered");
         });
       }
     });
 
+    updatePauseUi();
     startTimer();
   })();
 </script>
 
 <style>
-  /* Стековая CSS Grid раскладка слайдов в естественном потоке (без absolute) */
-  .featured-slides-grid {
-    display: grid;
-    grid-template-areas: "slide";
+  .app-section-featured {
+    & ._title {
+      font-family: var(--app-font-display);
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
+    }
+
+    & ._accent-bar {
+      width: 3px;
+      height: 20px;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, #66c0f4 0%, #c1b15f 100%);
+      box-shadow: 0 0 14px rgba(102, 192, 244, 0.7);
+    }
+
+    & ._showcase-badge {
+      background: rgba(18, 26, 38, 0.72);
+      color: var(--app-color-accent-yellow);
+      box-shadow: var(--app-edge-gold);
+    }
+
+    & ._pulse-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background: var(--app-color-accent-yellow);
+      box-shadow: 0 0 10px rgba(193, 177, 95, 0.9);
+    }
+
+    & ._ambient-halo {
+      position: absolute;
+      inset: -18px 24px -14px;
+      border-radius: 28px;
+      background-image: var(--_halo-img, none);
+      background-position: center;
+      background-size: cover;
+      filter: blur(68px) saturate(165%);
+      opacity: 0.28;
+      pointer-events: none;
+      z-index: 0;
+      transition: background-image 700ms ease, opacity 500ms ease;
+    }
+
+    & ._carousel-arrow {
+      background: rgba(14, 20, 29, 0.68);
+      box-shadow: var(--app-edge-specular);
+
+      &:hover {
+        background: rgba(34, 48, 72, 0.94);
+        box-shadow: var(--app-edge-specular-hover), var(--app-shadow-glow);
+        transform: scale(1.06);
+      }
+
+      &:active {
+        transform: scale(0.95);
+      }
+    }
+
+    & .featured-slide {
+      background: linear-gradient(155deg, rgba(20, 28, 40, 0.96) 0%, rgba(10, 15, 22, 0.98) 100%);
+      box-shadow: var(--app-edge-specular), var(--app-shadow-lg);
+      transition:
+        opacity 480ms var(--app-ease-luxury),
+        transform 520ms var(--app-ease-luxury),
+        visibility 480ms ease;
+
+      &.is-inactive {
+        opacity: 0;
+        transform: scale(0.982) translateY(8px);
+        pointer-events: none;
+        visibility: hidden;
+      }
+
+      &.is-active {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+        pointer-events: auto;
+        visibility: visible;
+      }
+    }
+
+    & ._main-image-link {
+      box-shadow: inset 0 0 0 1px rgba(168, 216, 255, 0.1), var(--app-shadow-lg);
+    }
+
+    & ._main-img {
+      transition: transform 780ms var(--app-ease-luxury), filter 350ms ease;
+    }
+
+    & ._main-image-link:hover ._main-img {
+      transform: scale(1.035);
+      filter: brightness(1.05);
+    }
+
+    & ._main-vignette {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(8, 12, 18, 0.08) 0%,
+        transparent 45%,
+        rgba(8, 12, 18, 0.65) 100%
+      );
+      pointer-events: none;
+    }
+
+    & ._hero-discount-pill {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      padding: 5px 10px;
+      border-radius: var(--app-radius-base);
+      background: linear-gradient(135deg, #8ec034 0%, #a8d648 100%);
+      color: #0b1017;
+      font-weight: 800;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55), var(--app-shadow-glow-success);
+    }
+
+    & ._title-link {
+      text-decoration: none;
+
+      &:hover ._game-title {
+        color: var(--app-color-primary);
+      }
+    }
+
+    & ._game-title {
+      font-family: var(--app-font-display);
+      letter-spacing: -0.02em;
+    }
+
+    & .screenshot-thumb {
+      box-shadow: inset 0 0 0 1px rgba(128, 176, 224, 0.1);
+
+      & ._thumb-img {
+        transition: transform 420ms var(--app-ease-luxury);
+      }
+
+      &:hover,
+      &.is-hovered {
+        box-shadow: inset 0 0 0 1.5px rgba(102, 192, 244, 0.7), var(--app-shadow-glow);
+
+        & ._thumb-img {
+          transform: scale(1.07);
+        }
+      }
+    }
+
+    & ._actions-row {
+      border-top: 1px solid rgba(128, 176, 224, 0.1);
+    }
+
+    & ._wishlist-btn {
+      background: rgba(24, 32, 44, 0.85);
+      box-shadow: var(--app-edge-specular);
+
+      &:hover {
+        background: rgba(48, 30, 36, 0.92);
+        box-shadow: inset 0 0 0 1px rgba(205, 84, 68, 0.35), 0 0 14px rgba(205, 84, 68, 0.18);
+      }
+    }
+
+    & .featured-indicator-bar {
+      width: clamp(20px, 6vw, 34px);
+      border: none;
+      background: rgba(16, 23, 34, 0.92);
+      box-shadow: inset 0 0 0 1px rgba(128, 176, 224, 0.14);
+      transition: width var(--app-duration-normal) var(--app-ease-luxury), background var(--app-duration-fast) ease;
+
+      &:hover {
+        background: rgba(75, 97, 155, 0.55);
+      }
+
+      &.is-active {
+        width: clamp(32px, 10vw, 54px);
+        background: rgba(34, 48, 72, 0.95);
+        box-shadow: 0 0 14px rgba(102, 192, 244, 0.35);
+
+        &::after {
+          content: "";
+          position: absolute;
+          inset: 0;
+          border-radius: inherit;
+          background: linear-gradient(90deg, #4b619b 0%, #66c0f4 100%);
+          transform-origin: 0 50%;
+          transform: scaleX(1);
+
+          @media (prefers-reduced-motion: no-preference) {
+            animation: featuredSlideProgress 6s linear forwards;
+          }
+        }
+      }
+    }
+
+    &.is-paused .featured-indicator-bar.is-active::after {
+      animation-play-state: paused;
+    }
+
+    & ._pause-btn {
+      background: rgba(16, 23, 34, 0.78);
+      box-shadow: var(--app-edge-specular);
+
+      &:hover {
+        background: rgba(30, 42, 62, 0.9);
+        box-shadow: var(--app-edge-specular-hover);
+      }
+    }
   }
 
-  .featured-slide {
-    grid-area: slide;
+  @keyframes featuredSlideProgress {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
   }
 </style>

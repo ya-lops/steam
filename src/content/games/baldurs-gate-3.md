@@ -11,16 +11,16 @@
     { "base": 59.99, "current": 59.99, "currency": "USD", "discount": null },
   "images":
     {
-      "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/1086940/header.jpg",
-      "capsule": "https://cdn.cloudflare.steamstatic.com/steam/apps/1086940/capsule_616x353.jpg",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/1086940/page_bg_generated_v6b.jpg",
+      "header": "/images/games/1086940/header.webp",
+      "capsule": "/images/games/1086940/capsule.webp",
+      "background": "/images/games/1086940/background.webp",
     },
   "screenshots":
     [
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/1086940/ss_c73bc54415178c07fef85f54ee26621728c77504.1920x1080.jpg?t=1777363040",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/1086940/ss_73d93bea842b93914d966622104dcb8c0f42972b.1920x1080.jpg?t=1777363040",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/1086940/ss_cf936d31061b58e98e0c646aee00e6030c410cda.1920x1080.jpg?t=1777363040",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/1086940/ss_b6a6ee6e046426d08ceea7a4506a1b5f44181543.1920x1080.jpg?t=1777363040",
+      "/images/games/1086940/ss_1.webp",
+      "/images/games/1086940/ss_2.webp",
+      "/images/games/1086940/ss_3.webp",
+      "/images/games/1086940/ss_4.webp",
     ],
   "genres": ["Ролевая", "Приключение", "Стратегия"],
   "description":

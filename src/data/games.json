@@ -6,7 +6,11 @@
     "developer": "Embark Studios",
     "publisher": "Embark Studios",
     "releaseDate": "2025-10-30",
-    "platforms": ["windows", "playstation", "xbox"],
+    "platforms": [
+      "windows",
+      "playstation",
+      "xbox"
+    ],
     "price": {
       "base": 39.99,
       "current": 39.99,
@@ -14,17 +18,20 @@
       "discount": null
     },
     "images": {
-      "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/1808500/header.jpg",
-      "capsule": "https://cdn.cloudflare.steamstatic.com/steam/apps/1808500/capsule_231x87.jpg",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/1808500/page_bg_generated_v6b.jpg"
+      "header": "/images/games/1808500/header.webp",
+      "capsule": "/images/games/1808500/capsule.webp",
+      "background": "/images/games/1808500/background.webp"
     },
     "screenshots": [
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/1808500/5188aa2b07920afe9753409ea9fe3d1324cfc294/ss_5188aa2b07920afe9753409ea9fe3d1324cfc294.600x338.jpg",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/1808500/155fc161a45949e61f41e473282f9ed7ec221efe/ss_155fc161a45949e61f41e473282f9ed7ec221efe.600x338.jpg",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/1808500/1763664f3ea80080867eafa751685b7feec950c8/ss_1763664f3ea80080867eafa751685b7feec950c8.600x338.jpg",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/1808500/cb49dfbcd7175c86e297b35ffc54cf779708f0ae/ss_cb49dfbcd7175c86e297b35ffc54cf779708f0ae.600x338.jpg"
+      "/images/games/1808500/ss_1.webp",
+      "/images/games/1808500/ss_2.webp",
+      "/images/games/1808500/ss_3.webp",
+      "/images/games/1808500/ss_4.webp"
     ],
-    "genres": ["Экшен", "Бесплатно"],
+    "genres": [
+      "Экшен",
+      "Бесплатно"
+    ],
     "description": {
       "short": "ARC Raiders — тактический шутер-экстракшен от третьего лица в мире, где человечество борется с машинами ARC.",
       "full": "Объединяйтесь в отряды сопротивления до трех человек, исследуйте разрушенный мир, добывайте ресурсы и сражайтесь как с машинами ARC, так и с другими рейдерами в формате PvPvE."
@@ -78,7 +85,10 @@
     "developer": "Valve",
     "publisher": "Valve",
     "releaseDate": "2023-09-27",
-    "platforms": ["windows", "steamos"],
+    "platforms": [
+      "windows",
+      "steamos"
+    ],
     "price": {
       "base": 0,
       "current": 0,
@@ -86,17 +96,21 @@
       "discount": null
     },
     "images": {
-      "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/730/header.jpg",
-      "capsule": "https://cdn.cloudflare.steamstatic.com/steam/apps/730/capsule_231x87.jpg",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/730/page_bg_generated_v6b.jpg"
+      "header": "/images/games/730/header.webp",
+      "capsule": "/images/games/730/capsule.webp",
+      "background": "/images/games/730/background.webp"
     },
     "screenshots": [
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/730/ss_796601d9d67faf53486eeb26d0724347cea67ddc.1920x1080.jpg?t=1749053861",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/730/ss_d830cfd0550fbb64d80e803e93c929c3abb02056.1920x1080.jpg?t=1749053861",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/730/ss_0f8cf82d019c614760fd20801f2bb4001da7ea77.1920x1080.jpg?t=1749053861",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/730/ss_2254a50f27951fb9028bc00b93a7f2ed7aac1e13.1920x1080.jpg?t=1749053861"
+      "/images/games/730/ss_1.webp",
+      "/images/games/730/ss_2.webp",
+      "/images/games/730/ss_3.webp",
+      "/images/games/730/ss_4.webp"
     ],
-    "genres": ["Экшен", "Шутер", "Мультиплеер"],
+    "genres": [
+      "Экшен",
+      "Шутер",
+      "Мультиплеер"
+    ],
     "description": {
       "short": "Counter-Strike 2 — многопользовательский тактический шутер от первого лица на движке Source 2.",
       "full": "Обновленная версия легендарного шутера с улучшенной графикой, физикой и классическим соревновательным геймплеем."
@@ -150,7 +164,10 @@
     "developer": "Valve",
     "publisher": "Valve",
     "releaseDate": "2013-07-09",
-    "platforms": ["windows", "steamos"],
+    "platforms": [
+      "windows",
+      "steamos"
+    ],
     "price": {
       "base": 0,
       "current": 0,
@@ -158,17 +175,21 @@
       "discount": null
     },
     "images": {
-      "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/570/header.jpg",
-      "capsule": "https://cdn.cloudflare.steamstatic.com/steam/apps/570/capsule_231x87.jpg",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/570/page_bg_generated_v6b.jpg"
+      "header": "/images/games/570/header.webp",
+      "capsule": "/images/games/570/capsule.webp",
+      "background": "/images/games/570/background.webp"
     },
     "screenshots": [
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/570/ss_ad8eee787704745ccdecdfde3a5cd2733704898d.1920x1080.jpg?t=1769535998",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/570/ss_c9118375a2400278590f29a3537769c986ef6e39.1920x1080.jpg?t=1769535998",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/570/ss_e0a92f15a6631a8186df79182d0fe28b5e37d8cb.1920x1080.jpg?t=1769535998",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/570/ss_1f3b5f5ccf8b159294914c3fe028128a787304b6.1920x1080.jpg?t=1769535998"
+      "/images/games/570/ss_1.webp",
+      "/images/games/570/ss_2.webp",
+      "/images/games/570/ss_3.webp",
+      "/images/games/570/ss_4.webp"
     ],
-    "genres": ["Стратегия", "MOBA", "Бесплатно"],
+    "genres": [
+      "Стратегия",
+      "MOBA",
+      "Бесплатно"
+    ],
     "description": {
       "short": "Dota 2 — многопользовательская командная стратегия в реальном времени.",
       "full": "Самая популярная MOBA в мире с огромным выбором героев, глубокой механикой и профессиональной киберспортивной сценой."
@@ -222,7 +243,9 @@
     "developer": "KRAFTON",
     "publisher": "KRAFTON",
     "releaseDate": "2017-12-21",
-    "platforms": ["windows"],
+    "platforms": [
+      "windows"
+    ],
     "price": {
       "base": 29.99,
       "current": 29.99,
@@ -230,17 +253,21 @@
       "discount": null
     },
     "images": {
-      "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/578080/header.jpg",
-      "capsule": "https://cdn.cloudflare.steamstatic.com/steam/apps/578080/capsule_231x87.jpg",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/578080/page_bg_generated_v6b.jpg"
+      "header": "/images/games/578080/header.webp",
+      "capsule": "/images/games/578080/capsule.webp",
+      "background": "/images/games/578080/background.webp"
     },
     "screenshots": [
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/578080/c16e2f2d122cae77a1cbaca19263df0f2d2214fa/ss_c16e2f2d122cae77a1cbaca19263df0f2d2214fa.1920x1080.jpg?t=1764817633",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/578080/3ae78fac4c07e9a2e2955286014355d6b7f3c8c7/ss_3ae78fac4c07e9a2e2955286014355d6b7f3c8c7.1920x1080.jpg?t=1764817633",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/578080/faa4f9f6caa9613f07fd1193a143f66e0fac489c/ss_faa4f9f6caa9613f07fd1193a143f66e0fac489c.1920x1080.jpg?t=1764817633",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/578080/dfbecb503265d4ba705f7ffb60eff2460c936d70/ss_dfbecb503265d4ba705f7ffb60eff2460c936d70.1920x1080.jpg?t=1764817633"
+      "/images/games/578080/ss_1.webp",
+      "/images/games/578080/ss_2.webp",
+      "/images/games/578080/ss_3.webp",
+      "/images/games/578080/ss_4.webp"
     ],
-    "genres": ["Экшен", "Королевская битва", "Шутер"],
+    "genres": [
+      "Экшен",
+      "Королевская битва",
+      "Шутер"
+    ],
     "description": {
       "short": "PUBG — оригинальная королевская битва. Сражайтесь за выживание на огромном острове.",
       "full": "100 игроков сражаются в реалистичной битве, собирая оружие и снаряжение. Последний выживший побеждает."
@@ -294,7 +321,10 @@
     "developer": "Facepunch Studios",
     "publisher": "Facepunch Studios",
     "releaseDate": "2018-02-08",
-    "platforms": ["windows", "mac"],
+    "platforms": [
+      "windows",
+      "mac"
+    ],
     "price": {
       "base": 39.99,
       "current": 39.99,
@@ -302,17 +332,21 @@
       "discount": null
     },
     "images": {
-      "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/252490/header.jpg",
-      "capsule": "https://cdn.cloudflare.steamstatic.com/steam/apps/252490/capsule_231x87.jpg",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/252490/page_bg_generated_v6b.jpg"
+      "header": "/images/games/252490/header.webp",
+      "capsule": "/images/games/252490/capsule.webp",
+      "background": "/images/games/252490/background.webp"
     },
     "screenshots": [
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/252490/ss_e825b087b95e51c3534383cfd75ad6e8038147c3.1920x1080.jpg?t=1771871433",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/252490/ss_0e646f1a70e5cb8eed00efef8adb9579d40d5b2e.1920x1080.jpg?t=1771871433",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/252490/ss_827f1bb38361eb3f7de91cff9be5b7176a05a9ac.1920x1080.jpg?t=1771871433",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/252490/ss_c88939db635d959b25eb1bcf9b4c4dcdec04b3fe.1920x1080.jpg?t=1771871433"
+      "/images/games/252490/ss_1.webp",
+      "/images/games/252490/ss_2.webp",
+      "/images/games/252490/ss_3.webp",
+      "/images/games/252490/ss_4.webp"
     ],
-    "genres": ["Выживание", "Мультиплеер", "Открытый мир"],
+    "genres": [
+      "Выживание",
+      "Мультиплеер",
+      "Открытый мир"
+    ],
     "description": {
       "short": "Rust — многопользовательский симулятор выживания в открытом мире.",
       "full": "Единственная цель в Rust — выжить. Сражайтесь с голодом, жаждой и холодом, стройте убежища и защищайтесь от других игроков."
@@ -366,7 +400,10 @@
     "developer": "Larian Studios",
     "publisher": "Larian Studios",
     "releaseDate": "2023-08-03",
-    "platforms": ["windows", "mac"],
+    "platforms": [
+      "windows",
+      "mac"
+    ],
     "price": {
       "base": 59.99,
       "current": 59.99,
@@ -374,17 +411,21 @@
       "discount": null
     },
     "images": {
-      "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/1086940/header.jpg",
-      "capsule": "https://cdn.cloudflare.steamstatic.com/steam/apps/1086940/capsule_231x87.jpg",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/1086940/page_bg_generated_v6b.jpg"
+      "header": "/images/games/1086940/header.webp",
+      "capsule": "/images/games/1086940/capsule.webp",
+      "background": "/images/games/1086940/background.webp"
     },
     "screenshots": [
-      "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1086940/ss_c73bc54415178c07fef85f54ee26621728c77504.1920x1080.jpg?t=1765505948",
-      "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1086940/ss_44d30da9c3e4622b46f2978e89bda0515856eaf4.1920x1080.jpg?t=1765505948",
-      "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1086940/ss_f8c7fcdeccbfe77e3fad33330a464fed30f781f0.1920x1080.jpg?t=1765505948",
-      "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1086940/ss_49168eeefdfb6e6030a5aed3fd7c1a83da870a9f.1920x1080.jpg?t=1765505948"
+      "/images/games/1086940/ss_1.webp",
+      "/images/games/1086940/ss_2.webp",
+      "/images/games/1086940/ss_3.webp",
+      "/images/games/1086940/ss_4.webp"
     ],
-    "genres": ["Ролевая", "Приключение", "Стратегия"],
+    "genres": [
+      "Ролевая",
+      "Приключение",
+      "Стратегия"
+    ],
     "description": {
       "short": "Baldur's Gate 3 — эпическая ролевая игра по мотивам Dungeons & Dragons.",
       "full": "Соберите отряд и вернитесь в Забытые Королевства. Вас ждут история о дружбе и предательстве, выживании и самопожертвовании, о притяжении абсолютной власти."
@@ -438,7 +479,9 @@
     "developer": "Pocketpair",
     "publisher": "Pocketpair",
     "releaseDate": "2024-01-19",
-    "platforms": ["windows"],
+    "platforms": [
+      "windows"
+    ],
     "price": {
       "base": 29.99,
       "current": 29.99,
@@ -446,17 +489,22 @@
       "discount": null
     },
     "images": {
-      "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/1623730/header.jpg",
-      "capsule": "https://cdn.cloudflare.steamstatic.com/steam/apps/1623730/capsule_231x87.jpg",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/1623730/page_bg_generated_v6b.jpg"
+      "header": "/images/games/1623730/header.webp",
+      "capsule": "/images/games/1623730/capsule.webp",
+      "background": "/images/games/1623730/background.webp"
     },
     "screenshots": [
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/1623730/ss_f81b7c4f20be3b99f76a1415c4cdb9b444c99b97.1920x1080.jpg?t=1770887635",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/1623730/ss_0c8cbc20442b948c91b02d9e1b41bf0638a07c08.1920x1080.jpg?t=1770887635",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/1623730/ss_b7165373da28ac0088fb89c6444aa2de6dd68bca.1920x1080.jpg?t=1770887635",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/1623730/ss_27258f5e9161bbffe37393e3b6752ad3bc1233c1.1920x1080.jpg?t=1770887635"
+      "/images/games/1623730/ss_1.webp",
+      "/images/games/1623730/ss_2.webp",
+      "/images/games/1623730/ss_3.webp",
+      "/images/games/1623730/ss_4.webp"
     ],
-    "genres": ["Экшен", "Приключение", "Открытый мир", "Выживание"],
+    "genres": [
+      "Экшен",
+      "Приключение",
+      "Открытый мир",
+      "Выживание"
+    ],
     "description": {
       "short": "Palworld — многопользовательский open-world симулятор выживания с существами.",
       "full": "Сражайтесь, разводите, работайте и используйте загадочных существ 'Палов' в этом совершенно новом многопользовательском открытом мире выживания и строительства!"
@@ -510,7 +558,10 @@
     "developer": "Hello Games",
     "publisher": "Hello Games",
     "releaseDate": "2016-08-12",
-    "platforms": ["windows", "mac"],
+    "platforms": [
+      "windows",
+      "mac"
+    ],
     "price": {
       "base": 59.99,
       "current": 59.99,
@@ -518,17 +569,22 @@
       "discount": null
     },
     "images": {
-      "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/275850/header.jpg",
-      "capsule": "https://cdn.cloudflare.steamstatic.com/steam/apps/275850/capsule_231x87.jpg",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/275850/page_bg_generated_v6b.jpg"
+      "header": "/images/games/275850/header.webp",
+      "capsule": "/images/games/275850/capsule.webp",
+      "background": "/images/games/275850/background.webp"
     },
     "screenshots": [
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/275850/251992eb497ebef3bbd6e81e2c3e80a00d2770a6/ss_251992eb497ebef3bbd6e81e2c3e80a00d2770a6.1920x1080.jpg?t=1770822722",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/275850/71f533720e58e1fb5dd61f23388abfe4f9caa6b5/ss_71f533720e58e1fb5dd61f23388abfe4f9caa6b5.1920x1080.jpg?t=1770822722",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/275850/ss_32256c21c6bfd9032debf56e1af47029e6d9f9b0.1920x1080.jpg?t=1770822722",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/275850/47005e90c31a62121610cbf29ce3dcc3c49dfa96/ss_47005e90c31a62121610cbf29ce3dcc3c49dfa96.1920x1080.jpg?t=1770822722"
+      "/images/games/275850/ss_1.webp",
+      "/images/games/275850/ss_2.webp",
+      "/images/games/275850/ss_3.webp",
+      "/images/games/275850/ss_4.webp"
     ],
-    "genres": ["Экшен", "Приключение", "Открытый мир", "Выживание"],
+    "genres": [
+      "Экшен",
+      "Приключение",
+      "Открытый мир",
+      "Выживание"
+    ],
     "description": {
       "short": "No Man's Sky — бесконечная вселенная для исследований.",
       "full": "В этой бесконечной процедурно генерируемой вселенной вас ждут забытые цивилизации, инопланетные существа, опасные пираты и неоткрытые миры."
@@ -582,7 +638,9 @@
     "developer": "Supergiant Games",
     "publisher": "Supergiant Games",
     "releaseDate": "2024-05-06",
-    "platforms": ["windows"],
+    "platforms": [
+      "windows"
+    ],
     "price": {
       "base": 29.99,
       "current": 29.99,
@@ -590,17 +648,21 @@
       "discount": null
     },
     "images": {
-      "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/2050650/header.jpg",
-      "capsule": "https://cdn.cloudflare.steamstatic.com/steam/apps/2050650/capsule_231x87.jpg",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/2050650/page_bg_generated_v6b.jpg"
+      "header": "/images/games/2050650/header.webp",
+      "capsule": "/images/games/2050650/capsule.webp",
+      "background": "/images/games/2050650/background.webp"
     },
     "screenshots": [
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/1145350/ss_ef0f63061d0a0a9a7e46f3b84f125d25330e8f19.1920x1080.jpg?t=1765831644",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/1145350/ss_1845cb4482de047d4780ce9f95b2c5b53714c65e.1920x1080.jpg?t=1765831644",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/1145350/ss_c8d2b18451a2cc4d5b4fdd78ed84a5e64e051eac.1920x1080.jpg?t=1765831644",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/1145350/ss_93a2b3a39788031aac115b2edeebcefe585d6c8d.1920x1080.jpg?t=1765831644"
+      "/images/games/2050650/ss_1.webp",
+      "/images/games/2050650/ss_2.webp",
+      "/images/games/2050650/ss_3.webp",
+      "/images/games/2050650/ss_4.webp"
     ],
-    "genres": ["Экшен", "Ролевая", "Рогалик"],
+    "genres": [
+      "Экшен",
+      "Ролевая",
+      "Рогалик"
+    ],
     "description": {
       "short": "Hades II — продолжение культового рогалика про подземный мир.",
       "full": "Сражайтесь за пределы Подземного мира в этой захватывающей рогалик-игре от создателей Bastion и Transistor. Используйте магию и оружие, чтобы победить титана времени."
@@ -654,7 +716,11 @@
     "developer": "ConcernedApe",
     "publisher": "ConcernedApe",
     "releaseDate": "2016-02-27",
-    "platforms": ["windows", "mac", "steamos"],
+    "platforms": [
+      "windows",
+      "mac",
+      "steamos"
+    ],
     "price": {
       "base": 14.99,
       "current": 14.99,
@@ -662,17 +728,21 @@
       "discount": null
     },
     "images": {
-      "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/413150/header.jpg",
-      "capsule": "https://cdn.cloudflare.steamstatic.com/steam/apps/413150/capsule_231x87.jpg",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/413150/page_bg_generated_v6b.jpg"
+      "header": "/images/games/413150/header.webp",
+      "capsule": "/images/games/413150/capsule.webp",
+      "background": "/images/games/413150/background.webp"
     },
     "screenshots": [
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/413150/ss_b887651a93b0525739049eb4194f633de2df75be.1920x1080.jpg?t=1754692865",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/413150/ss_d836f0a5b0447fb6a2bdb0a6ac5f954949d3c41e.1920x1080.jpg?t=1754692865",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/413150/ss_1812b87f1fbbdf7205e8b8e2559c834e8ce2f323.1920x1080.jpg?t=1754692865",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/413150/ss_37f15ea893ec1fa7c9e73106f512e98161bac61b.1920x1080.jpg?t=1754692865"
+      "/images/games/413150/ss_1.webp",
+      "/images/games/413150/ss_2.webp",
+      "/images/games/413150/ss_3.webp",
+      "/images/games/413150/ss_4.webp"
     ],
-    "genres": ["Симулятор фермы", "Ролевая игра", "Инди"],
+    "genres": [
+      "Симулятор фермы",
+      "Ролевая игра",
+      "Инди"
+    ],
     "description": {
       "short": "Унаследуйте старую ферму своего деда в долине Стардью. С помощью унаследованных инструментов и нескольких монет начните новую жизнь. Сможете ли вы превратить запущенное поле в цветущий дом?",
       "full": "Вы унаследовали старую ферму своего деда в долине Стардью. С помощью унаследованных инструментов и нескольких монет вы начинаете новую жизнь. "
@@ -726,7 +796,9 @@
     "developer": "CD PROJEKT RED",
     "publisher": "CD PROJEKT RED",
     "releaseDate": "2020-12-10",
-    "platforms": ["windows"],
+    "platforms": [
+      "windows"
+    ],
     "price": {
       "base": 59.99,
       "current": 29.99,
@@ -734,17 +806,22 @@
       "discount": 50
     },
     "images": {
-      "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/header.jpg",
-      "capsule": "https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/capsule_231x87.jpg",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/page_bg_generated_v6b.jpg"
+      "header": "/images/games/1091500/header.webp",
+      "capsule": "/images/games/1091500/capsule.webp",
+      "background": "/images/games/1091500/background.webp"
     },
     "screenshots": [
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/ss_87ea283ed7a2be783ffad38448ec6291a134ae5c.1920x1080.jpg",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/ss_ee75c3ef59c049d5a9d821217e4ef4608770a83e.1920x1080.jpg",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/ss_c8c8da636ea1f8f3fc76d756852bb04c86518cb4.1920x1080.jpg",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/ss_b8a3e74287ff27d2c3df4262dd271b3dc5ef6fe1.1920x1080.jpg"
+      "/images/games/1091500/ss_1.webp",
+      "/images/games/1091500/ss_2.webp",
+      "/images/games/1091500/ss_3.webp",
+      "/images/games/1091500/ss_4.webp"
     ],
-    "genres": ["Ролевая игра", "Киберпанк", "Открытый мир", "Экшен"],
+    "genres": [
+      "Ролевая игра",
+      "Киберпанк",
+      "Открытый мир",
+      "Экшен"
+    ],
     "description": {
       "short": "Cyberpunk 2077 — приключенческая ролевая игра с открытым миром в футуристическом мегаполисе Найт-Сити.",
       "full": "Вы играете за V, наёмника в поисках уникального импланта, являющегося ключом к бессмертию. Исследуйте огромный и опасный город Найт-Сити, развивайте персонажа и влияйте на ход захватывающей истории своими решениями."
@@ -798,7 +875,10 @@
     "developer": "CD PROJEKT RED",
     "publisher": "CD PROJEKT RED",
     "releaseDate": "2015-05-18",
-    "platforms": ["windows", "steamos"],
+    "platforms": [
+      "windows",
+      "steamos"
+    ],
     "price": {
       "base": 39.99,
       "current": 9.99,
@@ -806,17 +886,22 @@
       "discount": 75
     },
     "images": {
-      "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/292030/header.jpg",
-      "capsule": "https://cdn.cloudflare.steamstatic.com/steam/apps/292030/capsule_231x87.jpg",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/292030/page_bg_generated_v6b.jpg"
+      "header": "/images/games/292030/header.webp",
+      "capsule": "/images/games/292030/capsule.webp",
+      "background": "/images/games/292030/background.webp"
     },
     "screenshots": [
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/292030/ss_107600c1337e0d08d2f7d32a37126078170d2718.1920x1080.jpg",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/292030/ss_ed33364273ecb8e39268f7cf5eb6340db598ae9b.1920x1080.jpg",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/292030/ss_272eaae4e54ee0d8d57849e794356e80b2a7aa6a.1920x1080.jpg",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/292030/ss_8d348a58f44ff9ebdd552ccb1da8dbe8ebc7aa78.1920x1080.jpg"
+      "/images/games/292030/ss_1.webp",
+      "/images/games/292030/ss_2.webp",
+      "/images/games/292030/ss_3.webp",
+      "/images/games/292030/ss_4.webp"
     ],
-    "genres": ["Открытый мир", "Ролевая игра", "Фэнтези", "Глубокий сюжет"],
+    "genres": [
+      "Открытый мир",
+      "Ролевая игра",
+      "Фэнтези",
+      "Глубокий сюжет"
+    ],
     "description": {
       "short": "Культовая сюжетная ролевая игра в мире темного фэнтези от CD PROJEKT RED.",
       "full": "Вы — Геральт из Ривии, профессиональный охотник на чудовищ. В разоренном войной мире вам предстоит разыскать Цири — Дитя Предназначения, живое оружие невероятной силы."
@@ -870,7 +955,10 @@
     "developer": "FromSoftware Inc.",
     "publisher": "FromSoftware Inc., Bandai Namco Entertainment",
     "releaseDate": "2022-02-25",
-    "platforms": ["windows", "steamos"],
+    "platforms": [
+      "windows",
+      "steamos"
+    ],
     "price": {
       "base": 59.99,
       "current": 41.99,
@@ -878,17 +966,22 @@
       "discount": 30
     },
     "images": {
-      "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/header.jpg",
-      "capsule": "https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/capsule_231x87.jpg",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/page_bg_generated_v6b.jpg"
+      "header": "/images/games/1245620/header.webp",
+      "capsule": "/images/games/1245620/capsule.webp",
+      "background": "/images/games/1245620/background.webp"
     },
     "screenshots": [
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/ss_37bc11e2f41851aa94c9ff8154e16d4c6d7d6f51.1920x1080.jpg",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/ss_c160da2f5b5b15be8fa4f69f8c6ebae6a9e1e956.1920x1080.jpg",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/ss_86835ba80d463b2fcfd43bf724641c6f49744c80.1920x1080.jpg",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/ss_32103328e3b5df5b12da61bb08013e83c276329c.1920x1080.jpg"
+      "/images/games/1245620/ss_1.webp",
+      "/images/games/1245620/ss_2.webp",
+      "/images/games/1245620/ss_3.webp",
+      "/images/games/1245620/ss_4.webp"
     ],
-    "genres": ["Souls-like", "Темное фэнтези", "Открытый мир", "Экшен"],
+    "genres": [
+      "Souls-like",
+      "Темное фэнтези",
+      "Открытый мир",
+      "Экшен"
+    ],
     "description": {
       "short": "Новый ролевой экшен от FromSoftware в фэнтезийном мире, созданном Хидэтакой Миядзаки и Джорджем Р. Р. Мартином.",
       "full": "Восстань, погасшая душа! Междуземье ждет своего повелителя. Исследуйте захватывающий дух мир верхом на верном скакуне, побеждайте грозных полубогов и овладейте силой Кольца Элден."
@@ -942,7 +1035,9 @@
     "developer": "Rockstar Games",
     "publisher": "Rockstar Games",
     "releaseDate": "2019-12-05",
-    "platforms": ["windows"],
+    "platforms": [
+      "windows"
+    ],
     "price": {
       "base": 59.99,
       "current": 19.79,
@@ -950,17 +1045,22 @@
       "discount": 67
     },
     "images": {
-      "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/header.jpg",
-      "capsule": "https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/capsule_231x87.jpg",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/page_bg_generated_v6b.jpg"
+      "header": "/images/games/1174180/header.webp",
+      "capsule": "/images/games/1174180/capsule.webp",
+      "background": "/images/games/1174180/background.webp"
     },
     "screenshots": [
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/ss_5fa5fb40bf1d871be399ec6f1aa921f08a94ee7e.1920x1080.jpg",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/ss_8d348a58f44ff9ebdd552ccb1da8dbe8ebc7aa78.1920x1080.jpg",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/ss_c539df052a6a66a1a4574977aa8eb2f71f654b0c.1920x1080.jpg",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/ss_9fb51e707dc8793b5843a8ce904b7bc5a4e5186b.1920x1080.jpg"
+      "/images/games/1174180/ss_1.webp",
+      "/images/games/1174180/ss_2.webp",
+      "/images/games/1174180/ss_3.webp",
+      "/images/games/1174180/ss_4.webp"
     ],
-    "genres": ["Открытый мир", "Вестерн", "Приключение", "Шутер"],
+    "genres": [
+      "Открытый мир",
+      "Вестерн",
+      "Приключение",
+      "Шутер"
+    ],
     "description": {
       "short": "Эпическая сага о жизни банды Ван дер Линде на закате эпохи Дикого Запада.",
       "full": "Америка, 1899 год. Артур Морган и другие подручные Датча ван дер Линде вынуждены пуститься в бега. Их банде предстоит грабить, красть и пробивать себе дорогу через суровую глушь самого сердца Америки."
@@ -1014,7 +1114,10 @@
     "developer": "Arrowhead Game Studios",
     "publisher": "PlayStation Publishing LLC",
     "releaseDate": "2024-02-08",
-    "platforms": ["windows", "playstation"],
+    "platforms": [
+      "windows",
+      "playstation"
+    ],
     "price": {
       "base": 39.99,
       "current": 39.99,
@@ -1022,15 +1125,15 @@
       "discount": null
     },
     "images": {
-      "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/553850/header.jpg",
-      "capsule": "https://cdn.cloudflare.steamstatic.com/steam/apps/553850/capsule_231x87.jpg",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/553850/page_bg_generated_v6b.jpg"
+      "header": "/images/games/553850/header.webp",
+      "capsule": "/images/games/553850/capsule.webp",
+      "background": "/images/games/553850/background.webp"
     },
     "screenshots": [
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/553850/ss_86835ba80d463b2fcfd43bf724641c6f49744c80.1920x1080.jpg",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/553850/ss_37bc11e2f41851aa94c9ff8154e16d4c6d7d6f51.1920x1080.jpg",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/553850/ss_ee75c3ef59c049d5a9d821217e4ef4608770a83e.1920x1080.jpg",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/553850/ss_b8a3e74287ff27d2c3df4262dd271b3dc5ef6fe1.1920x1080.jpg"
+      "/images/games/553850/ss_1.webp",
+      "/images/games/553850/ss_2.webp",
+      "/images/games/553850/ss_3.webp",
+      "/images/games/553850/ss_4.webp"
     ],
     "genres": [
       "Экшен",
@@ -1091,7 +1194,10 @@
     "developer": "Respawn Entertainment",
     "publisher": "Electronic Arts",
     "releaseDate": "2020-11-04",
-    "platforms": ["windows", "steamos"],
+    "platforms": [
+      "windows",
+      "steamos"
+    ],
     "price": {
       "base": 0,
       "current": 0,
@@ -1099,15 +1205,15 @@
       "discount": null
     },
     "images": {
-      "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/1172470/header.jpg",
-      "capsule": "https://cdn.cloudflare.steamstatic.com/steam/apps/1172470/capsule_231x87.jpg",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/1172470/page_bg_generated_v6b.jpg"
+      "header": "/images/games/1172470/header.webp",
+      "capsule": "/images/games/1172470/capsule.webp",
+      "background": "/images/games/1172470/background.webp"
     },
     "screenshots": [
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/1172470/ss_ee75c3ef59c049d5a9d821217e4ef4608770a83e.1920x1080.jpg",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/1172470/ss_86835ba80d463b2fcfd43bf724641c6f49744c80.1920x1080.jpg",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/1172470/ss_c160da2f5b5b15be8fa4f69f8c6ebae6a9e1e956.1920x1080.jpg",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/1172470/ss_37bc11e2f41851aa94c9ff8154e16d4c6d7d6f51.1920x1080.jpg"
+      "/images/games/1172470/ss_1.webp",
+      "/images/games/1172470/ss_2.webp",
+      "/images/games/1172470/ss_3.webp",
+      "/images/games/1172470/ss_4.webp"
     ],
     "genres": [
       "Бесплатно",
@@ -1168,7 +1274,9 @@
     "developer": "Rockstar North",
     "publisher": "Rockstar Games",
     "releaseDate": "2015-04-14",
-    "platforms": ["windows"],
+    "platforms": [
+      "windows"
+    ],
     "price": {
       "base": 29.98,
       "current": 14.99,
@@ -1176,17 +1284,22 @@
       "discount": 50
     },
     "images": {
-      "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/271590/header.jpg",
-      "capsule": "https://cdn.cloudflare.steamstatic.com/steam/apps/271590/capsule_231x87.jpg",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/271590/page_bg_generated_v6b.jpg"
+      "header": "/images/games/271590/header.webp",
+      "capsule": "/images/games/271590/capsule.webp",
+      "background": "/images/games/271590/background.webp"
     },
     "screenshots": [
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/271590/ss_8d348a58f44ff9ebdd552ccb1da8dbe8ebc7aa78.1920x1080.jpg",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/271590/ss_5fa5fb40bf1d871be399ec6f1aa921f08a94ee7e.1920x1080.jpg",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/271590/ss_9fb51e707dc8793b5843a8ce904b7bc5a4e5186b.1920x1080.jpg",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/271590/ss_c539df052a6a66a1a4574977aa8eb2f71f654b0c.1920x1080.jpg"
+      "/images/games/271590/ss_1.webp",
+      "/images/games/271590/ss_2.webp",
+      "/images/games/271590/ss_3.webp",
+      "/images/games/271590/ss_4.webp"
     ],
-    "genres": ["Открытый мир", "Экшен", "Мультиплеер", "Криминал"],
+    "genres": [
+      "Открытый мир",
+      "Экшен",
+      "Мультиплеер",
+      "Криминал"
+    ],
     "description": {
       "short": "Криминальный боевик с открытым миром, снискавший всемирное признание критиков.",
       "full": "Чтобы выжить в городе, где нельзя доверять никому, юный уличный ловчила, отошедший от дел грабитель банков и пугающий психопат должны совершить серию дерзких налетов."
@@ -1240,7 +1353,11 @@
     "developer": "Team Cherry",
     "publisher": "Team Cherry",
     "releaseDate": "2017-02-24",
-    "platforms": ["windows", "mac", "steamos"],
+    "platforms": [
+      "windows",
+      "mac",
+      "steamos"
+    ],
     "price": {
       "base": 14.99,
       "current": 7.49,
@@ -1248,17 +1365,22 @@
       "discount": 50
     },
     "images": {
-      "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/367520/header.jpg",
-      "capsule": "https://cdn.cloudflare.steamstatic.com/steam/apps/367520/capsule_231x87.jpg",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/367520/page_bg_generated_v6b.jpg"
+      "header": "/images/games/367520/header.webp",
+      "capsule": "/images/games/367520/capsule.webp",
+      "background": "/images/games/367520/background.webp"
     },
     "screenshots": [
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/367520/ss_c8c8da636ea1f8f3fc76d756852bb04c86518cb4.1920x1080.jpg",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/367520/ss_ee75c3ef59c049d5a9d821217e4ef4608770a83e.1920x1080.jpg",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/367520/ss_37bc11e2f41851aa94c9ff8154e16d4c6d7d6f51.1920x1080.jpg",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/367520/ss_b8a3e74287ff27d2c3df4262dd271b3dc5ef6fe1.1920x1080.jpg"
+      "/images/games/367520/ss_1.webp",
+      "/images/games/367520/ss_2.webp",
+      "/images/games/367520/ss_3.webp",
+      "/images/games/367520/ss_4.webp"
     ],
-    "genres": ["Метроидвания", "Сложная", "Платформер", "2D"],
+    "genres": [
+      "Метроидвания",
+      "Сложная",
+      "Платформер",
+      "2D"
+    ],
     "description": {
       "short": "Завораживающее приключение в мрачном подземном королевстве жуков и героев.",
       "full": "Исследуйте переплетающиеся пещеры древнего королевства Халлоунест, сразитесь с зараженными тварями и подружитесь с чудными жуками в классическом 2D-приключении с рисованной анимацией."
@@ -1312,7 +1434,11 @@
     "developer": "Re-Logic",
     "publisher": "Re-Logic",
     "releaseDate": "2011-05-16",
-    "platforms": ["windows", "mac", "steamos"],
+    "platforms": [
+      "windows",
+      "mac",
+      "steamos"
+    ],
     "price": {
       "base": 9.99,
       "current": 4.99,
@@ -1320,17 +1446,23 @@
       "discount": 50
     },
     "images": {
-      "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/105600/header.jpg",
-      "capsule": "https://cdn.cloudflare.steamstatic.com/steam/apps/105600/capsule_231x87.jpg",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/105600/page_bg_generated_v6b.jpg"
+      "header": "/images/games/105600/header.webp",
+      "capsule": "/images/games/105600/capsule.webp",
+      "background": "/images/games/105600/background.webp"
     },
     "screenshots": [
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/105600/ss_37bc11e2f41851aa94c9ff8154e16d4c6d7d6f51.1920x1080.jpg",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/105600/ss_86835ba80d463b2fcfd43bf724641c6f49744c80.1920x1080.jpg",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/105600/ss_c160da2f5b5b15be8fa4f69f8c6ebae6a9e1e956.1920x1080.jpg",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/105600/ss_ee75c3ef59c049d5a9d821217e4ef4608770a83e.1920x1080.jpg"
+      "/images/games/105600/ss_1.webp",
+      "/images/games/105600/ss_2.webp",
+      "/images/games/105600/ss_3.webp",
+      "/images/games/105600/ss_4.webp"
     ],
-    "genres": ["Песочница", "Выживание", "2D", "Кооператив", "Приключение"],
+    "genres": [
+      "Песочница",
+      "Выживание",
+      "2D",
+      "Кооператив",
+      "Приключение"
+    ],
     "description": {
       "short": "Копайте, сражайтесь, исследуйте и стройте! Весь мир — ваша игровая площадка.",
       "full": "Бесконечное двухмерное приключение с процедурной генерацией, сотнями видов оружия, монстров, боссов и неограниченными возможностями для строительства."
@@ -1384,7 +1516,11 @@
     "developer": "Valve",
     "publisher": "Valve",
     "releaseDate": "2011-04-18",
-    "platforms": ["windows", "mac", "steamos"],
+    "platforms": [
+      "windows",
+      "mac",
+      "steamos"
+    ],
     "price": {
       "base": 9.99,
       "current": 1.99,
@@ -1392,15 +1528,15 @@
       "discount": 80
     },
     "images": {
-      "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/620/header.jpg",
-      "capsule": "https://cdn.cloudflare.steamstatic.com/steam/apps/620/capsule_231x87.jpg",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/620/page_bg_generated_v6b.jpg"
+      "header": "/images/games/620/header.webp",
+      "capsule": "/images/games/620/capsule.webp",
+      "background": "/images/games/620/background.webp"
     },
     "screenshots": [
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/620/ss_ee75c3ef59c049d5a9d821217e4ef4608770a83e.1920x1080.jpg",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/620/ss_86835ba80d463b2fcfd43bf724641c6f49744c80.1920x1080.jpg",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/620/ss_37bc11e2f41851aa94c9ff8154e16d4c6d7d6f51.1920x1080.jpg",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/620/ss_b8a3e74287ff27d2c3df4262dd271b3dc5ef6fe1.1920x1080.jpg"
+      "/images/games/620/ss_1.webp",
+      "/images/games/620/ss_2.webp",
+      "/images/games/620/ss_3.webp",
+      "/images/games/620/ss_4.webp"
     ],
     "genres": [
       "Головоломка",

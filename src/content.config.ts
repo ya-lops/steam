@@ -48,7 +48,7 @@ const games = defineCollection({
       peakAllTime: z.number(),
       peakLast30Days: z.number(),
     }),
-    features: z.record(z.boolean()).optional().default({}),
+    features: z.record(z.string(), z.boolean()).optional().default({}),
     languages: z.array(z.any()).optional().default([]),
     lastUpdated: z.string().optional(),
   }),

@@ -105,3 +105,22 @@ export async function getBestsellers(): Promise<GameItem[]> {
     .map((id) => games.find((g) => g.id === id))
     .filter((g): g is GameItem => Boolean(g));
 }
+
+// Получить недавно обновленные игры (Recently Updated)
+export async function getRecentlyUpdated(): Promise<GameItem[]> {
+  const games = await getAllGames();
+  const recentIds = [1091500, 1086940, 252490, 553850];
+  return recentIds
+    .map((id) => games.find((g) => g.id === id))
+    .filter((g): g is GameItem => Boolean(g));
+}
+
+// Получить игры стоимостью до 400 ₽ / $5 (Under $5)
+export async function getUnder5Games(): Promise<GameItem[]> {
+  const games = await getAllGames();
+  const under5Ids = [620, 292030, 367520];
+  return under5Ids
+    .map((id) => games.find((g) => g.id === id))
+    .filter((g): g is GameItem => Boolean(g));
+}
+

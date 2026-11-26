@@ -1,9 +1,22 @@
 ---
-// Подменю магазина Steam (Store Subnavigation)
-import PageHeader from "@components/app/PageHeader.astro";
+// Подменю магазина Steam (Store Navigation Bar) по макету Figma (node 426:4075)
+import SearchIcon from "@icons/search.svg";
+import CloseIcon from "@icons/close.svg";
+import SettingsIcon from "@icons/settings.svg";
+import HeartWishIcon from "@icons/heart.svg";
+import CartIcon from "@icons/cart.svg";
 
 interface Props {
-  subpage?: "home" | "browse" | "discover" | "wishlist" | "cart";
+  subpage?:
+    | "home"
+    | "browse"
+    | "discover"
+    | "points"
+    | "curators"
+    | "cards"
+    | "news"
+    | "wishlist"
+    | "cart";
 }
 
 const { subpage = "home" } = Astro.props;
@@ -11,33 +24,250 @@ const { subpage = "home" } = Astro.props;
 const subnavItems = [
   { id: "home", label: "Главная", href: "/store" },
   { id: "browse", label: "Каталог", href: "/store/browse" },
-  { id: "discover", label: "Очередь открытий", href: "/store/discover" },
-  { id: "wishlist", label: "Список желаемого", href: "/store/wishlist" },
-  { id: "cart", label: "Корзина", href: "/store/cart" },
+  { id: "cards", label: "Подарочные карты", href: "/store/browse" },
+  { id: "news", label: "Новости", href: "/community" },
 ];
 ---
 
-<PageHeader>
-  <nav class="store-subnav flex items-center justify-between w-full max-w-[1388px] mx-auto px-6 py-2.5">
-    <div class="flex items-center gap-2 overflow-x-auto">
+<div
+  class="store-header-bar w-full relative z-40"
+  data-cmp="StoreHeader"
+>
+  <div class="+container flex flex-col md:flex-row md:items-center justify-between gap-2.5 md:gap-4 py-2 md:py-1.5 min-h-[57px]">
+    <!-- Левая часть: навигационные вкладки магазина -->
+    <nav class="_nav-tabs w-full md:w-auto flex-1 min-w-0 flex items-center gap-1 overflow-x-auto" aria-label="Разделы магазина">
       {subnavItems.map((item) => (
         <a
           href={item.href}
-          class="subnav-link px-4 py-2 text-sm font-semibold transition-all duration-200 border hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
           class:list={[
+            "_tab-link shrink-0 px-3 sm:px-3.5 py-2 text-[13px] sm:text-[14px] font-medium rounded-[3px] transition-all whitespace-nowrap cursor-pointer",
             subpage === item.id
-              ? "bg-(--app-color-secondary) text-white border-white/10 font-bold shadow-md"
-              : "text-(--app-color-text-secondary) hover:text-white hover:bg-white/5 border-transparent",
+              ? "is-active +sheen-effect text-(--app-color-text-main)"
+              : "text-(--app-color-text-main)/80 hover:text-(--app-color-text-main)",
           ]}
+          aria-current={subpage === item.id ? "page" : undefined}
         >
           {item.label}
         </a>
       ))}
-    </div>
+    </nav>
 
-    <div class="hidden md:flex items-center gap-3 text-sm text-(--app-color-text-secondary)">
-      <span class="inline-block w-2.5 h-2.5 bg-emerald-500"></span>
-      <span>Скидки весенней распродажи активны</span>
+    <!-- Правая часть: живой поиск, Желаемое, Корзина, Настройки -->
+    <div class="_right-tools w-full md:w-auto shrink-0 flex items-center gap-2">
+      <div
+        class="_search-container relative flex-1 md:flex-none min-w-0"
+        x-data="{ open: false, query: '' }"
+        @click.outside="open = false"
+        @keydown.escape="open = false"
+      >
+        <div class="_search-bar flex items-center h-[38px] w-full md:w-52 lg:w-60 xl:w-64 rounded-[3px] px-3.5 transition-all">
+          <input
+            id="store-search-input"
+            type="text"
+            name="q"
+            placeholder="Поиск по магазину..."
+            autocomplete="off"
+            x-model="query"
+            @focus="if(query.trim()) open = true"
+            @input="open = true"
+            hx-get="/partials/search"
+            hx-trigger="input changed delay:200ms"
+            hx-target="#store-search-results-list"
+            class="_search-input bg-transparent text-[13px] text-(--app-color-text-main) focus:outline-none w-full"
+            aria-label="Поиск по магазину Steam"
+          />
+
+          <button
+            type="button"
+            x-show="query.length > 0"
+            x-cloak
+            @click="query = ''; open = false"
+            class="text-(--app-color-text-dim) hover:text-white px-1 cursor-pointer shrink-0 transition-colors"
+            aria-label="Очистить поиск"
+          >
+            <CloseIcon class="w-3.5 h-3.5" />
+          </button>
+
+          <span class="_search-icon ml-2 shrink-0 pointer-events-none transition-colors">
+            <SearchIcon class="w-4 h-4" />
+          </span>
+        </div>
+
+        <!-- Выпадающий список результатов поиска -->
+        <div
+          id="store-search-dropdown"
+          x-show="open && query.trim().length > 0"
+          x-cloak
+          x-transition:enter="transition ease-out duration-200"
+          x-transition:enter-start="opacity-0 -translate-y-2 scale-98"
+          x-transition:enter-end="opacity-100 translate-y-0 scale-100"
+          x-transition:leave="transition ease-in duration-150"
+          x-transition:leave-start="opacity-100 translate-y-0"
+          x-transition:leave-end="opacity-0 -translate-y-1"
+          class="_search-dropdown absolute top-full left-0 right-0 md:left-auto md:right-0 mt-2.5 w-full md:w-[360px] rounded-[5px] max-h-96 overflow-y-auto z-50"
+        >
+          <div id="store-search-results-list" class="_search-results">
+            <!-- Результаты поиска загружаются сервером через HTMX -->
+          </div>
+        </div>
+      </div>
+
+      <a
+        href="/store/wishlist"
+        class="_quick-icon-btn relative h-[38px] w-[42px] flex items-center justify-center text-(--app-color-text-dim) hover:text-red-400 rounded-[3px] transition-all cursor-pointer shrink-0"
+        class:list={[subpage === "wishlist" && "is-active"]}
+        aria-label="Список желаемого"
+        data-tooltip="Список желаемого"
+      >
+        <HeartWishIcon class="w-4 h-4" />
+        <span
+          data-wishlist-counter
+          class="_counter-wish absolute -top-1 -right-1 min-w-[16px] h-4 px-1 text-white text-[10px] font-bold rounded-full flex items-center justify-center hidden"
+        >
+          0
+        </span>
+      </a>
+
+      <a
+        href="/store/cart"
+        class="_quick-icon-btn relative h-[38px] w-[42px] flex items-center justify-center text-(--app-color-text-dim) hover:text-(--app-color-accent-green) rounded-[3px] transition-all cursor-pointer shrink-0"
+        class:list={[subpage === "cart" && "is-active"]}
+        aria-label="Корзина покупок"
+        data-tooltip="Корзина"
+      >
+        <CartIcon class="w-4 h-4" />
+        <span
+          data-cart-counter
+          class="_counter-cart absolute -top-1 -right-1 min-w-[16px] h-4 px-1 text-(--app-color-bg-main) text-[10px] font-extrabold rounded-full flex items-center justify-center hidden"
+        >
+          0
+        </span>
+      </a>
+
+      <button
+        type="button"
+        class="_settings-btn h-[38px] w-[38px] flex items-center justify-center text-(--app-color-text-dim) hover:text-white rounded-[3px] transition-all cursor-pointer"
+        aria-label="Настройки магазина"
+        data-tooltip="Настройки витрины"
+      >
+        <SettingsIcon class="w-4 h-4" />
+      </button>
     </div>
-  </nav>
-</PageHeader>
+  </div>
+</div>
+
+<style>
+  .store-header-bar {
+    background: linear-gradient(
+      90deg,
+      rgba(22, 33, 56, 0.88) 0%,
+      rgba(29, 43, 72, 0.84) 50%,
+      rgba(20, 31, 52, 0.88) 100%
+    );
+    backdrop-filter: blur(18px) saturate(145%);
+    -webkit-backdrop-filter: blur(18px) saturate(145%);
+    box-shadow:
+      inset 0 1px 0 rgba(164, 212, 255, 0.08),
+      0 8px 28px rgba(0, 0, 0, 0.38);
+
+    & ._nav-tabs {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+    }
+
+    & ._tab-link {
+      text-decoration: none;
+
+      &:hover:not(.is-active) {
+        background: rgba(102, 192, 244, 0.1);
+      }
+
+      &.is-active {
+        background: linear-gradient(135deg, #4b619b 0%, #5c78be 100%);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.2),
+          0 4px 16px rgba(75, 97, 155, 0.45);
+      }
+    }
+
+    & ._search-bar {
+      background: rgba(9, 14, 21, 0.56);
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(102, 192, 244, 0.12);
+
+      &:focus-within {
+        background: rgba(9, 14, 21, 0.85);
+        box-shadow:
+          inset 0 1px 3px rgba(0, 0, 0, 0.45),
+          inset 0 0 0 1px rgba(102, 192, 244, 0.5),
+          0 0 18px rgba(102, 192, 244, 0.2);
+
+        & ._search-icon {
+          color: var(--app-color-primary);
+        }
+      }
+    }
+
+    @media (min-width: 1024px) {
+      & ._search-bar:focus-within {
+        width: min(19rem, 32vw);
+      }
+    }
+
+    & ._search-input::placeholder {
+      color: rgba(132, 160, 214, 0.72);
+    }
+
+    & ._search-icon {
+      color: var(--app-color-secondary-hover);
+    }
+
+    & ._search-dropdown {
+      background: rgba(15, 21, 30, 0.96);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      box-shadow: var(--app-edge-specular-hover), var(--app-shadow-xl);
+      overscroll-behavior: contain;
+      scrollbar-gutter: stable;
+    }
+
+    & ._quick-icon-btn {
+      text-decoration: none;
+      background: rgba(118, 128, 140, 0.12);
+      box-shadow: var(--app-edge-specular);
+
+      &:hover,
+      &.is-active {
+        background: rgba(102, 192, 244, 0.16);
+        box-shadow: var(--app-edge-specular-hover);
+      }
+
+      &.is-active {
+        color: var(--app-color-text-main);
+      }
+    }
+
+    & ._counter-wish {
+      background: linear-gradient(135deg, #cd5444, #e56a5a);
+      box-shadow: 0 0 10px rgba(205, 84, 68, 0.45);
+    }
+
+    & ._counter-cart {
+      background: linear-gradient(135deg, #8ec034, #a1cd44);
+      box-shadow: 0 0 10px rgba(161, 205, 68, 0.45);
+    }
+
+    & ._settings-btn {
+      background: rgba(118, 128, 140, 0.12);
+      box-shadow: var(--app-edge-specular);
+
+      &:hover {
+        background: rgba(102, 192, 244, 0.16);
+        box-shadow: var(--app-edge-specular-hover);
+      }
+    }
+  }
+</style>

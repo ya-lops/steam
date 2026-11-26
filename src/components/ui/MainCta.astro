@@ -1,0 +1,109 @@
+---
+// Главная кнопка действия (Main CTA) по дизайн-системе Figma (node 426:4355)
+export interface Props {
+  id?: string;
+  href?: string;
+  variant?: "primary" | "secondary" | "success";
+  size?: "small" | "medium" | "large";
+  class?: string;
+  style?: string;
+  [key: string]: any;
+}
+
+const {
+  id,
+  href,
+  variant = "primary",
+  size = "medium",
+  class: className,
+  style,
+  ...rest
+} = Astro.props;
+
+const Tag = href ? "a" : "button";
+---
+
+<Tag
+  {...(id && { id })}
+  class:list={[
+    "app-main-cta +sheen-effect inline-flex items-center justify-center font-bold uppercase tracking-wider rounded-[3px] select-none cursor-pointer",
+    `as-${variant}`,
+    `as-${size}`,
+    className,
+  ]}
+  {...(href ? { href } : { type: "button" })}
+  {...rest}
+  {...(style && { style })}
+  data-cmp="MainCta"
+>
+  <slot />
+</Tag>
+
+<style>
+  .app-main-cta {
+    border: none;
+    line-height: 1;
+    text-decoration: none;
+    transition:
+      background var(--app-duration-normal) var(--app-ease-out),
+      color var(--app-duration-fast) ease,
+      box-shadow var(--app-duration-normal) var(--app-ease-luxury),
+      transform var(--app-duration-fast) var(--app-ease-out),
+      filter var(--app-duration-fast) ease;
+
+    &.as-small {
+      padding: 7px 12px;
+      font-size: 11px;
+    }
+
+    &.as-medium {
+      padding: 10px 16px;
+      font-size: 12px;
+    }
+
+    &.as-large {
+      padding: 13px 26px;
+      font-size: 14px;
+    }
+
+    &.as-primary {
+      background: linear-gradient(135deg, #445b96 0%, #5876c0 100%);
+      color: var(--app-color-text-main);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 4px 14px rgba(75, 97, 155, 0.34);
+
+      &:hover {
+        background: linear-gradient(135deg, #579de0 0%, #66c0f4 100%);
+        color: #0b1017;
+        transform: translateY(-1px);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), var(--app-shadow-glow);
+      }
+    }
+
+    &.as-secondary {
+      background: rgba(24, 32, 44, 0.85);
+      color: var(--app-color-text-main);
+      box-shadow: var(--app-edge-specular);
+
+      &:hover {
+        background: rgba(38, 49, 68, 0.95);
+        box-shadow: var(--app-edge-specular-hover);
+      }
+    }
+
+    &.as-success {
+      background: linear-gradient(135deg, #88ba31 0%, #a8d648 100%);
+      color: #0b1017;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 4px 14px rgba(161, 205, 68, 0.28);
+
+      &:hover {
+        filter: brightness(1.08);
+        transform: translateY(-1px);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), var(--app-shadow-glow-success);
+      }
+    }
+
+    &:active {
+      transform: scale(0.97);
+    }
+  }
+</style>

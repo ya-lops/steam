@@ -11,16 +11,16 @@
     { "base": 39.99, "current": 39.99, "currency": "USD", "discount": null },
   "images":
     {
-      "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/553850/header.jpg",
-      "capsule": "https://cdn.cloudflare.steamstatic.com/steam/apps/553850/capsule_616x353.jpg",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/553850/page_bg_generated_v6b.jpg",
+      "header": "/images/games/553850/header.webp",
+      "capsule": "/images/games/553850/capsule.webp",
+      "background": "/images/games/553850/background.webp",
     },
   "screenshots":
     [
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/553850/aed08979e15f54798f287dd8820fb5838476b5fa/ss_aed08979e15f54798f287dd8820fb5838476b5fa.1920x1080.jpg?t=1793395133",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/553850/71ef7c65fcf63ff974ce42150190c0420c66c72b/ss_71ef7c65fcf63ff974ce42150190c0420c66c72b.1920x1080.jpg?t=1793395133",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/553850/6c8b61a7c63479b6f526d285af6687a362d5d7ae/ss_6c8b61a7c63479b6f526d285af6687a362d5d7ae.1920x1080.jpg?t=1793395133",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/553850/ss_0c79f56fc7be1bd0102f2ca1c92c8f0900daf4fb.1920x1080.jpg?t=1793395133",
+      "/images/games/553850/ss_1.webp",
+      "/images/games/553850/ss_2.webp",
+      "/images/games/553850/ss_3.webp",
+      "/images/games/553850/ss_4.webp",
     ],
   "genres":
     ["Экшен", "Кооператив", "Шутер от третьего лица", "Научная фантастика"],

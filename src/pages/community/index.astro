@@ -1,57 +1,62 @@
 ---
-// Страница Центра Сообщества (Steam Community Hub) на HTMX + Alpine.js
+// Страница Центра Сообщества (Steam Community Hub) в единой дизайн-системе Steam :RE
 import AppLayout from "@/layouts/AppLayout.astro";
 import Container from "@/components/ui/Container.astro";
-import HeartWishIcon from "@icons/heart.svg";
-import ChatIcon from "@icons/chat.svg";
+import Button from "@/components/ui/Button.astro";
+import ProductTag from "@/components/ui/ProductTag.astro";
+import StoreSection from "@/components/store/StoreSection.astro";
+import CommunityPostCard from "@/components/community/CommunityPostCard.astro";
 import CloseIcon from "@icons/close.svg";
+import UsersIcon from "@icons/users.svg";
+import ChatIcon from "@icons/chat.svg";
+import TrophyIcon from "@icons/trophy.svg";
 
 const communityPosts = [
   {
     author: "CyberSamurai",
-    avatar:
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/header.jpg",
+    avatar: "/images/games/1091500/header.webp",
     game: "Cyberpunk 2077",
-    image:
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/ss_87ea283ed7a2be783ffad38448ec6291a134ae5c.1920x1080.jpg",
+    gameId: 1091500,
+    image: "/images/games/1091500/ss_1.webp",
     caption:
       "Ночной вид на Джапан-таун с трассировкой лучей Overdrive. Невероятная атмосфера!",
     likes: 1420,
     comments: 84,
+    timeAgo: "2 ч. назад",
   },
   {
     author: "EldenLord",
-    avatar:
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/header.jpg",
+    avatar: "/images/games/1245620/header.webp",
     game: "ELDEN RING",
-    image:
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/ss_37bc11e2f41851aa94c9ff8154e16d4c6d7d6f51.1920x1080.jpg",
+    gameId: 1245620,
+    image: "/images/games/1245620/ss_1.webp",
     caption: "Перед битвой у Древа Эрд. 120 попыток, но победа будет за нами!",
     likes: 2150,
     comments: 132,
+    timeAgo: "3 ч. назад",
   },
   {
     author: "DemocracyOfficer",
-    avatar:
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/553850/header.jpg",
+    avatar: "/images/games/553850/header.webp",
     game: "HELLDIVERS™ 2",
-    image:
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/553850/ss_ee75c3ef59c049d5a9d821217e4ef4608770a83e.1920x1080.jpg",
+    gameId: 553850,
+    image: "/images/games/553850/ss_1.webp",
     caption: "Успешная эвакуация на уровне сложности 9! За Супер-Землю!",
     likes: 980,
     comments: 45,
+    timeAgo: "4 ч. назад",
   },
   {
     author: "GeraltOfRivia",
-    avatar:
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/292030/header.jpg",
+    avatar: "/images/games/292030/header.webp",
     game: "The Witcher 3: Wild Hunt",
-    image:
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/292030/ss_107600c1337e0d08d2f7d32a37126078170d2718.1920x1080.jpg",
+    gameId: 292030,
+    image: "/images/games/292030/ss_1.webp",
     caption:
       "Закат на Скеллиге под любимый саундтрек. Лучшая игра всех времён.",
     likes: 3410,
     comments: 210,
+    timeAgo: "5 ч. назад",
   },
 ];
 
@@ -85,267 +90,391 @@ const workshopMods = [
     author: "NexusTeam",
   },
 ];
+
+const discussions = [
+  {
+    title: "Патч 2.13: лучшие билды для Phantom Liberty",
+    replies: 284,
+    game: "Cyberpunk 2077",
+  },
+  {
+    title: "Гайд по победе над Маленией на чистом парировании",
+    replies: 512,
+    game: "ELDEN RING",
+  },
+  {
+    title: "Советы новичкам по зачистке автоматов",
+    replies: 198,
+    game: "HELLDIVERS™ 2",
+  },
+  {
+    title: "Новая операция в CS2: слухи и дата выхода",
+    replies: 890,
+    game: "Counter-Strike 2",
+  },
+];
 ---
 
 <AppLayout title="Центр сообщества — Steam :RE" page="community">
-  <Container class="py-10 max-w-6xl animate-fade-in-up" x-data="{ uploadOpen: false }">
-    <!-- Шапка сообщества с мягкими рамками -->
-    <div class="p-8 bg-(--app-color-bg-highlight) border border-white/5 shadow-2xl mb-8">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-(--app-color-primary) bg-white/5 px-2.5 py-1 border border-white/5">
-            Сообщество игроков
-          </span>
-          <h1 class="text-3xl md:text-4xl font-extrabold text-white mt-2">
-            Центр активности сообщества
-          </h1>
-          <p class="text-sm text-gray-300 mt-1 max-w-xl">
-            Смотрите лучшие скриншоты, загружайте модификации из Мастерской,
-            обсуждайте тактики и делитесь творчеством с другими игроками.
-          </p>
-        </div>
+  <div class="community-page relative overflow-x-clip py-6 sm:py-10">
+    <div class="_page-glow" aria-hidden="true"></div>
 
-        <div>
-          <button
-            type="button"
-            @click="$refs.uploadDialog.showModal()"
-            class="px-5 py-2.5 bg-(--app-color-secondary) hover:bg-(--app-color-secondary-hover) text-white font-bold text-xs transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 border border-white/10 cursor-pointer shadow"
-          >
-            + Загрузить скриншот
-          </button>
-        </div>
-      </div>
-    </div>
+    <Container class="relative z-10 flex flex-col gap-8 sm:gap-10 animate-fade-in-up" x-data="{ uploadOpen: false }">
+      <!-- Главный баннер сообщества в стиле витрины -->
+      <section class="_hero +glass-panel +spotlight-surface p-5 sm:p-7 md:p-8 relative overflow-hidden">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="flex flex-col gap-3 max-w-2xl">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <ProductTag size="small">Сообщество игроков</ProductTag>
+              <span class="_live-pill inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[3px] text-[11px] font-semibold tabular-nums">
+                <span class="_live-dot" aria-hidden="true"></span>
+                <span>142 890 игроков онлайн</span>
+              </span>
+            </div>
 
-    <!-- Сетка активности сообщества и Мастерской -->
-    <div class="grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-8">
-      <!-- Лента публикаций с HTMX Infinite Scroll -->
-      <div class="flex flex-col gap-6" id="community-posts-container">
-        <div class="flex items-center justify-between pb-2 border-b border-white/5">
-          <h2 class="text-base font-bold text-white uppercase tracking-wider">
-            Популярные скриншоты
-          </h2>
-          <span class="text-xs text-sky-400 font-bold">Сегодня в тренде</span>
-        </div>
-
-        {
-          communityPosts.map((post) => (
-            <div
-              class="p-6 bg-(--app-color-bg-highlight) border border-white/5 shadow-xl flex flex-col gap-4 transition-all duration-200 hover:border-white/10 hover:shadow-2xl"
-              x-data={`{ liked: false, likes: ${post.likes} }`}
-            >
-              <!-- Автор публикации -->
-              <div class="flex items-center justify-between">
-                <div class="flex items-center gap-3">
-                  <img
-                    src={post.avatar}
-                    alt={post.author}
-                    class="w-10 h-10 object-cover border border-white/5 shrink-0"
-                    loading="lazy"
-                  />
-                  <div>
-                    <div class="text-sm font-bold text-white">{post.author}</div>
-                    <div class="text-xs text-sky-400">играет в {post.game}</div>
-                  </div>
-                </div>
-
-                <span class="text-xs text-gray-400">3 ч. назад</span>
-              </div>
-
-              <!-- Скриншот -->
-              <div class="overflow-hidden relative shadow-lg bg-black aspect-video border border-white/5 group">
-                <img
-                  src={post.image}
-                  alt={post.caption}
-                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-102"
-                  loading="lazy"
-                />
-              </div>
-
-              <p class="text-sm text-gray-300 leading-relaxed">{post.caption}</p>
-
-              <!-- Кнопки лайков и комментариев на Alpine.js -->
-              <div class="flex items-center justify-between pt-3 border-t border-white/5 text-xs text-gray-400">
-                <div class="flex items-center gap-5">
-                  <button
-                    type="button"
-                    class="flex items-center gap-2 hover:text-red-400 transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer"
-                    :class="liked ? 'text-red-400 font-bold' : 'text-gray-300'"
-                    @click="liked = !liked; likes = liked ? likes + 1 : likes - 1; if(window.SteamStore) window.SteamStore.showToast(liked ? 'Вы оценили скриншот!' : 'Оценка отменена', 'info')"
-                  >
-                    <span class="text-red-400">
-                      <HeartWishIcon class="w-4 h-4" />
-                    </span>
-                    <span class="like-count font-bold" x-text="likes.toLocaleString()">
-                      {post.likes}
-                    </span>
-                  </button>
-
-                  <div class="flex items-center gap-2">
-                    <ChatIcon class="w-4 h-4" />
-                    <span>{post.comments} комментариев</span>
-                  </div>
-                </div>
-
-                <button
-                  type="button"
-                  class="hover:text-white transition-colors cursor-pointer"
-                  @click="if(window.SteamStore) window.SteamStore.showToast('Ссылка скопирована в буфер', 'info')"
-                >
-                  Поделиться
-                </button>
+            <div class="flex items-start gap-3.5">
+              <span class="_accent-bar shrink-0 mt-1" aria-hidden="true"></span>
+              <div>
+                <h1 class="_heading text-[24px] sm:text-[30px] md:text-[36px] font-extrabold text-(--app-color-text-main) leading-tight">
+                  Центр активности сообщества
+                </h1>
+                <p class="text-[13px] sm:text-[14px] text-(--app-color-text-secondary) mt-2 leading-relaxed">
+                  Смотрите лучшие скриншоты, устанавливайте модификации из Мастерской,
+                  обсуждайте тактики и делитесь творчеством с другими игроками.
+                </p>
               </div>
             </div>
-          ))
-        }
-
-        <!-- HTMX триггер для динамической подгрузки следующих скриншотов -->
-        <div
-          id="community-scroll-sentinel"
-          hx-get="/partials/community/more-posts"
-          hx-trigger="revealed"
-          hx-swap="outerHTML"
-          class="p-6 bg-white/[0.02] border border-white/5 text-center text-sky-400 flex flex-col items-center gap-2"
-        >
-          <div class="w-5 h-5 border-2 border-sky-400 border-t-transparent animate-spin" />
-          <span class="text-xs font-semibold">HTMX загружает следующие публикации сообщества...</span>
-        </div>
-      </div>
-
-      <!-- Мастерская и Горячие темы -->
-      <div class="flex flex-col gap-6">
-        <!-- Мастерская Steam -->
-        <div class="p-5 bg-(--app-color-bg-highlight) border border-white/10 shadow-xl">
-          <div class="flex items-center justify-between pb-3 border-b border-white/10 mb-4">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-sky-400">
-              Мастерская Steam (Моды)
-            </h3>
-            <span class="text-xs text-gray-400">Топ недели</span>
           </div>
 
-          <div class="flex flex-col gap-3">
-            {
-              workshopMods.map((mod) => (
+          <div class="flex flex-wrap items-center gap-3 shrink-0">
+            <Button
+              variant="primary"
+              size="large"
+              @click="$refs.uploadDialog.showModal()"
+              class="w-full sm:w-auto"
+            >
+              + Загрузить скриншот
+            </Button>
+            <Button
+              href="/store/browse"
+              variant="secondary"
+              size="large"
+              class="w-full sm:w-auto"
+            >
+              Каталог игр
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Основная двухколоночная сетка: лента публикаций + Мастерская и обсуждения -->
+      <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_360px] gap-7 sm:gap-8 items-start">
+        <!-- Лента публикаций с использованием StoreSection и CommunityPostCard -->
+        <StoreSection
+          title="Популярные скриншоты"
+          href="/store/browse"
+          moreText="Все игры"
+        >
+          <div class="flex flex-col gap-5 sm:gap-6 min-w-0" id="community-posts-container">
+            {communityPosts.map((post) => (
+              <CommunityPostCard
+                author={post.author}
+                avatar={post.avatar}
+                game={post.game}
+                gameId={post.gameId}
+                image={post.image}
+                caption={post.caption}
+                likes={post.likes}
+                comments={post.comments}
+                timeAgo={post.timeAgo}
+              />
+            ))}
+
+            <!-- HTMX триггер для динамической подгрузки следующих скриншотов -->
+            <div
+              id="community-scroll-sentinel"
+              hx-get="/partials/community/more-posts"
+              hx-trigger="revealed"
+              hx-swap="outerHTML"
+              class="+glass-panel p-5 flex items-center justify-center gap-3 text-(--app-color-primary)"
+            >
+              <span class="w-4 h-4 rounded-full border-2 border-(--app-color-primary) border-t-transparent animate-spin" aria-hidden="true" />
+              <span class="text-[13px] font-semibold tracking-wide">
+                Загружаем следующие публикации сообщества...
+              </span>
+            </div>
+          </div>
+        </StoreSection>
+
+        <!-- Боковая колонка: Мастерская Steam и Горячие обсуждения -->
+        <aside class="flex flex-col gap-6 lg:sticky lg:top-[84px] min-w-0">
+          <!-- Мастерская Steam -->
+          <section class="_side-panel +glass-panel +scroll-reveal p-5 flex flex-col gap-4">
+            <header class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="_accent-bar-sm" aria-hidden="true"></span>
+                <h2 class="_side-title text-[15px] font-bold uppercase tracking-wide text-(--app-color-text-main)">
+                  Мастерская Steam
+                </h2>
+              </div>
+              <ProductTag size="small">Топ недели</ProductTag>
+            </header>
+
+            <div class="flex flex-col gap-2.5">
+              {workshopMods.map((mod) => (
                 <div
-                  class="p-3 bg-white/5 border border-white/5 flex flex-col gap-2"
+                  class="_item-card +spotlight-surface p-3.5 rounded-[4px] flex flex-col gap-2.5"
                   x-data="{ subscribed: false }"
                 >
                   <div class="flex items-start justify-between gap-2">
                     <div class="min-w-0">
-                      <div class="text-xs font-bold text-white truncate">
+                      <div class="text-[13px] font-bold text-(--app-color-text-main) truncate">
                         {mod.title}
                       </div>
-                      <div class="text-xs text-gray-400 mt-0.5">
+                      <div class="text-[12px] text-(--app-color-text-dim) mt-0.5 truncate">
                         {mod.game} • {mod.author}
                       </div>
                     </div>
-                    <span class="text-xs text-amber-400 font-bold shrink-0">
+                    <span class="_rating text-[11px] font-bold shrink-0">
                       {mod.rating}
                     </span>
                   </div>
 
-                  <div class="flex items-center justify-between pt-1 text-xs">
-                    <span class="text-gray-400">{mod.subs} подписчиков</span>
-                    <button
-                      type="button"
+                  <div class="flex items-center justify-between gap-2 pt-1.5 _item-footer">
+                    <span class="inline-flex items-center gap-1.5 text-[11px] text-(--app-color-text-secondary) tabular-nums">
+                      <UsersIcon class="w-3.5 h-3.5 text-(--app-color-primary)" />
+                      <span>{mod.subs}</span>
+                    </span>
+
+                    <Button
+                      variant="secondary"
+                      size="small"
                       @click="subscribed = !subscribed; if(window.SteamStore) window.SteamStore.showToast(subscribed ? 'Модификация добавлена в очередь загрузки' : 'Подписка отменена', 'info')"
-                      class="px-3 py-1 font-bold text-xs border transition-colors cursor-pointer"
-                      :class="subscribed ? 'bg-emerald-600 text-white border-black/20' : 'bg-white/5 hover:bg-(--app-color-secondary) text-white border-white/5'"
-                      x-text="subscribed ? 'Подписан ✓' : '+ Подписаться'"
+                      :class="subscribed && 'is-subscribed'"
                     >
-                      + Подписаться
-                    </button>
+                      <span x-text="subscribed ? 'Подписан ✓' : '+ Подписаться'">+ Подписаться</span>
+                    </Button>
                   </div>
                 </div>
-              ))
-            }
-          </div>
-        </div>
+              ))}
+            </div>
+          </section>
 
-        <!-- Обсуждения -->
-        <div class="p-5 bg-(--app-color-bg-highlight) border border-white/10 shadow-xl">
-          <div class="flex items-center justify-between pb-3 border-b border-white/10 mb-4">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-white">
-              Горячие обсуждения
-            </h3>
-            <span class="text-xs text-emerald-400 font-bold">Live</span>
-          </div>
+          <!-- Горячие обсуждения -->
+          <section class="_side-panel +glass-panel +scroll-reveal p-5 flex flex-col gap-4">
+            <header class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="_accent-bar-sm" aria-hidden="true"></span>
+                <h2 class="_side-title text-[15px] font-bold uppercase tracking-wide text-(--app-color-text-main)">
+                  Горячие обсуждения
+                </h2>
+              </div>
+              <span class="_live-pill inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[3px] text-[10px] font-bold uppercase">
+                <span class="_live-dot" aria-hidden="true"></span>
+                <span>Live</span>
+              </span>
+            </header>
 
-          <div class="flex flex-col gap-3">
-            {
-              [
-                {
-                  title: "Патч 2.13: лучшие билды для Phantom Liberty",
-                  replies: 284,
-                  game: "Cyberpunk 2077",
-                },
-                {
-                  title: "Гайд по победе над Маленией на чистом парировании",
-                  replies: 512,
-                  game: "ELDEN RING",
-                },
-                {
-                  title: "Советы новичкам по зачистке автоматов",
-                  replies: 198,
-                  game: "HELLDIVERS™ 2",
-                },
-                {
-                  title: "Новая операция в CS2: слухи и дата выхода",
-                  replies: 890,
-                  game: "Counter-Strike 2",
-                },
-              ].map((disc) => (
-                <div
-                  class="p-3 bg-white/[0.02] hover:bg-white/5 transition-colors border border-transparent hover:border-white/5 cursor-pointer"
+            <div class="flex flex-col gap-2.5">
+              {discussions.map((disc) => (
+                <button
+                  type="button"
+                  class="_disc-card +spotlight-surface w-full text-left p-3.5 rounded-[4px] flex flex-col gap-2 cursor-pointer transition-all"
                   onclick="if(window.SteamStore) window.SteamStore.showToast('Переход к ветке обсуждения...', 'info')"
                 >
-                  <div class="text-xs font-bold text-white hover:text-sky-300 transition-colors leading-snug">
+                  <div class="_disc-title text-[13px] font-semibold text-(--app-color-text-main) leading-snug">
                     {disc.title}
                   </div>
-                  <div class="flex items-center gap-2 mt-1 text-xs text-gray-400">
-                    <span class="text-sky-400 font-semibold">{disc.game}</span>
-                    <span>•</span>
-                    <span>{disc.replies} ответов</span>
+                  <div class="flex items-center justify-between gap-2 text-[11px] text-(--app-color-text-dim)">
+                    <span class="text-(--app-color-primary) font-semibold truncate">{disc.game}</span>
+                    <span class="inline-flex items-center gap-1 shrink-0 tabular-nums">
+                      <ChatIcon class="w-3.5 h-3.5" />
+                      <span>{disc.replies}</span>
+                    </span>
                   </div>
-                </div>
-              ))
-            }
+                </button>
+              ))}
+            </div>
+          </section>
+
+          <!-- Карточка статистики сообщества -->
+          <section class="_side-panel +glass-panel +scroll-reveal p-5 flex items-center gap-3.5">
+            <div class="_trophy-box w-11 h-11 rounded-[4px] flex items-center justify-center shrink-0">
+              <TrophyIcon class="w-5 h-5" />
+            </div>
+            <div class="min-w-0">
+              <div class="text-[13px] font-bold text-(--app-color-text-main)">Конкурс скриншотов</div>
+              <div class="text-[12px] text-(--app-color-text-dim) mt-0.5">
+                Делитесь лучшими кадрами недели и получайте значки профиля.
+              </div>
+            </div>
+          </section>
+        </aside>
+      </div>
+
+      <!-- Нативный HTML5 диалог для загрузки скриншота в стиле ProductLightbox -->
+      <dialog
+        x-ref="uploadDialog"
+        @click.self="$refs.uploadDialog.close()"
+        class="_modal bg-transparent p-0 m-auto max-w-md w-[calc(100%-1.5rem)] overflow-visible border-0"
+      >
+        <div class="_modal-shell +glass-panel p-5 sm:p-6 flex flex-col gap-4">
+          <header class="flex items-center justify-between gap-3 pb-3 _modal-header">
+            <h3 class="_side-title text-[17px] font-bold text-(--app-color-text-main)">
+              Загрузка скриншота
+            </h3>
+            <Button
+              variant="tertiary"
+              size="small"
+              @click="$refs.uploadDialog.close()"
+              aria-label="Закрыть окно загрузки"
+              class="px-2"
+            >
+              <CloseIcon class="w-4 h-4" />
+            </Button>
+          </header>
+
+          <div class="flex flex-col gap-4 text-[13px] text-(--app-color-text-secondary)">
+            <p class="leading-relaxed">
+              Скриншоты автоматически импортируются из оверлея Steam по нажатию клавиши{" "}
+              <kbd class="_kbd px-2 py-0.5 rounded-[3px] text-(--app-color-text-main) font-mono text-[12px]">F12</kbd>.
+            </p>
+            <div class="_dropzone p-6 rounded-[4px] text-center text-[12px] text-(--app-color-text-dim)">
+              Перетащите файл изображения (.jpg, .png) или выберите из галереи Steam
+            </div>
+            <Button
+              variant="success"
+              size="medium"
+              @click="$refs.uploadDialog.close(); if(window.SteamStore) window.SteamStore.showToast('Скриншот успешно отправлен на модерацию', 'success')"
+              class="w-full"
+            >
+              Опубликовать
+            </Button>
           </div>
         </div>
-      </div>
-    </div>
-
-    <!-- Нативный HTML5 диалог для загрузки скриншота -->
-    <dialog
-      x-ref="uploadDialog"
-      class="bg-(--app-color-bg-surface-10) text-white border border-white/10 p-8 shadow-2xl max-w-md w-full m-auto backdrop:bg-black/85 backdrop:backdrop-blur-sm"
-    >
-      <div class="flex items-center justify-between mb-4 border-b border-white/10 pb-3">
-        <h3 class="text-lg font-bold">Загрузка скриншота</h3>
-        <button
-          type="button"
-          @click="$refs.uploadDialog.close()"
-          class="text-gray-400 hover:text-white"
-        >
-          <CloseIcon class="w-4 h-4" />
-        </button>
-      </div>
-
-      <div class="flex flex-col gap-4 text-sm text-gray-300">
-        <p>
-          Скриншоты автоматически импортируются из оверлея Steam по нажатию клавиши <kbd class="px-2 py-0.5 bg-black/40 border border-white/10 text-white font-mono">F12</kbd>.
-        </p>
-        <div class="p-6 border-2 border-dashed border-white/15 bg-black/20 text-center text-xs text-gray-400">
-          Перетащите файл изображения (.jpg, .png) или выберите из галереи Steam
-        </div>
-        <button
-          type="button"
-          @click="$refs.uploadDialog.close(); if(window.SteamStore) window.SteamStore.showToast('Скриншот успешно отправлен на модерацию', 'success')"
-          class="w-full py-2.5 bg-(--app-color-primary) text-black font-bold uppercase tracking-wider text-xs hover:bg-sky-300 transition-colors cursor-pointer"
-        >
-          Опубликовать
-        </button>
-      </div>
-    </dialog>
-  </Container>
+      </dialog>
+    </Container>
+  </div>
 </AppLayout>
+
+<style>
+  .community-page {
+    & ._page-glow {
+      position: absolute;
+      inset: -40px 0 auto 0;
+      height: 520px;
+      background:
+        radial-gradient(ellipse 55% 42% at 18% 12%, rgba(102, 192, 244, 0.16) 0%, transparent 68%),
+        radial-gradient(ellipse 46% 36% at 84% 16%, rgba(193, 177, 95, 0.1) 0%, transparent 65%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    & ._hero::before {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      top: 0;
+      height: 2px;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(102, 192, 244, 0.5) 35%,
+        rgba(164, 216, 255, 0.8) 50%,
+        rgba(102, 192, 244, 0.5) 65%,
+        transparent 100%
+      );
+      pointer-events: none;
+    }
+
+    & ._heading,
+    & ._side-title {
+      font-family: var(--app-font-display);
+      letter-spacing: -0.02em;
+    }
+
+    & ._accent-bar {
+      width: 3px;
+      height: 36px;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, #66c0f4 0%, #4b619b 100%);
+      box-shadow: 0 0 14px rgba(102, 192, 244, 0.65);
+    }
+
+    & ._accent-bar-sm {
+      width: 3px;
+      height: 16px;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, #66c0f4 0%, #4b619b 100%);
+      box-shadow: 0 0 10px rgba(102, 192, 244, 0.6);
+    }
+
+    & ._live-pill {
+      background: rgba(161, 205, 68, 0.12);
+      color: var(--app-color-accent-green);
+      box-shadow: inset 0 0 0 1px rgba(161, 205, 68, 0.25);
+    }
+
+    & ._live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background: var(--app-color-accent-green);
+      box-shadow: 0 0 8px rgba(161, 205, 68, 0.9);
+    }
+
+    & ._item-card,
+    & ._disc-card {
+      border: none;
+      background: rgba(14, 20, 30, 0.72);
+      box-shadow: var(--app-edge-specular);
+    }
+
+    & ._item-footer {
+      border-top: 1px solid rgba(128, 176, 224, 0.08);
+    }
+
+    & ._rating {
+      color: var(--app-color-accent-yellow);
+    }
+
+    & ._disc-card:hover {
+      background: rgba(24, 34, 50, 0.88);
+      box-shadow: var(--app-edge-specular-hover), var(--app-shadow-glow);
+      transform: translateY(-1px);
+
+      & ._disc-title {
+        color: var(--app-color-primary);
+      }
+    }
+
+    & ._trophy-box {
+      background: rgba(193, 177, 95, 0.14);
+      color: var(--app-color-accent-yellow);
+      box-shadow: var(--app-edge-gold);
+    }
+
+    & ._modal::backdrop {
+      background: rgba(5, 8, 13, 0.82);
+      backdrop-filter: blur(10px);
+    }
+
+    & ._modal-shell {
+      background: rgba(14, 20, 30, 0.96);
+    }
+
+    & ._modal-header {
+      border-bottom: 1px solid rgba(128, 176, 224, 0.1);
+    }
+
+    & ._kbd {
+      background: rgba(24, 34, 48, 0.9);
+      box-shadow: var(--app-edge-specular);
+    }
+
+    & ._dropzone {
+      border: 1px dashed rgba(102, 192, 244, 0.3);
+      background: rgba(9, 13, 20, 0.6);
+    }
+  }
+</style>

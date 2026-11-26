@@ -1,42 +1,52 @@
 ---
-// Секция популярных игровых категорий
+// Секция популярных игровых категорий по макету Figma (node 426:3952)
 export const partial = true;
 
 import StoreSection from "@/components/store/StoreSection.astro";
 import ProductCardCategory from "@/components/ui/card/ProductCardCategory.astro";
 ---
 
-<StoreSection title="Популярные категории" href="/store/browse">
-  <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
-    <ProductCardCategory
-      href="/store/browse?genre=Экшен"
-      title="Экшен"
-      bgColor="#171124"
-      bgImageSrc="https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/header.jpg"
-    />
-    <ProductCardCategory
-      href="/store/browse?filter=free"
-      title="Бесплатные"
-      bgColor="#0E1325"
-      bgImageSrc="https://cdn.cloudflare.steamstatic.com/steam/apps/730/header.jpg"
-    />
-    <ProductCardCategory
-      href="/store/browse?genre=Ролевая+игра"
-      title="РПГ"
-      bgColor="#23374B"
-      bgImageSrc="https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/header.jpg"
-    />
-    <ProductCardCategory
-      href="/store/browse?genre=Кооператив"
-      title="Кооператив"
-      bgColor="#163F24"
-      bgImageSrc="https://cdn.cloudflare.steamstatic.com/steam/apps/553850/header.jpg"
-    />
-    <ProductCardCategory
-      href="/store/browse?genre=Открытый+мир"
-      title="Открытый мир"
-      bgColor="#583C1A"
-      bgImageSrc="https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/header.jpg"
-    />
-  </div>
-</StoreSection>
+<div class="app-section-categories" data-cmp="SectionCategories">
+  <StoreSection
+    title="Категории Steam"
+    href="/store/browse"
+    moreText="Смотреть все"
+    hasArrows={true}
+    hasIndicators={true}
+    indicatorCount={4}
+  >
+    <div class="grid grid-cols-[repeat(2,minmax(0,1fr))] sm:grid-cols-[repeat(3,minmax(0,1fr))] lg:grid-cols-[repeat(5,minmax(0,1fr))] gap-3 sm:gap-4">
+      <ProductCardCategory
+        href="/store/browse?genre=Экшен"
+        title="Экшен"
+        bgColor="#171124"
+        bgImageSrc="/images/games/1091500/header.webp"
+      />
+      <ProductCardCategory
+        href="/store/browse?genre=Ролевая+игра"
+        title="Ролевые игры"
+        bgColor="#0E1325"
+        bgImageSrc="/images/games/1245620/header.webp"
+      />
+      <ProductCardCategory
+        href="/store/browse?filter=free"
+        title="Бесплатные"
+        bgColor="#23374B"
+        bgImageSrc="/images/games/730/header.webp"
+      />
+      <ProductCardCategory
+        href="/store/browse?genre=Аниме"
+        title="Аниме"
+        bgColor="#163F24"
+        bgImageSrc="/images/games/553850/header.webp"
+      />
+      <ProductCardCategory
+        href="/store/browse?genre=Кооператив"
+        title="Кооператив"
+        bgColor="#583C1A"
+        bgImageSrc="/images/games/1174180/header.webp"
+        class="col-span-2 sm:col-span-1"
+      />
+    </div>
+  </StoreSection>
+</div>

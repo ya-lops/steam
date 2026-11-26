@@ -11,16 +11,16 @@
     { "base": 39.99, "current": 39.99, "currency": "USD", "discount": null },
   "images":
     {
-      "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/252490/header.jpg",
-      "capsule": "https://cdn.cloudflare.steamstatic.com/steam/apps/252490/capsule_616x353.jpg",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/252490/page_bg_generated_v6b.jpg",
+      "header": "/images/games/252490/header.webp",
+      "capsule": "/images/games/252490/capsule.webp",
+      "background": "/images/games/252490/background.webp",
     },
   "screenshots":
     [
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/252490/ss_271feae67943bdc141c1249aba116349397e9ba9.1920x1080.jpg?t=1781536981",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/252490/ss_e825b087b95e51c3534383cfd75ad6e8038147c3.1920x1080.jpg?t=1781536981",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/252490/ss_0e646f1a70e5cb8eed00efef8adb9579d40d5b2e.1920x1080.jpg?t=1781536981",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/252490/69dc23d53163b755e809a562a377bd276154c70e/ss_69dc23d53163b755e809a562a377bd276154c70e.1920x1080.jpg?t=1781536981",
+      "/images/games/252490/ss_1.webp",
+      "/images/games/252490/ss_2.webp",
+      "/images/games/252490/ss_3.webp",
+      "/images/games/252490/ss_4.webp",
     ],
   "genres": ["Выживание", "Мультиплеер", "Открытый мир"],
   "description":

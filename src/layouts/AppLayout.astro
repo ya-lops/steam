@@ -2,6 +2,9 @@
 // Основной макет приложения (App Layout)
 import BaseHead from "@/components/app/BaseHead.astro";
 import AppHeader from "@/components/app/AppHeader.astro";
+import ScrollProgress from "@/components/app/ScrollProgress.astro";
+import AmbientBackdrop from "@/components/app/AmbientBackdrop.astro";
+import ScrollToTop from "@/components/app/ScrollToTop.astro";
 import AppFooter from "@/components/app/AppFooter.astro";
 import TooltipSimple from "@/components/ui/TooltipSimple.astro";
 
@@ -18,8 +21,14 @@ const {
   </head>
 
   <body>
+    <!-- Динамический атмосферный фон, реагирующий на прокрутку -->
+    <AmbientBackdrop />
+
     <!-- Главная шапка сайта -->
     <AppHeader {page} />
+
+    <!-- Индикатор прогресса прокрутки (Scroll-Driven) -->
+    <ScrollProgress />
 
     <!-- Основное содержимое страницы -->
     <main>
@@ -27,13 +36,17 @@ const {
       <TooltipSimple />
     </main>
 
+    <!-- Плавающая кнопка возврата наверх -->
+    <ScrollToTop />
+
     <!-- Подвал сайта -->
     <AppFooter />
 
     <!-- Контейнер для всплывающих уведомлений -->
     <div id="steam-toast-container" class="steam-toast-container"></div>
 
-    <!-- Клиентский менеджер состояния магазина -->
+    <!-- Клиентский менеджер состояния магазина и эффекты движения -->
     <script src="../scripts/steamStore.js"></script>
+    <script src="../scripts/motionEffects.js"></script>
   </body>
 </html>

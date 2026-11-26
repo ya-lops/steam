@@ -11,16 +11,16 @@
     { "base": 29.99, "current": 29.99, "currency": "USD", "discount": null },
   "images":
     {
-      "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/1623730/header.jpg",
-      "capsule": "https://cdn.cloudflare.steamstatic.com/steam/apps/1623730/capsule_616x353.jpg",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/1623730/page_bg_generated_v6b.jpg",
+      "header": "/images/games/1623730/header.webp",
+      "capsule": "/images/games/1623730/capsule.webp",
+      "background": "/images/games/1623730/background.webp",
     },
   "screenshots":
     [
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/1623730/ss_f81b7c4f20be3b99f76a1415c4cdb9b444c99b97.1920x1080.jpg?t=1794456666",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/1623730/648ed4266fc18f413292292741304ef648421c55/ss_648ed4266fc18f413292292741304ef648421c55.1920x1080.jpg?t=1794456666",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/1623730/ss_b3cea7c9f04a67d784d4c6a0c157a11d6268b189.1920x1080.jpg?t=1794456666",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/1623730/cd7b46028d10c21db8fc8217192094d309efcebc/ss_cd7b46028d10c21db8fc8217192094d309efcebc.1920x1080.jpg?t=1794456666",
+      "/images/games/1623730/ss_1.webp",
+      "/images/games/1623730/ss_2.webp",
+      "/images/games/1623730/ss_3.webp",
+      "/images/games/1623730/ss_4.webp",
     ],
   "genres": ["Экшен", "Приключение", "Открытый мир", "Выживание"],
   "description":

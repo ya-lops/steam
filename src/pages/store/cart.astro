@@ -14,11 +14,11 @@ const serializedAllGames = JSON.stringify(allGames);
 <AppLayout title="Ваша корзина — Steam :RE" page="store">
   <StoreHeader subpage="cart" />
 
-  <Container class="py-10 max-w-5xl animate-fade-in-up">
+  <Container class="py-6 sm:py-10 animate-fade-in-up">
     <!-- Заголовок корзины -->
-    <div class="flex items-center justify-between pb-6 border-b border-white/5 mb-8">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 sm:pb-6 mb-6 sm:mb-8">
       <div>
-        <h1 class="text-3xl font-extrabold text-white">Ваша корзина</h1>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-white">Ваша корзина</h1>
         <p class="text-sm text-gray-300 mt-1">
           Все цены указаны с учётом налогов. Игры сразу появятся в вашей
           библиотеке после подтверждения заказа.
@@ -27,7 +27,7 @@ const serializedAllGames = JSON.stringify(allGames);
 
       <button
         id="cart-clear-btn"
-        class="text-xs text-gray-400 hover:text-red-400 transition-all duration-200 hover:-translate-y-0.5 flex items-center gap-1.5 cursor-pointer p-2 bg-white/5 border border-white/5"
+        class="self-start sm:self-auto text-xs text-gray-400 hover:text-red-400 transition-all duration-200 hover:-translate-y-0.5 flex items-center gap-1.5 cursor-pointer px-3 py-2 rounded-lg bg-white/5 shrink-0"
       >
         <TrashIcon class="w-4 h-4" />
         <span>Очистить корзину</span>
@@ -37,15 +37,15 @@ const serializedAllGames = JSON.stringify(allGames);
     <!-- Список товаров и блок сводки заказа -->
     <div
       id="cart-content-wrapper"
-      class="grid grid-cols-1 lg:grid-cols-[1fr_360px] gap-8"
+      class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_360px] gap-6 sm:gap-8"
     >
       <!-- Список добавленных игр -->
-      <div id="cart-items-list" class="flex flex-col gap-3"></div>
+      <div id="cart-items-list" class="flex flex-col gap-3 min-w-0"></div>
 
-      <!-- Сводка заказа с прямыми углами и мягкими рамками -->
+      <!-- Сводка заказа с мягкими углами и сбалансированными отступами -->
       <div class="flex flex-col gap-4">
-        <div class="p-6 bg-(--app-color-bg-highlight) border border-white/5 shadow-xl flex flex-col gap-4 sticky top-24">
-          <h3 class="text-lg font-bold text-white border-b border-white/5 pb-3">
+        <div class="p-5 sm:p-6 bg-(--app-color-bg-highlight) shadow-xl rounded-2xl flex flex-col gap-4 lg:sticky lg:top-24">
+          <h3 class="text-lg font-bold text-white pb-3">
             Сводка заказа
           </h3>
 
@@ -66,7 +66,7 @@ const serializedAllGames = JSON.stringify(allGames);
               <span>Скидка распродажи:</span>
               <span id="summary-discount-total">-0 ₽</span>
             </div>
-            <div class="pt-3 border-t border-white/5 flex justify-between items-baseline">
+            <div class="pt-3 flex justify-between items-baseline">
               <span class="text-base font-bold text-white">
                 Итого к оплате:
               </span>
@@ -82,14 +82,14 @@ const serializedAllGames = JSON.stringify(allGames);
           <div class="flex flex-col gap-3 pt-2">
             <button
               id="checkout-self-btn"
-              class="w-full py-3 bg-(--app-color-accent-success) hover:bg-lime-400 text-black font-black text-sm transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 border border-black/20 cursor-pointer shadow-md uppercase tracking-wider"
+              class="w-full py-3 bg-(--app-color-accent-success) hover:bg-lime-400 text-black font-black text-sm rounded-lg transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 border border-black/20 cursor-pointer shadow-md uppercase tracking-wider"
             >
               Купить для себя
             </button>
 
             <button
               id="checkout-gift-btn"
-              class="w-full py-2.5 bg-(--app-color-secondary) hover:bg-(--app-color-secondary-hover) text-white font-bold text-xs transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 border border-white/5 cursor-pointer"
+              class="w-full py-2.5 bg-(--app-color-secondary) hover:bg-(--app-color-secondary-hover) text-white font-bold text-xs rounded-lg transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
             >
               Купить в подарок другу
             </button>
@@ -103,7 +103,7 @@ const serializedAllGames = JSON.stringify(allGames);
 
         <a
           href="/store/browse"
-          class="text-xs text-sky-400 hover:text-sky-300 transition-all duration-200 hover:-translate-y-0.5 text-center inline-block py-2 bg-white/5 border border-white/5"
+          class="text-xs text-sky-400 hover:text-sky-300 transition-all duration-200 hover:-translate-y-0.5 text-center inline-block py-2.5 rounded-lg bg-white/5"
         >
           ← Продолжить покупки
         </a>
@@ -113,47 +113,47 @@ const serializedAllGames = JSON.stringify(allGames);
     <!-- Пустая корзина -->
     <div
       id="cart-empty-state"
-      class="hidden p-16 text-center bg-(--app-color-bg-highlight) border border-white/5"
+      class="hidden p-8 sm:p-16 text-center bg-(--app-color-bg-highlight) rounded-2xl"
     >
-      <h3 class="text-2xl font-bold text-white mb-2">Ваша корзина пуста</h3>
+      <h3 class="text-xl sm:text-2xl font-bold text-white mb-2">Ваша корзина пуста</h3>
       <p class="text-sm text-gray-400 max-w-sm mx-auto mb-6">
         Вы ещё не добавили ни одной игры в корзину. Загляните в магазин за
         отличными скидками!
       </p>
       <a
         href="/store/browse"
-        class="inline-block px-6 py-3 bg-(--app-color-secondary) hover:bg-(--app-color-secondary-hover) text-white font-bold text-sm border border-white/10 transition-colors"
+        class="inline-block px-6 py-3 bg-(--app-color-secondary) hover:bg-(--app-color-secondary-hover) text-white font-bold text-sm rounded-lg transition-colors"
       >
         Перейти в каталог игр
       </a>
     </div>
 
-    <!-- Нативное модальное окно HTML5 <dialog> успешного оформления заказа -->
+    <!-- Нативное модальное окно HTML5 <dialog> успешного оформления заказа с плавной анимацией появления -->
     <dialog
       id="checkout-success-modal"
-      class="bg-(--app-color-bg-surface-10) text-white border border-white/10 p-8 shadow-2xl max-w-lg w-full m-auto backdrop:bg-black/85 backdrop:backdrop-blur-sm animate-fade-in-up"
+      class="bg-(--app-color-bg-surface-15) text-white p-5 sm:p-8 shadow-2xl max-w-lg w-[calc(100%-1.5rem)] m-auto rounded-2xl"
     >
       <div class="text-center">
-        <h2 class="text-2xl font-extrabold text-white mb-3">
+        <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-3">
           Благодарим за покупку!
         </h2>
         <p class="text-sm text-gray-300 mb-6 leading-relaxed">
           Ваш заказ успешно оформлен. Все купленные игры уже добавлены в вашу{" "}
-          <strong class="text-sky-400">Библиотеку Steam</strong> и готовы к
+          <strong class="text-sky-400">коллекцию Steam</strong> и готовы к
           установке!
         </p>
 
-        <div class="flex items-center justify-center gap-4">
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4">
           <a
-            href="/library"
-            class="px-6 py-3 bg-(--app-color-accent-success) hover:bg-lime-400 text-black font-black text-sm border border-black/20 transition-colors"
+            href="/profile"
+            class="px-6 py-3 bg-(--app-color-accent-success) hover:bg-lime-400 text-black font-black text-sm rounded-lg border border-black/20 transition-colors"
           >
-            Перейти в библиотеку
+            Перейти в профиль
           </a>
           <button
             id="modal-close-btn"
             type="button"
-            class="px-5 py-3 bg-white/10 hover:bg-white/15 text-white font-semibold text-sm border border-white/10 transition-colors cursor-pointer"
+            class="px-5 py-3 bg-white/10 hover:bg-white/15 text-white font-semibold text-sm rounded-lg transition-colors cursor-pointer"
           >
             В магазин
           </button>
@@ -214,22 +214,22 @@ const serializedAllGames = JSON.stringify(allGames);
           const baseRub = (baseUSD * USD_TO_RUB).toFixed(0) + " ₽";
 
           return `
-            <div class="cart-item flex items-center justify-between gap-4 p-4 bg-(--app-color-bg-highlight) border border-white/5 hover:border-(--app-color-primary)/25 hover:shadow-lg transition-all duration-200">
-              <a href="/product/${game.id}" class="flex items-center gap-4 flex-1 min-w-0 group/cart">
-                <img src="${game.images.capsule || game.images.header}" alt="${game.name}" class="w-36 h-18 object-cover border border-white/5 flex-shrink-0 transition-transform duration-300 group-hover/cart:scale-104" />
+            <div class="cart-item flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 p-3.5 sm:p-4 bg-(--app-color-bg-highlight) hover:shadow-lg rounded-xl transition-all duration-200">
+              <a href="/product/${game.id}" class="flex items-center gap-3 sm:gap-4 flex-1 min-w-0 group/cart">
+                <img src="${game.images.capsule || game.images.header}" alt="${game.name}" class="w-24 sm:w-36 h-14 sm:h-18 object-cover rounded-lg flex-shrink-0 transition-transform duration-300 group-hover/cart:scale-104" />
                 <div class="min-w-0">
-                  <h3 class="text-base font-bold text-white group-hover/cart:text-sky-300 transition-colors truncate">${game.name}</h3>
+                  <h3 class="text-sm sm:text-base font-bold text-white group-hover/cart:text-sky-300 transition-colors truncate">${game.name}</h3>
                   <div class="text-xs text-gray-400 mt-1">Windows • SteamOS • Цифровой ключ</div>
                 </div>
               </a>
 
-              <div class="flex items-center gap-4 flex-shrink-0">
-                <div class="text-right">
+              <div class="flex items-center justify-between sm:justify-end gap-4 w-full sm:w-auto flex-shrink-0 pt-2.5 sm:pt-0 border-t border-(--app-border-subtle) sm:border-t-0">
+                <div class="sm:text-right">
                   ${
                     hasDiscount
                       ? `
-                    <div class="flex items-center gap-1.5 justify-end mb-1">
-                      <span class="steam-discount-badge text-xs">-${game.price.discount}%</span>
+                    <div class="flex items-center gap-1.5 sm:justify-end mb-1">
+                      <span class="steam-discount-badge text-xs rounded-md">-${game.price.discount}%</span>
                       <span class="text-xs line-through text-gray-500">${baseRub}</span>
                     </div>
                   `
@@ -240,8 +240,9 @@ const serializedAllGames = JSON.stringify(allGames);
 
                 <button
                   type="button"
-                  class="p-2.5 bg-white/5 hover:bg-red-500/20 text-gray-400 hover:text-red-400 border border-white/5 transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer"
+                  class="p-2.5 bg-white/5 hover:bg-red-500/20 text-gray-400 hover:text-red-400 rounded-lg transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer"
                   onclick="window.SteamStore.removeFromCart(${game.id})"
+                  aria-label="Удалить из корзины"
                   title="Удалить из корзины"
                 >
                   ✕

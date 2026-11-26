@@ -11,16 +11,16 @@
     { "base": 39.99, "current": 9.99, "currency": "USD", "discount": 75 },
   "images":
     {
-      "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/292030/header.jpg",
-      "capsule": "https://cdn.cloudflare.steamstatic.com/steam/apps/292030/capsule_616x353.jpg",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/292030/page_bg_generated_v6b.jpg",
+      "header": "/images/games/292030/header.webp",
+      "capsule": "/images/games/292030/capsule.webp",
+      "background": "/images/games/292030/background.webp",
     },
   "screenshots":
     [
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/292030/f7f564ecedd09b3e503b071a637aeefdedbeedd8/ss_f7f564ecedd09b3e503b071a637aeefdedbeedd8.1920x1080.jpg?t=1793900434",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/292030/0a38e4d0d57f15934772dbe09b322d08132d5518/ss_0a38e4d0d57f15934772dbe09b322d08132d5518.1920x1080.jpg?t=1793900434",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/292030/19c03c2b997d3a393fc629fd42f55ddb4a3d8dd0/ss_19c03c2b997d3a393fc629fd42f55ddb4a3d8dd0.1920x1080.jpg?t=1793900434",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/292030/3a3f430982cc3bccac1633d3ea60a30bf3d1ae9e/ss_3a3f430982cc3bccac1633d3ea60a30bf3d1ae9e.1920x1080.jpg?t=1793900434",
+      "/images/games/292030/ss_1.webp",
+      "/images/games/292030/ss_2.webp",
+      "/images/games/292030/ss_3.webp",
+      "/images/games/292030/ss_4.webp",
     ],
   "genres": ["Открытый мир", "Ролевая игра", "Фэнтези", "Глубокий сюжет"],
   "description":

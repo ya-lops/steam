@@ -21,6 +21,45 @@ if (typeof window !== "undefined") {
   const DEFAULT_CART = [1091500, 1245620];
   const DEFAULT_WISHLIST = [553850, 1174180, 2050650];
 
+  // Runtime-проверка поддержки дискретного перехода display (обход бага Firefox 1882408)
+  let supportsDisplayTransition;
+  function canTransitionDisplay() {
+    if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
+    if (
+      !window.CSS?.supports?.("transition-behavior", "allow-discrete") ||
+      !document.body
+    ) {
+      return false;
+    }
+    const probe = document.createElement("div");
+    probe.style.cssText =
+      "transition: display 1s allow-discrete !important; display: block;";
+    document.body.appendChild(probe);
+    getComputedStyle(probe).display;
+    probe.style.display = "none";
+    supportsDisplayTransition = getComputedStyle(probe).display === "block";
+    probe.remove();
+    return supportsDisplayTransition;
+  }
+
+  async function removeAnimatedElement(el) {
+    if (canTransitionDisplay()) {
+      el.hidden = true;
+    } else {
+      el.setAttribute("data-closing", "");
+    }
+
+    const animations =
+      typeof el.getAnimations === "function" ? el.getAnimations() : [];
+    if (animations.length > 0) {
+      await Promise.race([
+        Promise.allSettled(animations.map((a) => a.finished)),
+        new Promise((r) => setTimeout(r, 1200)),
+      ]);
+    }
+    el.remove();
+  }
+
   function getStored(key, fallback) {
     try {
       const item = localStorage.getItem(key);
@@ -138,23 +177,37 @@ if (typeof window !== "undefined") {
       return !exists;
     },
 
-    // Обновление счетчиков в шапке
+    // Обновление счетчиков в шапке с микро-анимацией пульсации
     updateBadges() {
       const cart = this.getCart();
       const wishlist = this.getWishlist();
 
       document.querySelectorAll("[data-cart-counter]").forEach((el) => {
-        el.textContent = cart.length.toString();
+        const prev = el.textContent;
+        const current = cart.length.toString();
+        el.textContent = current;
         el.classList.toggle("hidden", cart.length === 0);
+        if (prev !== current && cart.length > 0) {
+          el.classList.remove("badge-pulse");
+          void el.offsetWidth;
+          el.classList.add("badge-pulse");
+        }
       });
 
       document.querySelectorAll("[data-wishlist-counter]").forEach((el) => {
-        el.textContent = wishlist.length.toString();
+        const prev = el.textContent;
+        const current = wishlist.length.toString();
+        el.textContent = current;
         el.classList.toggle("hidden", wishlist.length === 0);
+        if (prev !== current && wishlist.length > 0) {
+          el.classList.remove("badge-pulse");
+          void el.offsetWidth;
+          el.classList.add("badge-pulse");
+        }
       });
     },
 
-    // Всплывающие уведомления в стиле клиента Steam с прямыми углами
+    // Всплывающие уведомления с плавным вылетом и физическим исчезновением
     showToast(message, type = "success") {
       let container = document.getElementById("steam-toast-container");
       if (!container) {
@@ -166,6 +219,8 @@ if (typeof window !== "undefined") {
 
       const toast = document.createElement("div");
       toast.className = `steam-toast steam-toast-${type}`;
+      toast.setAttribute("role", "status");
+      toast.setAttribute("aria-live", "polite");
 
       const iconText = type === "success" ? "✓" : "ℹ";
 
@@ -176,7 +231,7 @@ if (typeof window !== "undefined") {
             <div class="toast-title">Steam :RE</div>
             <div class="toast-message">${message}</div>
           </div>
-          <button class="toast-close" aria-label="Закрыть">✕</button>
+          <button type="button" class="toast-close" aria-label="Закрыть уведомление">✕</button>
         </div>
         <div class="toast-bar"></div>
       `;
@@ -184,9 +239,11 @@ if (typeof window !== "undefined") {
       container.appendChild(toast);
 
       const closeBtn = toast.querySelector(".toast-close");
+      let dismissed = false;
       const remove = () => {
-        toast.style.opacity = "0";
-        setTimeout(() => toast.remove(), 200);
+        if (dismissed) return;
+        dismissed = true;
+        removeAnimatedElement(toast);
       };
 
       closeBtn.addEventListener("click", remove);
@@ -216,6 +273,13 @@ if (typeof window !== "undefined") {
       SteamStore.updateBadges();
       syncWishlistButtons();
     });
+
+    // Синхронизация иконок «лайк / в желаемое» после подгрузки Astro Server Islands
+    const mainEl = document.querySelector("main");
+    if (mainEl) {
+      const mo = new MutationObserver(syncWishlistButtons);
+      mo.observe(mainEl, { childList: true, subtree: true });
+    }
 
     document.addEventListener("click", (e) => {
       const target = e.target.closest("[data-steam-action]");

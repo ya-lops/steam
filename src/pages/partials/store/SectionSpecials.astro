@@ -1,19 +1,28 @@
 ---
-// Секция специальных предложений и скидок
+// Секция специальных предложений и скидок (Special Offers) по макету Figma (node 426:3536)
 export const partial = true;
 
 import StoreSection from "@/components/store/StoreSection.astro";
 import ProductCard from "@/components/ui/card/ProductCard.astro";
 import { getSpecialOffers } from "@/lib/games";
 
-// Получаем игры со скидками из коллекции контента
 const specialGames = await getSpecialOffers();
 ---
 
-<StoreSection title="Специальные предложения" href="/store/browse?filter=discount">
-  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-    {specialGames.map((game) => (
-      <ProductCard productId={game.id} />
-    ))}
-  </div>
-</StoreSection>
+<div class="app-section-specials" data-cmp="SectionSpecials">
+  <StoreSection
+    title="Специальные предложения"
+    href="/store/browse?filter=discount"
+    moreText="Смотреть все"
+    hasArrows={true}
+    hasIndicators={true}
+    indicatorCount={2}
+    scrollable={true}
+  >
+    <div class="_snap-grid grid grid-flow-col auto-cols-[84%] sm:auto-cols-[calc((100%-20px)/2)] lg:auto-cols-[calc((100%-40px)/3)] gap-4 sm:gap-5">
+      {specialGames.slice(0, 6).map((game) => (
+        <ProductCard productId={game.id} inlineScroll={true} class="snap-start" />
+      ))}
+    </div>
+  </StoreSection>
+</div>

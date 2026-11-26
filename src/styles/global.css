@@ -8,33 +8,123 @@
   @theme {
     --color-*: initial;
     --container-*: initial;
+
+    /* Figma Style Guide Theme Colors */
+    --color-app-bg-main: var(--app-color-bg-main);
+    --color-app-bg-secondary: var(--app-color-bg-secondary);
+    --color-app-bg-highlight: var(--app-color-bg-highlight);
+    --color-app-bg-hover: var(--app-color-bg-hover);
+    --color-app-bg-tertiary: var(--app-color-bg-tertiary);
+
+    --color-app-surface-0: var(--app-color-bg-surface-0);
+    --color-app-surface-5: var(--app-color-bg-surface-5);
+    --color-app-surface-10: var(--app-color-bg-surface-10);
+    --color-app-surface-15: var(--app-color-bg-surface-15);
+    --color-app-footer: var(--app-color-bg-footer);
+
+    --color-app-text-main: var(--app-color-text-main);
+    --color-app-text-dim: var(--app-color-text-dim);
+    --color-app-text-primary: var(--app-color-text-primary);
+    --color-app-text-secondary: var(--app-color-text-secondary);
+    --color-app-text-muted: var(--app-color-text-muted);
+
+    --color-app-primary: var(--app-color-primary);
+    --color-app-secondary: var(--app-color-secondary);
+    --color-app-accent-green: var(--app-color-accent-green);
+    --color-app-accent-red: var(--app-color-accent-red);
+    --color-app-accent-yellow: var(--app-color-accent-yellow);
+    --color-app-accent-success: var(--app-color-accent-success);
+    --color-app-accent-danger: var(--app-color-accent-danger);
+    --color-app-accent-warning: var(--app-color-accent-warning);
+
+    /* Border Radii Tokens */
+    --radius-base: var(--app-radius-base);
+    --radius-container: var(--app-radius-container);
+    --radius-app-xs: var(--app-radius-xs);
+    --radius-app-sm: var(--app-radius-sm);
+    --radius-app-md: var(--app-radius-md);
+    --radius-app-lg: var(--app-radius-lg);
+    --radius-app-xl: var(--app-radius-xl);
+    --radius-app-full: var(--app-radius-full);
   }
 }
 
-/* Типографика с комфортными, читаемыми размерами шрифтов */
-@utility typo-heading-xxlarge {
-  font-size: 32px;
-  font-weight: 800;
+/* ==========================================================================
+   СОВРЕМЕННАЯ ТИПОГРАФИЧЕСКАЯ СИСТЕМА (Typography Utilities)
+   ========================================================================== */
+@utility typo-h1 {
+  font-family: var(--app-font-display);
+  font-size: clamp(22px, 2.4vw, 26px);
+  font-weight: 700;
   line-height: 1.2;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  color: var(--app-color-text-main);
+}
+
+@utility typo-h2 {
+  font-family: var(--app-font-display);
+  font-size: clamp(16px, 1.8vw, 18px);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+  color: var(--app-color-text-main);
+}
+
+@utility typo-h3 {
+  font-family: var(--app-font-display);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--app-color-text-main);
+}
+
+@utility typo-body {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--app-color-text-dim);
+}
+
+@utility typo-display {
+  font-family: var(--app-font-display);
+  font-size: clamp(24px, 3.2vw, 34px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+@utility typo-heading-xxlarge {
+  font-family: var(--app-font-display);
+  font-size: clamp(22px, 2.6vw, 28px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
 }
 
 @utility typo-heading-large {
-  font-size: 26px;
+  font-family: var(--app-font-display);
+  font-size: 22px;
   font-weight: 700;
   line-height: 1.25;
+  letter-spacing: -0.015em;
 }
 
 @utility typo-heading-medium {
-  font-size: 20px;
-  font-weight: 700;
+  font-family: var(--app-font-display);
+  font-size: 18px;
+  font-weight: 600;
   line-height: 1.3;
+  letter-spacing: -0.01em;
 }
 
 @utility typo-heading-small {
-  font-size: 16px;
+  font-family: var(--app-font-display);
+  font-size: 15px;
   font-weight: 600;
   line-height: 1.35;
+  letter-spacing: -0.005em;
 }
 
 @utility typo-body-large {
@@ -46,40 +136,498 @@
 @utility typo-body-medium {
   font-size: 14px;
   font-weight: 400;
-  line-height: 1.5;
+  line-height: 1.55;
 }
 
 @utility typo-body-small {
   font-size: 13px;
   font-weight: 400;
+  line-height: 1.45;
+}
+
+@utility typo-caption {
+  font-size: 11px;
+  font-weight: 500;
   line-height: 1.4;
+  letter-spacing: 0.02em;
+}
+
+@utility clip-corners-3 {
+  clip-path: polygon(
+    3px 0%,
+    calc(100% - 3px) 0%,
+    100% 3px,
+    100% calc(100% - 3px),
+    calc(100% - 3px) 100%,
+    3px 100%,
+    0% calc(100% - 3px),
+    0% 3px
+  );
+}
+
+@utility gradient-band {
+  background: linear-gradient(90deg, rgba(20, 52, 75, 0.65) 0%, rgba(30, 35, 41, 0.35) 100%);
+}
+
+@utility online-band {
+  background: linear-gradient(90deg, #66c0f4 0%, rgba(102, 192, 244, 0.15) 100%);
+  height: 2px;
 }
 
 @layer app {
   :root {
-    /* Основные цвета палитры Steam */
-    --app-color-text-primary: #e6e9ee;
-    --app-color-text-secondary: #8f98a0;
-    --app-color-text-muted: #6b7682;
+    /* ==========================================================================
+       FIGMA STYLE GUIDE PALETTE & LUXURY SURFACE SYSTEM
+       ========================================================================== */
+    --app-color-bg-main: #0b1017;
+    --app-color-bg-secondary: #14344b;
+    --app-color-bg-highlight: #161c24;
+    --app-color-bg-hover: #242d3b;
+    --app-color-bg-tertiary: #19233a;
 
-    --app-color-bg-surface-0: #1b2838;
-    --app-color-bg-surface-5: #182636;
-    --app-color-bg-surface-10: #171d25;
-    --app-color-bg-footer: #171a21;
-    --app-color-bg-highlight: #0e141b;
+    /* Semantic Surface Mappings */
+    --app-color-bg-canvas: #0b1017;
+    --app-color-bg-surface-0: #0e141b;
+    --app-color-bg-surface-5: #14344b;
+    --app-color-bg-surface-10: #18202b;
+    --app-color-bg-surface-15: #1f2a42;
+    --app-color-bg-surface-hover: #2a3444;
+    --app-color-bg-footer: #080c12;
+    --app-color-bg-overlay: rgba(8, 12, 18, 0.86);
 
-    /* Сдержанные акцентные цвета */
+    /* Luxury Glass & Obsidian Surfaces */
+    --app-surface-glass: rgba(14, 20, 29, 0.68);
+    --app-surface-glass-strong: rgba(10, 15, 22, 0.9);
+    --app-surface-card: linear-gradient(160deg, rgba(23, 30, 42, 0.92) 0%, rgba(12, 17, 24, 0.98) 100%);
+    --app-surface-card-hover: linear-gradient(160deg, rgba(30, 41, 58, 0.96) 0%, rgba(16, 23, 33, 0.99) 100%);
+    --app-surface-well: linear-gradient(180deg, rgba(16, 23, 35, 0.56) 0%, rgba(9, 13, 20, 0.42) 100%);
+
+    /* Specular Rim Highlights (NO harsh white outlines) */
+    --app-edge-specular:
+      inset 0 1px 0 rgba(168, 216, 255, 0.09),
+      inset 0 0 0 1px rgba(102, 192, 244, 0.06);
+    --app-edge-specular-hover:
+      inset 0 1px 0 rgba(168, 216, 255, 0.24),
+      inset 0 0 0 1px rgba(102, 192, 244, 0.26);
+    --app-edge-gold:
+      inset 0 1px 0 rgba(232, 214, 146, 0.22),
+      inset 0 0 0 1px rgba(193, 177, 95, 0.16);
+
+    /* Texts */
+    --app-color-text-main: #f3f6fa;
+    --app-color-text-dim: #8391a3;
+    --app-color-text-primary: #f3f6fa;
+    --app-color-text-secondary: #8b98a9;
+    --app-color-text-muted: #6c798a;
+    --app-color-text-inverse: #0b1017;
+
+    /* Brand Colors */
     --app-color-primary: #66c0f4;
-    --app-color-secondary: #2a475e;
-    --app-color-secondary-hover: #315c82;
-    --app-color-accent-success: #a4d007;
-    --app-color-accent-danger: #c24230;
-    --app-color-accent-warning: #c1b15f;
+    --app-color-primary-hover: #89d2fa;
+    --app-color-primary-subtle: rgba(102, 192, 244, 0.14);
+    --app-color-primary-border: rgba(102, 192, 244, 0.28);
 
-    /* Тонкие, не контрастные рамки в подлинном стиле Steam */
-    --app-border-subtle: rgba(255, 255, 255, 0.04);
-    --app-border-medium: rgba(255, 255, 255, 0.06);
-    --app-border-hover: rgba(102, 192, 244, 0.18);
+    --app-color-secondary: #4b619b;
+    --app-color-secondary-hover: #5e78bd;
+
+    /* Accents */
+    --app-color-accent-green: #a1cd44;
+    --app-color-accent-success: #a1cd44;
+    --app-color-accent-success-hover: #b6e259;
+    --app-color-accent-success-subtle: rgba(161, 205, 68, 0.14);
+    --app-color-accent-success-border: rgba(161, 205, 68, 0.3);
+
+    --app-color-accent-red: #cd5444;
+    --app-color-accent-danger: #cd5444;
+    --app-color-accent-danger-hover: #e06757;
+    --app-color-accent-danger-subtle: rgba(205, 84, 68, 0.14);
+
+    --app-color-accent-yellow: #c1b15f;
+    --app-color-accent-warning: #c1b15f;
+    --app-color-accent-warning-hover: #d7c773;
+    --app-color-accent-warning-subtle: rgba(193, 177, 95, 0.14);
+
+    --app-color-accent-purple: #a78bfa;
+    --app-color-accent-purple-subtle: rgba(167, 139, 250, 0.14);
+
+    /* Gradients */
+    --app-gradient-primary: linear-gradient(135deg, #3c548e 0%, #5c89c9 52%, #66c0f4 100%);
+    --app-gradient-success: linear-gradient(135deg, #75b022 0%, #a1cd44 100%);
+    --app-gradient-success-hover: linear-gradient(135deg, #8ed028 0%, #b8e658 100%);
+    --app-gradient-surface: linear-gradient(180deg, rgba(168, 216, 255, 0.04) 0%, rgba(168, 216, 255, 0) 100%);
+    --app-gradient-band: linear-gradient(90deg, rgba(20, 52, 75, 0.65) 0%, rgba(22, 28, 36, 0.35) 100%);
+    --app-gradient-sheen: linear-gradient(115deg, transparent 25%, rgba(255, 255, 255, 0.16) 50%, transparent 75%);
+
+    /* Soft Tinted Borders (no harsh white) */
+    --app-border-subtle: rgba(128, 176, 224, 0.07);
+    --app-border-medium: rgba(128, 176, 224, 0.14);
+    --app-border-strong: rgba(128, 176, 224, 0.24);
+    --app-border-hover: rgba(102, 192, 244, 0.32);
+    --app-border-focus: rgba(102, 192, 244, 0.65);
+
+    /* Border Radii Tokens */
+    --app-radius-base: 3px;
+    --app-radius-container: 5px;
+    --app-radius-none: 0px;
+    --app-radius-xs: 2px;
+    --app-radius-sm: 3px;
+    --app-radius-md: 5px;
+    --app-radius-lg: 8px;
+    --app-radius-xl: 12px;
+    --app-radius-2xl: 16px;
+    --app-radius-full: 9999px;
+
+    /* Shadows & Atmospheric Glows */
+    --app-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --app-shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.4);
+    --app-shadow-md: 0 8px 20px -4px rgba(0, 0, 0, 0.52), 0 2px 6px -2px rgba(0, 0, 0, 0.35);
+    --app-shadow-lg: 0 18px 40px -10px rgba(0, 0, 0, 0.68), 0 6px 14px -4px rgba(0, 0, 0, 0.45);
+    --app-shadow-xl: 0 28px 60px -12px rgba(0, 0, 0, 0.82);
+    --app-shadow-glow: 0 0 26px -4px rgba(102, 192, 244, 0.24);
+    --app-shadow-glow-success: 0 0 26px -4px rgba(161, 205, 68, 0.28);
+    --app-shadow-glow-gold: 0 0 24px -4px rgba(193, 177, 95, 0.24);
+
+    /* Motion Tokens */
+    --app-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --app-ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+    --app-ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.15);
+    --app-ease-subtle: cubic-bezier(0.25, 1, 0.5, 1);
+    --app-duration-fast: 160ms;
+    --app-duration-normal: 280ms;
+    --app-duration-slow: 460ms;
+    --app-duration-cinematic: 680ms;
+
+    /* Fonts */
+    --app-font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --app-font-display: "Manrope", "Inter", system-ui, -apple-system, sans-serif;
+    --app-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  /* ==========================================================================
+     CUSTOM UTILITIES WITH '+' PREFIX
+     ========================================================================== */
+  .\+container {
+    inline-size: min(100%, 1388px);
+    margin-inline: auto;
+    padding-inline: clamp(12px, 3vw, 20px);
+  }
+
+  .\+section {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  .\+typo-h1 {
+    font-family: var(--app-font-display);
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    color: var(--app-color-text-main);
+  }
+
+  .\+typo-h2 {
+    font-family: var(--app-font-display);
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0.015em;
+    color: var(--app-color-text-main);
+  }
+
+  .\+typo-h3 {
+    font-family: var(--app-font-display);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--app-color-text-main);
+  }
+
+  .\+typo-body {
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--app-color-text-dim);
+  }
+
+  .\+clip-corners-3 {
+    clip-path: polygon(
+      3px 0%,
+      calc(100% - 3px) 0%,
+      100% 3px,
+      100% calc(100% - 3px),
+      calc(100% - 3px) 100%,
+      3px 100%,
+      0% calc(100% - 3px),
+      0% 3px
+    );
+  }
+
+  .\+gradient-band {
+    background: var(--app-gradient-band);
+  }
+
+  .\+online-band {
+    background: linear-gradient(90deg, #66c0f4 0%, rgba(102, 192, 244, 0.15) 100%);
+    height: 2px;
+  }
+
+  /* Премиальная стеклянная поверхность без белых рамок */
+  .\+glass-panel {
+    background: var(--app-surface-well);
+    backdrop-filter: blur(18px) saturate(135%);
+    -webkit-backdrop-filter: blur(18px) saturate(135%);
+    box-shadow: var(--app-edge-specular), var(--app-shadow-lg);
+    border-radius: var(--app-radius-container);
+  }
+
+  /* Интерактивная подсветка-прожектор за курсором (переменные --_mx, --_my) */
+  .\+spotlight-surface {
+    position: relative;
+    isolation: isolate;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(
+        420px circle at var(--_mx, 50%) var(--_my, 0%),
+        rgba(102, 192, 244, 0.13),
+        transparent 62%
+      );
+      opacity: 0;
+      pointer-events: none;
+      z-index: 2;
+      transition: opacity var(--app-duration-normal) var(--app-ease-out);
+    }
+
+    &:hover::after {
+      opacity: 1;
+    }
+  }
+
+  /* Диагональный стеклянный блик на кнопках и карточках */
+  .\+sheen-effect {
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: var(--app-gradient-sheen);
+      transform: translateX(-120%) skewX(-18deg);
+      pointer-events: none;
+      z-index: 3;
+      transition: transform 620ms var(--app-ease-luxury);
+    }
+
+    &:hover::before {
+      transform: translateX(120%) skewX(-18deg);
+    }
+  }
+
+  /* ==========================================================================
+     SCROLL-DRIVEN CHOREOGRAPHY (+scroll-reveal, +scroll-card, +scroll-title,
+     +scroll-img-parallax, +scroll-inline-item)
+     Индивидуальные translate/scale не конфликтуют с hover transform!
+     ========================================================================== */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+      @keyframes appSectionIn {
+        from {
+          opacity: 0;
+          translate: 0 54px;
+          scale: 0.965;
+        }
+        to {
+          opacity: 1;
+          translate: 0 0;
+          scale: 1;
+        }
+      }
+
+      @keyframes appSectionOut {
+        from {
+          opacity: 1;
+          translate: 0 0;
+          scale: 1;
+        }
+        to {
+          opacity: 0.28;
+          translate: 0 -22px;
+          scale: 0.975;
+        }
+      }
+
+      @keyframes appCardIn {
+        from {
+          opacity: 0;
+          translate: 0 64px;
+          scale: 0.9;
+          filter: blur(4px);
+        }
+        to {
+          opacity: 1;
+          translate: 0 0;
+          scale: 1;
+          filter: blur(0px);
+        }
+      }
+
+      @keyframes appCardOut {
+        from {
+          opacity: 1;
+          translate: 0 0;
+          scale: 1;
+        }
+        to {
+          opacity: 0.25;
+          translate: 0 -26px;
+          scale: 0.94;
+        }
+      }
+
+      @keyframes appTitleWipe {
+        from {
+          opacity: 0;
+          translate: -22px 0;
+          clip-path: inset(0 100% 0 0);
+        }
+        to {
+          opacity: 1;
+          translate: 0 0;
+          clip-path: inset(0 0% 0 0);
+        }
+      }
+
+      @keyframes appAccentGrow {
+        from {
+          scale: 1 0;
+          opacity: 0;
+        }
+        to {
+          scale: 1 1;
+          opacity: 1;
+        }
+      }
+
+      @keyframes appImgWindowParallax {
+        from {
+          translate: 0 -6%;
+        }
+        to {
+          translate: 0 6%;
+        }
+      }
+
+      @keyframes appInlineSlideDepth {
+        entry 0% {
+          opacity: 0.45;
+          scale: 0.93;
+        }
+        entry 85%,
+        exit 15% {
+          opacity: 1;
+          scale: 1;
+        }
+        exit 100% {
+          opacity: 0.45;
+          scale: 0.93;
+        }
+      }
+
+      .\+scroll-reveal {
+        animation:
+          appSectionIn auto linear backwards,
+          appSectionOut auto linear forwards;
+        animation-timeline: view(block);
+        animation-range: entry 0% entry 36%, exit 68% exit 100%;
+        will-change: translate, scale, opacity;
+      }
+
+      .\+scroll-card {
+        animation:
+          appCardIn auto linear backwards,
+          appCardOut auto linear forwards;
+        animation-timeline: view(block);
+        animation-range: entry 0% entry 40%, exit 66% exit 100%;
+        will-change: translate, scale, opacity;
+      }
+
+      /* Волновой каскад карточек слева направо в 3- и 4-колоночных сетках */
+      .\+scroll-card:nth-child(4n + 2) {
+        animation-range: entry 5% entry 46%, exit 68% exit 100%;
+      }
+      .\+scroll-card:nth-child(4n + 3) {
+        animation-range: entry 10% entry 52%, exit 70% exit 100%;
+      }
+      .\+scroll-card:nth-child(4n + 4) {
+        animation-range: entry 15% entry 58%, exit 72% exit 100%;
+      }
+
+      .\+scroll-title {
+        animation: appTitleWipe auto linear both;
+        animation-timeline: view(block);
+        animation-range: entry 0% entry 44%;
+      }
+
+      .\+scroll-accent {
+        transform-origin: top center;
+        animation: appAccentGrow auto linear both;
+        animation-timeline: view(block);
+        animation-range: entry 0% entry 40%;
+      }
+
+      .\+scroll-img-parallax {
+        scale: 1.12;
+        animation: appImgWindowParallax auto linear both;
+        animation-timeline: view(block);
+        animation-range: cover 0% cover 100%;
+        will-change: translate;
+      }
+
+      /* Горизонтальный эффект глубины в каруселях с overflow-x */
+      .\+scroll-inline-item {
+        animation: appInlineSlideDepth auto linear both;
+        animation-timeline: view(inline);
+        will-change: scale, opacity;
+      }
+    }
+  }
+
+  /* IntersectionObserver fallback для браузеров без CSS Scroll-Driven Animations */
+  .\+scroll-reveal.is-io-pending,
+  .\+scroll-card.is-io-pending {
+    opacity: 0;
+    translate: 0 42px;
+    scale: 0.94;
+    filter: blur(3px);
+    transition:
+      opacity 580ms var(--app-ease-luxury),
+      translate 620ms var(--app-ease-luxury),
+      scale 620ms var(--app-ease-luxury),
+      filter 520ms var(--app-ease-luxury);
+    transition-delay: var(--_io-delay, 0ms);
+  }
+
+  .\+scroll-reveal.is-io-visible,
+  .\+scroll-card.is-io-visible {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+    filter: blur(0px);
+  }
+
+  .\+scroll-reveal.is-io-exited,
+  .\+scroll-card.is-io-exited {
+    opacity: 0.28;
+    translate: 0 -20px;
+    scale: 0.96;
   }
 }
 

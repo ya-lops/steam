@@ -1,17 +1,22 @@
 ---
-// Компонент кнопки Steam (Button)
+// Компонент кнопки Steam (Button) по дизайн-системе Figma
 export interface Props {
+  id?: string;
   href?: string;
-  variant?: "primary" | "secondary" | "info" | "success";
-  size?: "sm" | "md" | "lg";
+  variant?: "primary" | "secondary" | "tertiary" | "success";
+  size?: "small" | "medium" | "large";
+  class?: string;
+  style?: string;
   [key: string]: any;
 }
 
 const {
+  id,
   href,
   variant = "primary",
-  size = "md",
+  size = "medium",
   class: className,
+  style,
   ...rest
 } = Astro.props;
 
@@ -19,74 +24,101 @@ const Tag = href ? "a" : "button";
 ---
 
 <Tag
-  class:list={["app-button", `+${variant}`, `+${size}`, className]}
-  {...(href && { href })}
+  {...(id && { id })}
+  class:list={[
+    "app-button +sheen-effect inline-flex items-center justify-center font-semibold cursor-pointer select-none rounded-[3px]",
+    `as-${variant}`,
+    `as-${size}`,
+    className,
+  ]}
+  {...(href ? { href } : { type: "button" })}
   {...rest}
+  {...(style && { style })}
+  data-cmp="Button"
 >
   <slot />
 </Tag>
 
 <style>
   .app-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
     gap: 8px;
-    padding: 9px 20px;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    border: 1px solid var(--_border-color, var(--app-color-secondary));
-    background: var(--_bg, none);
-    color: #ffffff;
+    line-height: 1.2;
+    border: none;
+    text-decoration: none;
     transition:
-      background 0.15s ease,
-      border-color 0.15s ease;
+      background var(--app-duration-normal) var(--app-ease-out),
+      color var(--app-duration-fast) ease,
+      box-shadow var(--app-duration-normal) var(--app-ease-luxury),
+      transform var(--app-duration-fast) var(--app-ease-out),
+      filter var(--app-duration-fast) ease;
 
-    &:has(svg:only-child) {
-      padding: 9px;
+    &.as-small {
+      padding: 6px 12px;
+      font-size: 12px;
     }
-  }
 
-  .app-button.\+sm {
-    padding: 6px 14px;
-    font-size: 12px;
-  }
-
-  .app-button.\+lg {
-    padding: 12px 28px;
-    font-size: 16px;
-  }
-
-  .app-button.\+primary {
-    --_bg: var(--app-color-secondary);
-    --_border-color: rgba(255, 255, 255, 0.05);
-
-    &:hover {
-      --_bg: var(--app-color-secondary-hover);
-      --_border-color: rgba(255, 255, 255, 0.1);
+    &.as-medium {
+      padding: 9px 18px;
+      font-size: 13px;
     }
-  }
 
-  .app-button.\+secondary {
-    --_bg: rgba(255, 255, 255, 0.04);
-    --_border-color: rgba(255, 255, 255, 0.05);
-
-    &:hover {
-      --_bg: rgba(255, 255, 255, 0.08);
-      --_border-color: rgba(255, 255, 255, 0.08);
+    &.as-large {
+      padding: 12px 26px;
+      font-size: 15px;
     }
-  }
 
-  .app-button.\+success {
-    --_bg: linear-gradient(90deg, #75b022 0%, #588a1b 100%);
-    --_border-color: rgba(0, 0, 0, 0.25);
-    color: #ffffff;
-    font-weight: 700;
+    &.as-primary {
+      background: linear-gradient(135deg, #445b96 0%, #5876c0 100%);
+      color: var(--app-color-text-main);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 4px 14px rgba(75, 97, 155, 0.32);
 
-    &:hover {
-      --_bg: linear-gradient(90deg, #8ed028 0%, #68a320 100%);
-      --_border-color: rgba(0, 0, 0, 0.35);
+      &:hover {
+        background: linear-gradient(135deg, #579de0 0%, #66c0f4 100%);
+        color: #0b1017;
+        transform: translateY(-1px);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), var(--app-shadow-glow);
+      }
+    }
+
+    &.as-secondary {
+      background: rgba(24, 32, 44, 0.85);
+      color: var(--app-color-text-main);
+      box-shadow: var(--app-edge-specular);
+
+      &:hover {
+        background: rgba(38, 49, 68, 0.95);
+        box-shadow: var(--app-edge-specular-hover), 0 6px 16px rgba(0, 0, 0, 0.38);
+        transform: translateY(-1px);
+      }
+    }
+
+    &.as-tertiary {
+      background: rgba(16, 22, 32, 0.45);
+      color: var(--app-color-text-dim);
+      box-shadow: inset 0 0 0 1px rgba(128, 176, 224, 0.16);
+
+      &:hover {
+        background: rgba(28, 38, 54, 0.8);
+        color: var(--app-color-text-main);
+        box-shadow: var(--app-edge-specular-hover);
+      }
+    }
+
+    &.as-success {
+      background: linear-gradient(135deg, #88ba31 0%, #a8d648 100%);
+      color: #0b1017;
+      font-weight: 700;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 4px 14px rgba(161, 205, 68, 0.28);
+
+      &:hover {
+        filter: brightness(1.07);
+        transform: translateY(-1px);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), var(--app-shadow-glow-success);
+      }
+    }
+
+    &:active {
+      transform: scale(0.97);
     }
   }
 </style>

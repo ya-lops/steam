@@ -11,16 +11,16 @@
     { "base": 14.99, "current": 7.49, "currency": "USD", "discount": 50 },
   "images":
     {
-      "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/367520/header.jpg",
-      "capsule": "https://cdn.cloudflare.steamstatic.com/steam/apps/367520/capsule_616x353.jpg",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/367520/page_bg_generated_v6b.jpg",
+      "header": "/images/games/367520/header.webp",
+      "capsule": "/images/games/367520/capsule.webp",
+      "background": "/images/games/367520/background.webp",
     },
   "screenshots":
     [
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/367520/ss_5384f9f8b96a0b9934b2bc35a4058376211636d2.1920x1080.jpg?t=1776125684",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/367520/ss_d5b6edd94e77ba6db31c44d8a3c09d807ab27751.1920x1080.jpg?t=1776125684",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/367520/ss_a81e4231cc8d55f58b51a4a938898af46503cae5.1920x1080.jpg?t=1776125684",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/367520/ss_62e10cf506d461e11e050457b08aa0e2a1c078d0.1920x1080.jpg?t=1776125684",
+      "/images/games/367520/ss_1.webp",
+      "/images/games/367520/ss_2.webp",
+      "/images/games/367520/ss_3.webp",
+      "/images/games/367520/ss_4.webp",
     ],
   "genres": ["Метроидвания", "Сложная", "Платформер", "2D"],
   "description":

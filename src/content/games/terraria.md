@@ -10,16 +10,16 @@
   "price": { "base": 9.99, "current": 4.99, "currency": "USD", "discount": 50 },
   "images":
     {
-      "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/105600/header.jpg",
-      "capsule": "https://cdn.cloudflare.steamstatic.com/steam/apps/105600/capsule_616x353.jpg",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/105600/page_bg_generated_v6b.jpg",
+      "header": "/images/games/105600/header.webp",
+      "capsule": "/images/games/105600/capsule.webp",
+      "background": "/images/games/105600/background.webp",
     },
   "screenshots":
     [
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/105600/ss_8c03886f214d2108cafca13845533eaa3d87d83f.1920x1080.jpg?t=1792530636",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/105600/ss_ae168a00ab08104ba266dc30232654d4b3c919e5.1920x1080.jpg?t=1792530636",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/105600/ss_9edd98caaf9357c2f40758f354475a56e356e8b0.1920x1080.jpg?t=1792530636",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/105600/ss_75ea9a7e39eb34b40efa1e6dfd2536098dc4734b.1920x1080.jpg?t=1792530636",
+      "/images/games/105600/ss_1.webp",
+      "/images/games/105600/ss_2.webp",
+      "/images/games/105600/ss_3.webp",
+      "/images/games/105600/ss_4.webp",
     ],
   "genres": ["Песочница", "Выживание", "2D", "Кооператив", "Приключение"],
   "description":

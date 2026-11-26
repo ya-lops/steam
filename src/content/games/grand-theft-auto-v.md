@@ -11,16 +11,16 @@
     { "base": 29.98, "current": 14.99, "currency": "USD", "discount": 50 },
   "images":
     {
-      "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/271590/header.jpg",
-      "capsule": "https://cdn.cloudflare.steamstatic.com/steam/apps/271590/capsule_616x353.jpg",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/271590/page_bg_generated_v6b.jpg",
+      "header": "/images/games/271590/header.webp",
+      "capsule": "/images/games/271590/capsule.webp",
+      "background": "/images/games/271590/background.webp",
     },
   "screenshots":
     [
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/271590/ss_32aa18ab3175e3002217862dd5917646d298ab6b.1920x1080.jpg?t=1765387725",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/271590/ss_2744f112fa060320d191a50e8b3a92441a648a56.1920x1080.jpg?t=1765387725",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/271590/ss_da39c16db175f6973770bae6b91d411251763152.1920x1080.jpg?t=1765387725",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/271590/ss_bd5db78286be0a7c6b2c62519099a9e27e6b06f3.1920x1080.jpg?t=1765387725",
+      "/images/games/271590/ss_1.webp",
+      "/images/games/271590/ss_2.webp",
+      "/images/games/271590/ss_3.webp",
+      "/images/games/271590/ss_4.webp",
     ],
   "genres": ["Открытый мир", "Экшен", "Мультиплеер", "Криминал"],
   "description":

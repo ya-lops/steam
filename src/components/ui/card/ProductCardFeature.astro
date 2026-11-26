@@ -1,9 +1,23 @@
 ---
-// Рекомендуемая карточка продукта (Product Card Feature)
+// Рекомендуемая карточка продукта (Product Card Feature) по дизайн-системе Figma (node 677:7835)
 import Button from "../Button.astro";
 import ProductTag from "../ProductTag.astro";
+import Price from "../Price.astro";
 import WinOsLogo from "@icons/win-os-icon.svg";
+import DownloadIcon from "@icons/download.svg";
 import { getAllGames } from "@/lib/games";
+
+export interface Props {
+  id?: string;
+  class?: string;
+  style?: string;
+}
+
+const {
+  id,
+  class: className,
+  style,
+} = Astro.props;
 
 const games = await getAllGames();
 const product = games[0];
@@ -15,19 +29,35 @@ const formatPrice = (priceInUSD: number) => {
   const priceInRub = priceInUSD * USD_TO_RUB;
   return priceInRub.toFixed(0) + " ₽";
 };
+
+const hasDiscount = Boolean(product.price.discount && product.price.discount > 0);
+const oldPrice = hasDiscount ? formatPrice(product.price.base) : null;
+const newPrice = formatPrice(product.price.current);
+const discountPercent = hasDiscount ? product.price.discount : null;
+const isFree = product.price.current === 0;
 ---
 
-<article class="app-product-card +featured bg-(--app-color-bg-highlight) border border-white/10 p-6">
+<article
+  {...(id && { id })}
+  class:list={[
+    "app-product-card-feature +spotlight-surface as-featured p-6 rounded-[5px]",
+    hasDiscount && "is-discounted",
+    isFree && "is-free",
+    className,
+  ]}
+  {...(style && { style })}
+  data-cmp="ProductCardFeature"
+>
   <a href={`/product/${product.id}`} class="contents">
-    <header class="_product-title text-2xl font-bold text-white">
+    <header class="_title text-2xl font-bold text-(--app-color-text-main, #f3f3f3)">
       {product.name}
     </header>
 
-    <p class="_product-description mb-2 text-sm text-gray-300">
+    <p class="_description text-sm text-(--app-color-text-dim, #76808c) leading-relaxed">
       {product.description.full}
     </p>
 
-    <div class="_product-main-image border border-white/10 bg-black/60">
+    <div class="_main-image bg-black/60 rounded-[3px] overflow-hidden">
       <img
         src={product.images.header}
         alt={product.name}
@@ -37,119 +67,152 @@ const formatPrice = (priceInUSD: number) => {
       />
     </div>
 
-    <div class="_product-images">
-      {product.screenshots.map((screenshot) => (
+    <div class="_thumbnails">
+      {product.screenshots.map((screenshot, idx) => (
         <div
-          class="_product-images-item border border-white/10 bg-black/40"
-          style={`--_data-item-image: url('${screenshot}')`}
+          class="_thumb-item bg-black/40 rounded-[3px] overflow-hidden"
+          style={`--_thumb-image: url('${screenshot}')`}
+          data-thumb-index={idx}
         />
       ))}
     </div>
 
-    <div class="_product-system flex justify-between mt-3">
-      <div class="_product-tags flex gap-1">
+    <div class="_system flex items-center justify-between mt-3">
+      <div class="_tags flex flex-wrap gap-1.5">
         {product.genres.map((genre) => (
-          <ProductTag>{genre}</ProductTag>
+          <ProductTag size="small">{genre}</ProductTag>
         ))}
       </div>
-      <div class="_product-os">
-        <WinOsLogo />
+      <div class="_os text-(--app-color-text-dim, #76808c)">
+        <WinOsLogo class="w-4 h-4" />
       </div>
     </div>
 
-    <div class="_product-offer flex items-center gap-2 mt-4 pt-3 border-t border-white/10">
+    <div class="_offer flex items-center justify-between gap-4 mt-4 pt-3">
       <Button
         variant="secondary"
+        size="small"
         data-steam-action="toggle-wishlist"
         data-game-id={product.id}
+        aria-label="В желаемое"
       >
         В желаемое
       </Button>
 
-      <div class="_price text-lg font-bold ml-auto text-white">
-        {formatPrice(product.price.current)}
-      </div>
+      <div class="_action-group flex items-center gap-3 ml-auto">
+        <Price
+          basePrice={oldPrice}
+          currentPrice={newPrice}
+          discount={discountPercent}
+          size="medium"
+        />
 
-      <Button
-        variant={product.price.current === 0 ? "success" : "primary"}
-        data-steam-action="add-to-cart"
-        data-game-id={product.id}
-      >
-        {product.price.current === 0 ? "Играть" : "Купить"}
-      </Button>
+        <Button
+          variant={isFree || hasDiscount ? "success" : "primary"}
+          size="medium"
+          data-steam-action="add-to-cart"
+          data-game-id={product.id}
+          aria-label={isFree ? "Скачать бесплатно" : hasDiscount ? "Купить со скидкой" : "Купить"}
+        >
+          {isFree && <DownloadIcon class="w-4 h-4" />}
+          <span>{isFree ? "Скачать" : "Купить"}</span>
+        </Button>
+      </div>
     </div>
   </a>
 </article>
 
-<style is:global>
-  .app-product-card {
+<style>
+  .app-product-card-feature {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 230px 230px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 230px) minmax(0, 230px);
     grid-template-rows: repeat(5, auto);
-    gap: calc(var(--spacing) * 2);
+    gap: 16px;
+    background: var(--app-surface-card);
+    box-shadow: var(--app-edge-specular), var(--app-shadow-xl);
 
-    ._product-images {
+    & ._offer {
+      border-top: 1px solid rgba(128, 176, 224, 0.1);
+    }
+
+    & ._thumbnails {
       display: contents;
     }
 
-    ._product-main-image {
+    & ._main-image {
       grid-column-start: 1;
-      grid-row: 1/7;
-      margin-right: calc(var(--spacing) * 3);
-      overflow: clip;
+      grid-row: 1 / 7;
+      margin-right: 12px;
+      z-index: 2;
+      anchor-name: --main-featured-image;
 
-      img {
+      & img {
         width: 100%;
         height: 100%;
         object-fit: cover;
       }
     }
 
-    &.\+featured {
-      ._product-main-image {
-        z-index: 3;
-        anchor-name: --main-image;
-      }
+    & ._title,
+    & ._description,
+    & ._system,
+    & ._offer {
+      grid-column: 2 / span 2;
     }
 
-    ._product-title,
-    ._product-description,
-    ._product-system,
-    ._product-offer {
-      grid-column-start: 2;
-      grid-column-end: span 2;
-    }
-
-    ._product-images-item {
+    & ._thumb-item {
       position: relative;
       aspect-ratio: 16 / 9;
-      background: var(--_data-item-image);
+      background: var(--_thumb-image);
       background-size: cover;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      transition: border-color 0.15s ease;
+
+      &:hover {
+        border-color: var(--app-color-primary, #66c0f4);
+        z-index: 5;
+
+        &::after {
+          content: "";
+          position: fixed;
+          position-anchor: --main-featured-image;
+          top: anchor(top);
+          left: anchor(left);
+          width: anchor-size(width);
+          height: anchor-size(height);
+          background: var(--_thumb-image);
+          background-size: cover;
+          border-radius: 3px;
+          overflow: hidden;
+          pointer-events: none;
+        }
+      }
     }
   }
+  @media (max-width: 960px) {
+    .app-product-card-feature {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: auto;
+      padding: 16px;
 
-  ._product-images-item:hover {
-    z-index: 5;
+      & ._main-image {
+        grid-column: 1 / -1;
+        grid-row: auto;
+        margin-right: 0;
+        aspect-ratio: 16 / 9;
+      }
 
-    &::after {
-      content: "";
-      position: fixed;
-      position-anchor: --main-image;
-      top: anchor(top);
-      left: anchor(left);
-      width: anchor-size(width);
-      height: anchor-size(height);
-      background: var(--_data-item-image);
-      background-size: cover;
-      overflow: clip;
-      pointer-events: none;
-    }
+      & ._title,
+      & ._description,
+      & ._system,
+      & ._offer {
+        grid-column: 1 / -1;
+      }
 
-    &::before {
-      content: "";
-      width: 100%;
-      height: 100%;
-      scale: 1.1 1.2;
+      & ._offer {
+        flex-wrap: wrap;
+      }
     }
   }
 </style>

@@ -11,16 +11,16 @@
     { "base": 14.99, "current": 14.99, "currency": "USD", "discount": null },
   "images":
     {
-      "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/413150/header.jpg",
-      "capsule": "https://cdn.cloudflare.steamstatic.com/steam/apps/413150/capsule_616x353.jpg",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/413150/page_bg_generated_v6b.jpg",
+      "header": "/images/games/413150/header.webp",
+      "capsule": "/images/games/413150/capsule.webp",
+      "background": "/images/games/413150/background.webp",
     },
   "screenshots":
     [
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/413150/ss_b887651a93b0525739049eb4194f633de2df75be.1920x1080.jpg?t=1786554168",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/413150/ss_9ac899fe2cda15d48b0549bba77ef8c4a090a71c.1920x1080.jpg?t=1786554168",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/413150/ss_4fa0866709ede3753fdf2745349b528d5e8c4054.1920x1080.jpg?t=1786554168",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/413150/ss_d836f0a5b0447fb6a2bdb0a6ac5f954949d3c41e.1920x1080.jpg?t=1786554168",
+      "/images/games/413150/ss_1.webp",
+      "/images/games/413150/ss_2.webp",
+      "/images/games/413150/ss_3.webp",
+      "/images/games/413150/ss_4.webp",
     ],
   "genres": ["Симулятор фермы", "Ролевая игра", "Инди"],
   "description":

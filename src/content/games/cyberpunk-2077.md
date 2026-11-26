@@ -11,16 +11,16 @@
     { "base": 59.99, "current": 29.99, "currency": "USD", "discount": 50 },
   "images":
     {
-      "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/header.jpg",
-      "capsule": "https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/capsule_616x353.jpg",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/page_bg_generated_v6b.jpg",
+      "header": "/images/games/1091500/header.webp",
+      "capsule": "/images/games/1091500/capsule.webp",
+      "background": "/images/games/1091500/background.webp",
     },
   "screenshots":
     [
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/ss_87ea283ed7a2be783ffad38448ec6291a134ae5c.1920x1080.jpg",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/ss_ee75c3ef59c049d5a9d821217e4ef4608770a83e.1920x1080.jpg",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/ss_c8c8da636ea1f8f3fc76d756852bb04c86518cb4.1920x1080.jpg",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/ss_b8a3e74287ff27d2c3df4262dd271b3dc5ef6fe1.1920x1080.jpg",
+      "/images/games/1091500/ss_1.webp",
+      "/images/games/1091500/ss_2.webp",
+      "/images/games/1091500/ss_3.webp",
+      "/images/games/1091500/ss_4.webp",
     ],
   "genres": ["Ролевая игра", "Киберпанк", "Открытый мир", "Экшен"],
   "description":

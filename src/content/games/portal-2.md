@@ -10,16 +10,16 @@
   "price": { "base": 9.99, "current": 1.99, "currency": "USD", "discount": 80 },
   "images":
     {
-      "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/620/header.jpg",
-      "capsule": "https://cdn.cloudflare.steamstatic.com/steam/apps/620/capsule_616x353.jpg",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/620/page_bg_generated_v6b.jpg",
+      "header": "/images/games/620/header.webp",
+      "capsule": "/images/games/620/capsule.webp",
+      "background": "/images/games/620/background.webp",
     },
   "screenshots":
     [
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/620/ss_f3f6787d74739d3b2ec8a484b5c994b3d31ef325.1920x1080.jpg?t=1790187113",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/620/ss_6a4f5afdaa98402de9cf0b59fed27bab3256a6f4.1920x1080.jpg?t=1790187113",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/620/ss_0cdd90fafc160b52d08b303d205f9fd4e83cf164.1920x1080.jpg?t=1790187113",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/620/ss_ec35a739b4b33270eb170d9e561c5b016cba50a6.1920x1080.jpg?t=1790187113",
+      "/images/games/620/ss_1.webp",
+      "/images/games/620/ss_2.webp",
+      "/images/games/620/ss_3.webp",
+      "/images/games/620/ss_4.webp",
     ],
   "genres":
     ["Головоломка", "Кооператив", "От первого лица", "Классика", "Юмор"],

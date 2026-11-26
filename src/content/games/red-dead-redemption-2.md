@@ -11,16 +11,16 @@
     { "base": 59.99, "current": 19.79, "currency": "USD", "discount": 67 },
   "images":
     {
-      "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/header.jpg",
-      "capsule": "https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/capsule_616x353.jpg",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/page_bg_generated_v6b.jpg",
+      "header": "/images/games/1174180/header.webp",
+      "capsule": "/images/games/1174180/capsule.webp",
+      "background": "/images/games/1174180/background.webp",
     },
   "screenshots":
     [
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/ss_66b553f4c209476d3e4ce25fa4714002cc914c4f.1920x1080.jpg?t=1759502961",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/ss_bac60bacbf5da8945103648c08d27d5e202444ca.1920x1080.jpg?t=1759502961",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/ss_668dafe477743f8b50b818d5bbfcec669e9ba93e.1920x1080.jpg?t=1759502961",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/1174180/ss_4ce07ae360b166f0f650e9a895a3b4b7bf15e34f.1920x1080.jpg?t=1759502961",
+      "/images/games/1174180/ss_1.webp",
+      "/images/games/1174180/ss_2.webp",
+      "/images/games/1174180/ss_3.webp",
+      "/images/games/1174180/ss_4.webp",
     ],
   "genres": ["Открытый мир", "Вестерн", "Приключение", "Шутер"],
   "description":

@@ -1,62 +1,129 @@
 ---
-// Карточка жанровой категории магазина Steam (Product Card Category)
-interface Props {
+// Карточка жанровой категории магазина Steam (Product Card Category) по макету Figma (node 426:3960)
+export interface Props {
+  id?: string;
   title: string;
   href: string;
   bgImageSrc?: string;
   bgColor: string;
+  class?: string;
+  style?: string;
 }
 
-const { title, href, bgImageSrc, bgColor } = Astro.props;
+const {
+  id,
+  title,
+  href,
+  bgImageSrc,
+  bgColor,
+  class: className,
+  style,
+} = Astro.props;
+
+const combinedStyle = [
+  bgImageSrc && `--_bg-image: url('${bgImageSrc}')`,
+  bgColor && `--_bg-color: ${bgColor}`,
+  style,
+].filter(Boolean).join("; ");
 ---
 
 <a
-  {href}
-  class="app-product-category border border-white/5 shadow-md"
-  style={`--_bg-image: url(${bgImageSrc}); --_bg-color: ${bgColor};`}
+  {...(id && { id })}
+  class:list={[
+    "app-product-card-category +spotlight-surface +sheen-effect +scroll-card flex items-center justify-center h-[132px] sm:h-[180px] md:h-[233px] rounded-[5px] overflow-hidden select-none relative group cursor-pointer px-3 text-center",
+    className,
+  ]}
+  href={href}
+  style={combinedStyle}
+  data-cmp="ProductCardCategory"
 >
-  <span>{title}</span>
+  <span class="_bg-layer +scroll-img-parallax" aria-hidden="true"></span>
+  <span class="_tint-layer" aria-hidden="true"></span>
+  <span class="_title font-bold text-[16px] sm:text-[19px] md:text-[21px] text-(--app-color-text-main) tracking-wide relative z-10">
+    {title}
+  </span>
 </a>
 
-<style is:global>
-  @property --_l {
-    syntax: "<percentage>";
-    inherits: false;
-    initial-value: 10%;
-  }
-
-  .app-product-category {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    aspect-ratio: 1;
-    background-image:
-      linear-gradient(transparent var(--_l), var(--_bg-color) 95%),
-      var(--_bg-image);
-    background-position: center;
-    background-size: var(--_bgs, 100%);
-    background-repeat: no-repeat;
-    font-size: 22px;
-    font-weight: 700;
-    color: #ffffff;
-    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
-    overflow: clip;
+<style>
+  .app-product-card-category {
+    text-decoration: none;
+    box-shadow: var(--app-edge-specular), var(--app-shadow-md);
     transition:
-      background 0.25s,
-      border-color 0.25s,
-      --_l 0.25s;
+      transform var(--app-duration-normal) var(--app-ease-luxury),
+      box-shadow var(--app-duration-normal) var(--app-ease-luxury);
 
-    span {
-      transition: transform 0.25s ease;
-      transform: scale(var(--_s, 0.9));
-      will-change: transform;
+    & ._bg-layer {
+      position: absolute;
+      inset: 0;
+      background-image: var(--_bg-image, none);
+      background-position: center;
+      background-size: cover;
+      transform: scale(1.02);
+      transition: transform 680ms var(--app-ease-luxury), filter var(--app-duration-normal) ease;
+    }
+
+    & ._tint-layer {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(11, 16, 23, 0.35) 0%,
+        color-mix(in srgb, var(--_bg-color, #14344b) 78%, transparent) 62%,
+        var(--_bg-color, #14344b) 100%
+      );
+      backdrop-filter: blur(2px);
+      transition: opacity var(--app-duration-normal) ease, backdrop-filter var(--app-duration-normal) ease;
+    }
+
+    & ._title {
+      font-family: var(--app-font-display);
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.85);
+      transition: transform var(--app-duration-normal) var(--app-ease-luxury), text-shadow var(--app-duration-normal) ease;
+
+      &::after {
+        content: "";
+        display: block;
+        height: 2px;
+        margin: 8px auto 0;
+        width: 28px;
+        border-radius: 9999px;
+        background: rgba(255, 255, 255, 0.65);
+        transform: scaleX(0.45);
+        opacity: 0.55;
+        transition:
+          transform var(--app-duration-normal) var(--app-ease-luxury),
+          opacity var(--app-duration-normal) ease,
+          background var(--app-duration-normal) ease;
+      }
     }
 
     &:hover {
-      --_l: 35%;
-      --_bgs: 105%;
-      --_s: 1;
-      border-color: rgba(102, 192, 244, 0.25);
+      transform: translateY(-5px);
+      box-shadow:
+        var(--app-edge-specular-hover),
+        var(--app-shadow-lg),
+        0 14px 36px -8px color-mix(in srgb, var(--_bg-color, #66c0f4) 75%, transparent);
+
+      & ._bg-layer {
+        transform: scale(1.11);
+        filter: saturate(1.2) brightness(1.08);
+      }
+
+      & ._tint-layer {
+        opacity: 0.78;
+        backdrop-filter: blur(0px);
+      }
+
+      & ._title {
+        transform: translateY(-2px) scale(1.04);
+        text-shadow: 0 6px 24px rgba(0, 0, 0, 0.95);
+
+        &::after {
+          transform: scaleX(1.6);
+          opacity: 1;
+          background: var(--app-color-primary);
+        }
+      }
     }
   }
 </style>

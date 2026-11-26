@@ -1,58 +1,344 @@
+/* ==========================================================================
+   CROSS-DOCUMENT VIEW TRANSITIONS (MPA навигация без рывков)
+   ========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-old(root) {
+    animation: 220ms cubic-bezier(0.4, 0, 1, 1) both appPageOut;
+  }
+
+  ::view-transition-new(root) {
+    animation: 320ms cubic-bezier(0.16, 1, 0.3, 1) both appPageIn;
+  }
+
+  @keyframes appPageOut {
+    from {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    to {
+      opacity: 0;
+      transform: translateY(-8px) scale(0.992);
+    }
+  }
+
+  @keyframes appPageIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px) scale(0.992);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+}
+
+/* Топ-уровень для @starting-style и discrete-выхода уведомлений */
+.steam-toast {
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: linear-gradient(155deg, rgba(25, 34, 48, 0.94) 0%, rgba(12, 17, 25, 0.96) 100%);
+  border-radius: var(--app-radius-container);
+  box-shadow: var(--app-edge-specular-hover), var(--app-shadow-xl);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  opacity: 1;
+  translate: 0 0;
+  scale: 1;
+  transition:
+    display,
+    opacity var(--app-ease-luxury),
+    translate var(--app-ease-luxury),
+    scale var(--app-ease-luxury);
+  transition-duration: 320ms;
+  transition-behavior: allow-discrete;
+}
+
+@starting-style {
+  .steam-toast {
+    opacity: 0;
+    translate: 24px 0;
+    scale: 0.96;
+  }
+}
+
+.steam-toast:where([hidden], [data-closing]) {
+  opacity: 0;
+  translate: 28px 0;
+  scale: 0.96;
+}
+
+.steam-toast[hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .steam-toast {
+    translate: none;
+    scale: 1;
+    transition-duration: 120ms;
+  }
+
+  @starting-style {
+    .steam-toast {
+      translate: none;
+      scale: 1;
+    }
+  }
+
+  .steam-toast:where([hidden], [data-closing]) {
+    translate: none;
+    scale: 1;
+  }
+}
+
+/* Топ-уровень для @starting-style, Popover Top Layer и CSS Anchor Positioning тултипов карточек */
+[data-cmp="ProductCardTooltip"] {
+  position: fixed;
+  width: 324px;
+  max-width: min(324px, calc(100dvw - 28px));
+  padding: 0;
+  border: none;
+  overflow: visible;
+  background: transparent;
+  color: var(--app-color-text-main);
+  pointer-events: none;
+  opacity: 0;
+  translate: 10px 0;
+  scale: 0.97;
+}
+
+@media (hover: none), (max-width: 1023px) {
+  [data-cmp="ProductCardTooltip"] {
+    display: none !important;
+  }
+}
+
+@supports (position-area: inline-end) {
+  [data-cmp="ProductCardTooltip"] {
+    inset: auto;
+    margin: 0;
+    margin-inline-start: 14px;
+    position-area: inline-end span-block-end;
+    position-try-fallbacks: flip-inline;
+  }
+}
+
+[data-cmp="ProductCardTooltip"]:is(:popover-open, .is-open) {
+  opacity: 1;
+  translate: 0 0;
+  scale: 1;
+}
+
+@starting-style {
+  [data-cmp="ProductCardTooltip"]:is(:popover-open, .is-open) {
+    opacity: 0;
+    translate: 10px 0;
+    scale: 0.97;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-cmp="ProductCardTooltip"] {
+    transition:
+      opacity var(--app-ease-luxury),
+      translate var(--app-ease-luxury),
+      scale var(--app-ease-luxury),
+      display,
+      overlay;
+    transition-duration: 210ms;
+    transition-behavior: allow-discrete;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-cmp="ProductCardTooltip"] {
+    translate: none;
+    scale: 1;
+    transition:
+      opacity ease,
+      display,
+      overlay;
+    transition-duration: 100ms;
+    transition-behavior: allow-discrete;
+  }
+
+  @starting-style {
+    [data-cmp="ProductCardTooltip"]:is(:popover-open, .is-open) {
+      translate: none;
+      scale: 1;
+    }
+  }
+}
+
+/* Топ-уровень для анимированного <dialog> лайтбокса (Top Layer Entry/Exit) */
+dialog[data-cmp="ProductLightbox"] {
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 280ms;
+  transition-timing-function: var(--app-ease-luxury);
+  transition-behavior: allow-discrete;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transform: scale(0.95);
+  }
+}
+
+dialog[data-cmp="ProductLightbox"]::backdrop {
+  background-color: rgba(5, 8, 13, 0);
+  backdrop-filter: blur(0px);
+  transition-property: background-color, backdrop-filter, display, overlay;
+  transition-duration: 280ms;
+  transition-timing-function: var(--app-ease-luxury);
+  transition-behavior: allow-discrete;
+}
+
+dialog[data-cmp="ProductLightbox"][open]:where(:not([data-closing])) {
+  opacity: 1;
+
+  @starting-style {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transform: scale(1);
+
+    @starting-style {
+      transform: scale(0.95);
+    }
+  }
+
+  &::backdrop {
+    background-color: rgba(5, 8, 13, 0.88);
+    backdrop-filter: blur(12px);
+
+    @starting-style {
+      background-color: rgba(5, 8, 13, 0);
+      backdrop-filter: blur(0px);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog[data-cmp="ProductLightbox"],
+  dialog[data-cmp="ProductLightbox"]::backdrop {
+    transition-duration: 100ms;
+  }
+}
+
 @layer app {
-  /* Прямые углы без скруглений для всего интерфейса в классическом стиле Steam */
-  *,
-  *::before,
-  *::after {
-    border-radius: 0 !important;
+  /* ==========================================================================
+     БАЗОВЫЕ НАСТРОЙКИ ЭЛЕМЕНТОВ И АТМОСФЕРНЫЙ ХОЛСТ
+     ========================================================================== */
+  button,
+  input,
+  select,
+  textarea {
+    border-radius: var(--app-radius-base);
+    font-family: inherit;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 128px;
+    background: var(--app-color-bg-main);
+  }
+
+  @media (max-width: 767px) {
+    html {
+      scroll-padding-top: 156px;
+    }
   }
 
   body {
     display: grid;
     grid-template-rows: auto 1fr auto;
     min-height: 100dvh;
-    background: var(--app-color-bg-surface-0);
-    color: var(--app-color-text-primary);
-    font-family:
-      -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
-      Arial, sans-serif;
+    position: relative;
+    background-color: var(--app-color-bg-main);
+    background-image:
+      radial-gradient(ellipse 75% 45% at 15% -5%, rgba(36, 86, 134, 0.28) 0%, transparent 65%),
+      radial-gradient(ellipse 65% 40% at 85% 18%, rgba(75, 97, 155, 0.2) 0%, transparent 62%),
+      radial-gradient(ellipse 55% 35% at 50% 95%, rgba(20, 52, 75, 0.22) 0%, transparent 65%);
+    background-attachment: fixed;
+    color: var(--app-color-text-main);
+    font-family: var(--app-font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     font-size: 14px;
     line-height: 1.5;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Деликатная микро-текстура для глубины тёмных поверхностей */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.008;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  ::selection {
+    background: rgba(102, 192, 244, 0.26);
+    color: #ffffff;
   }
 
   main {
-    padding-bottom: 50px;
-  }
-
-  /* Плавная прокрутка */
-  html {
-    scroll-behavior: smooth;
+    position: relative;
+    z-index: 2;
+    padding-bottom: 64px;
   }
 
   /* Четкая индикация фокуса для доступности */
   *:focus-visible {
     outline: 2px solid var(--app-color-primary);
-    outline-offset: 1px;
+    outline-offset: 2px;
   }
 
-  /* Карточка Steam с тонкими, ненавязчивыми рамками и плавным парением */
+  /* Табулярные цифры для цен и счетчиков */
+  [data-cart-counter],
+  [data-wishlist-counter],
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ==========================================================================
+     КАРТОЧКИ STEAM (Obsidian Glass — без резких белых границ)
+     ========================================================================== */
   .steam-card {
-    background: var(--app-color-bg-highlight);
-    border: 1px solid var(--app-border-subtle);
+    background: var(--app-surface-card);
+    border: none;
+    border-radius: var(--app-radius-container);
+    overflow: hidden;
+    box-shadow: var(--app-edge-specular), var(--app-shadow-md);
     transition:
-      transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
-      border-color 0.25s ease,
-      box-shadow 0.25s ease;
+      transform var(--app-duration-normal) var(--app-ease-luxury),
+      box-shadow var(--app-duration-normal) var(--app-ease-luxury),
+      background var(--app-duration-normal) ease;
   }
 
   .steam-card:hover {
-    border-color: var(--app-border-hover);
-    transform: translateY(-3px);
+    background: var(--app-surface-card-hover);
+    transform: translateY(-4px);
     box-shadow:
-      0 12px 28px rgba(0, 0, 0, 0.5),
-      0 0 16px rgba(102, 192, 244, 0.05);
+      var(--app-edge-specular-hover),
+      var(--app-shadow-lg),
+      var(--app-shadow-glow);
   }
 
-  /* Кнопки Steam с прямыми углами и тактильным откликом при нажатии */
+  /* ==========================================================================
+     КНОПКИ STEAM
+     ========================================================================== */
   .steam-btn {
     display: inline-flex;
     align-items: center;
@@ -62,112 +348,157 @@
     font-size: 13px;
     font-weight: 600;
     cursor: pointer;
-    border: 1px solid rgba(255, 255, 255, 0.04);
-    background: var(--app-color-secondary);
-    color: #ffffff;
+    border-radius: var(--app-radius-base);
+    border: none;
+    background: linear-gradient(135deg, #435a96 0%, #5673be 100%);
+    color: var(--app-color-text-main);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), var(--app-shadow-sm);
     transition:
-      background 0.2s cubic-bezier(0.2, 0.8, 0.2, 1),
-      border-color 0.2s ease,
-      transform 0.15s ease,
-      box-shadow 0.2s ease;
+      filter var(--app-duration-fast) ease,
+      transform var(--app-duration-fast) var(--app-ease-out),
+      box-shadow var(--app-duration-normal) ease;
   }
 
   .steam-btn:hover {
-    background: var(--app-color-secondary-hover);
-    border-color: rgba(255, 255, 255, 0.08);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    filter: brightness(1.12);
+    transform: translateY(-1px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.24),
+      var(--app-shadow-md),
+      var(--app-shadow-glow);
   }
 
   .steam-btn:active {
-    transform: scale(0.97);
+    transform: scale(0.975);
   }
 
-  /* Зеленая кнопка покупки / запуска игры с приглушенной границей */
   .steam-btn-success {
-    background: linear-gradient(90deg, #75b022 0%, #588a1b 100%);
-    border: 1px solid rgba(0, 0, 0, 0.25);
-    color: #ffffff;
-    font-weight: 700;
-    transition:
-      background 0.2s cubic-bezier(0.2, 0.8, 0.2, 1),
-      border-color 0.2s ease,
-      box-shadow 0.25s ease,
-      transform 0.15s ease;
-  }
-
-  .steam-btn-success:hover {
-    background: linear-gradient(90deg, #8ed028 0%, #68a320 100%);
-    border-color: rgba(0, 0, 0, 0.35);
-    box-shadow: 0 4px 14px rgba(117, 176, 34, 0.25);
-  }
-
-  .steam-btn-success:active {
-    transform: scale(0.97);
-  }
-
-  /* Планка скидки в оригинальном стиле Steam без лишней рамки */
-  .steam-discount-badge {
-    background: #4c6b22;
-    color: #a4d007;
-    font-weight: 800;
-    font-size: 13px;
-    padding: 2px 7px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    gap: 8px;
+    padding: 8px 18px;
+    font-size: 13px;
+    cursor: pointer;
+    border-radius: var(--app-radius-base);
+    background: var(--app-gradient-success);
     border: none;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    color: #0b1017;
+    font-weight: 700;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), var(--app-shadow-sm);
+    transition:
+      filter var(--app-duration-fast) ease,
+      box-shadow var(--app-duration-normal) ease,
+      transform var(--app-duration-fast) var(--app-ease-out);
+  }
+
+  .steam-btn-success:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.35),
+      var(--app-shadow-md),
+      var(--app-shadow-glow-success);
+  }
+
+  .steam-btn-success:active {
+    transform: scale(0.975);
+  }
+
+  /* ==========================================================================
+     ПЛАШКА СКИДКИ (Steam Discount Badge)
+     ========================================================================== */
+  .steam-discount-badge {
+    background: linear-gradient(135deg, #8ec034 0%, #a1cd44 100%);
+    color: #0b1017;
+    font-weight: 800;
+    font-size: 12px;
+    padding: 3px 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--app-radius-base);
+    letter-spacing: -0.01em;
+    font-variant-numeric: tabular-nums;
+    box-shadow: 0 2px 10px rgba(161, 205, 68, 0.25);
+    transition: transform var(--app-duration-fast) var(--app-ease-spring), box-shadow var(--app-duration-fast) ease;
   }
 
   .steam-discount-badge:hover {
-    transform: scale(1.05);
+    transform: scale(1.06);
+    box-shadow: 0 4px 16px rgba(161, 205, 68, 0.38);
   }
 
-  /* Анимация пульсации сердечка при добавлении в вишлист */
+  /* ==========================================================================
+     МИКРОВЗАИМОДЕЙСТВИЯ (Micro-interactions & Keyframes)
+     ========================================================================== */
   @keyframes heartBeat {
     0% {
       transform: scale(1);
     }
     30% {
-      transform: scale(1.35);
+      transform: scale(1.34);
     }
-    50% {
-      transform: scale(0.95);
+    52% {
+      transform: scale(0.92);
     }
-    70% {
-      transform: scale(1.15);
+    74% {
+      transform: scale(1.14);
     }
     100% {
       transform: scale(1);
     }
   }
 
-  .is-wishlisted svg,
-  button[data-steam-action="toggle-wishlist"].is-wishlisted svg {
-    color: #f87171 !important;
-    animation: heartBeat 0.4s ease-out;
+  @keyframes badgePulse {
+    0% {
+      transform: scale(1);
+    }
+    40% {
+      transform: scale(1.32);
+    }
+    100% {
+      transform: scale(1);
+    }
   }
 
-  /* Анимации плавного появления */
+  .badge-pulse {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: badgePulse 360ms var(--app-ease-spring);
+    }
+  }
+
+  .is-wishlisted svg,
+  button[data-steam-action="toggle-wishlist"].is-wishlisted svg {
+    color: var(--app-color-accent-danger) !important;
+    fill: currentColor !important;
+    @media (prefers-reduced-motion: no-preference) {
+      animation: heartBeat 420ms var(--app-ease-spring);
+    }
+  }
+
+  /* Анимации первичного появления */
   @keyframes fadeInUp {
     from {
       opacity: 0;
-      transform: translateY(12px);
+      transform: translateY(18px) scale(0.99);
     }
     to {
       opacity: 1;
-      transform: translateY(0);
+      transform: translateY(0) scale(1);
     }
   }
 
   .animate-fade-in-up {
-    animation: fadeInUp 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    @media (prefers-reduced-motion: no-preference) {
+      animation: fadeInUp var(--app-duration-cinematic) var(--app-ease-luxury) both;
+    }
   }
 
   @keyframes slideInRight {
     from {
       opacity: 0;
-      transform: translateX(14px);
+      transform: translateX(16px);
     }
     to {
       opacity: 1;
@@ -176,10 +507,12 @@
   }
 
   .animate-slide-in {
-    animation: slideInRight 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    @media (prefers-reduced-motion: no-preference) {
+      animation: slideInRight var(--app-duration-slow) var(--app-ease-luxury) both;
+    }
   }
 
-  /* Скелетонные заглушки со стильным шиммер-эффектом для серверных островов */
+  /* Шиммер-эффект для серверных скелетонов */
   @keyframes shimmer {
     0% {
       background-position: -200% 0;
@@ -192,27 +525,22 @@
   .steam-skeleton {
     background: linear-gradient(
       90deg,
-      rgba(255, 255, 255, 0.02) 25%,
-      rgba(255, 255, 255, 0.06) 50%,
-      rgba(255, 255, 255, 0.02) 75%
+      rgba(102, 192, 244, 0.03) 25%,
+      rgba(102, 192, 244, 0.1) 50%,
+      rgba(102, 192, 244, 0.03) 75%
     );
     background-size: 200% 100%;
-    animation: shimmer 1.6s infinite linear;
-    border: 1px solid rgba(255, 255, 255, 0.03);
-  }
+    border-radius: var(--app-radius-base);
+    animation: shimmer 1.8s infinite linear;
 
-  /* Всплывающие уведомления (Steam Toasts) с прямыми углами и плавной анимацией вылета */
-  @keyframes toastSlideIn {
-    from {
-      opacity: 0;
-      transform: translateY(20px) scale(0.96);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0) scale(1);
+    @media (prefers-reduced-motion: reduce) {
+      animation-duration: 12s;
     }
   }
 
+  /* ==========================================================================
+     ВСПЛЫВАЮЩИЕ УВЕДОМЛЕНИЯ (Steam Toasts)
+     ========================================================================== */
   .steam-toast-container {
     position: fixed;
     bottom: 24px;
@@ -220,33 +548,42 @@
     z-index: 9999;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 12px;
     pointer-events: none;
-    max-width: 360px;
+    max-width: 370px;
   }
 
-  .steam-toast {
-    pointer-events: auto;
-    background: #19222d;
-    border: 1px solid rgba(102, 192, 244, 0.15);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    animation: toastSlideIn 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  @media (max-width: 639px) {
+    .steam-toast-container {
+      bottom: 12px;
+      inset-inline: 12px;
+      max-width: none;
+    }
   }
 
   .toast-header {
     display: flex;
     align-items: flex-start;
     gap: 12px;
-    padding: 12px 14px;
+    padding: 14px 16px;
   }
 
   .toast-icon {
     flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    border-radius: var(--app-radius-full);
+    background: rgba(102, 192, 244, 0.14);
     color: var(--app-color-primary);
-    margin-top: 2px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+  }
+
+  .steam-toast-success .toast-icon {
+    background: rgba(161, 205, 68, 0.16);
+    color: var(--app-color-accent-green);
   }
 
   .toast-content {
@@ -255,63 +592,77 @@
   }
 
   .toast-title {
-    font-size: 12px;
+    font-family: var(--app-font-display);
+    font-size: 11px;
     font-weight: 700;
     text-transform: uppercase;
+    letter-spacing: 0.08em;
     color: var(--app-color-primary);
-    margin-bottom: 2px;
+    margin-bottom: 3px;
   }
 
   .toast-message {
     font-size: 13px;
-    line-height: 1.4;
-    color: var(--app-color-text-primary);
+    line-height: 1.45;
+    color: var(--app-color-text-main);
   }
 
   .toast-close {
     background: none;
     border: none;
-    color: var(--app-color-text-secondary);
-    font-size: 16px;
+    color: var(--app-color-text-dim);
+    font-size: 15px;
     cursor: pointer;
-    padding: 2px 4px;
+    padding: 2px 5px;
+    border-radius: var(--app-radius-base);
+    transition: color var(--app-duration-fast) ease, background var(--app-duration-fast) ease;
   }
 
   .toast-close:hover {
-    color: #ffffff;
+    color: var(--app-color-text-main);
+    background: rgba(102, 192, 244, 0.1);
   }
 
   .toast-bar {
     height: 2px;
-    background: var(--app-color-primary);
-    width: 100%;
+    background: linear-gradient(90deg, var(--app-color-secondary) 0%, var(--app-color-primary) 60%, var(--app-color-accent-green) 100%);
+    transform-origin: 0 50%;
     animation: toastProgress 3.6s linear forwards;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+      opacity: 0.45;
+    }
   }
 
   @keyframes toastProgress {
     from {
-      width: 100%;
+      transform: scaleX(1);
     }
     to {
-      width: 0%;
+      transform: scaleX(0);
     }
   }
 
-  /* Кастомная полоса прокрутки Steam */
+  /* ==========================================================================
+     КАСТОМНАЯ ПОЛОСА ПРОКРУТКИ (Sleek Obsidian Scrollbar)
+     ========================================================================== */
   ::-webkit-scrollbar {
     width: 8px;
     height: 8px;
   }
 
   ::-webkit-scrollbar-track {
-    background: #10151c;
+    background: var(--app-color-bg-main);
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #283747;
+    background: linear-gradient(180deg, #33466e 0%, #4b619b 100%);
+    border-radius: var(--app-radius-full);
+    border: 2px solid var(--app-color-bg-main);
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #3b5066;
+    background: linear-gradient(180deg, #4b619b 0%, #66c0f4 100%);
   }
 }

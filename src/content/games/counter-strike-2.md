@@ -10,16 +10,16 @@
   "price": { "base": 0, "current": 0, "currency": "USD", "discount": null },
   "images":
     {
-      "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/730/header.jpg",
-      "capsule": "https://cdn.cloudflare.steamstatic.com/steam/apps/730/capsule_616x353.jpg",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/730/page_bg_generated_v6b.jpg",
+      "header": "/images/games/730/header.webp",
+      "capsule": "/images/games/730/capsule.webp",
+      "background": "/images/games/730/background.webp",
     },
   "screenshots":
     [
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/730/9c8b8fd6ebb2c84a1c38541369e6c05db7f1fbe0/ss_9c8b8fd6ebb2c84a1c38541369e6c05db7f1fbe0.1920x1080.jpg?t=1793054556",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/730/4ef95eed5fcd98c576bf13e024bc6c845b622132/ss_4ef95eed5fcd98c576bf13e024bc6c845b622132.1920x1080.jpg?t=1793054556",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/730/ss_13bb35638c0267759276f511ee97064773b37a51.1920x1080.jpg?t=1793054556",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/730/ss_0f8cf82d019c614760fd20801f2bb4001da7ea77.1920x1080.jpg?t=1793054556",
+      "/images/games/730/ss_1.webp",
+      "/images/games/730/ss_2.webp",
+      "/images/games/730/ss_3.webp",
+      "/images/games/730/ss_4.webp",
     ],
   "genres": ["Экшен", "Шутер", "Мультиплеер"],
   "description":

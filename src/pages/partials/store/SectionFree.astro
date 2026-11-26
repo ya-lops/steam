@@ -1,19 +1,27 @@
 ---
-// Секция бесплатных игр (Free-to-Play)
+// Секция бесплатных игр по макету Figma (node 426:3901)
 export const partial = true;
 
 import StoreSection from "@/components/store/StoreSection.astro";
 import ProductCard from "@/components/ui/card/ProductCard.astro";
 import { getFreeGames } from "@/lib/games";
 
-// Получаем бесплатные игры из коллекции контента
 const freeGames = await getFreeGames();
 ---
 
-<StoreSection title="Бесплатные игры (Free-to-Play)" href="/store/browse?filter=free">
-  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-    {freeGames.map((game) => (
-      <ProductCard productId={game.id} free />
-    ))}
-  </div>
-</StoreSection>
+<div class="app-section-free" data-cmp="SectionFree">
+  <StoreSection
+    title="Бесплатные игры"
+    href="/store/browse?filter=free"
+    moreText="Смотреть все"
+    hasArrows={true}
+    hasIndicators={true}
+    indicatorCount={4}
+  >
+    <div class="grid grid-cols-1 md:grid-cols-[repeat(2,minmax(0,1fr))] lg:grid-cols-[repeat(3,minmax(0,1fr))] gap-5">
+      {freeGames.slice(0, 3).map((game) => (
+        <ProductCard productId={game.id} free />
+      ))}
+    </div>
+  </StoreSection>
+</div>

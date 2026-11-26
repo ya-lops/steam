@@ -1,5 +1,5 @@
 ---
-// Главная страница магазина Steam (Steam Store Homepage)
+// Главная страница магазина Steam (Steam Store Homepage) по макету Figma (node 426:3487)
 import StoreHeader from "@/components/store/StoreHeader.astro";
 import Container from "@/components/ui/Container.astro";
 import AppLayout from "@/layouts/AppLayout.astro";
@@ -7,7 +7,9 @@ import SectionFeatured from "@/pages/partials/store/SectionFeatured.astro";
 import SectionSpecials from "@/pages/partials/store/SectionSpecials.astro";
 import SectionCategories from "@/pages/partials/store/SectionCategories.astro";
 import SectionFree from "@/pages/partials/store/SectionFree.astro";
+import SectionRecentlyUpdated from "@/pages/partials/store/SectionRecentlyUpdated.astro";
 import SectionBestsellers from "@/pages/partials/store/SectionBestsellers.astro";
+import SectionUnder5 from "@/pages/partials/store/SectionUnder5.astro";
 import ProductCardSkeleton from "@/components/ui/card/ProductCardSkeleton.astro";
 
 import HeroImg from "@/assets/images/store/home_header_bg.png";
@@ -16,51 +18,181 @@ const { hero = HeroImg } = Astro.props;
 ---
 
 <AppLayout title="Магазин Steam :RE" page="store">
+  <!-- Подшапка разделов магазина по Figma (node 426:4075) -->
   <StoreHeader subpage="home" />
 
-  <!-- Главная витрина магазина со стильным нативным фоном Steam в естественном потоке (без абсолютного позиционирования и отрицательных отступов) -->
+  <!-- Главная витрина с многослойным параллакс-фоном и атмосферной глубиной -->
   <div
-    class="store-hero-wrapper bg-no-repeat bg-top pt-6 pb-12"
-    style={`background-image: linear-gradient(to bottom, rgba(27, 40, 56, 0.4) 0%, rgba(27, 40, 56, 0.9) 450px, #1b2838 650px), url('${hero.src}'); background-size: 100% auto;`}
+    class="store-hero-wrapper relative overflow-x-clip pt-5 sm:pt-8 pb-14 sm:pb-20"
+    style={`--_hero-bg: url('${hero.src}');`}
+    data-parallax-wrapper
   >
-    <Container class="flex flex-col gap-16">
+    <!-- Параллакс-слой 1: нативный ночной арт-фон Steam -->
+    <div
+      class="_hero-parallax-art"
+      data-parallax-layer
+      data-parallax-depth="75"
+      aria-hidden="true"
+    >
+    </div>
+
+    <!-- Параллакс-слой 2: сапфировое и золотое атмосферное сияние -->
+    <div
+      class="_hero-parallax-glow"
+      data-parallax-layer
+      data-parallax-depth="120"
+      aria-hidden="true"
+    >
+    </div>
+
+    <!-- Плавное растворение фона в глубокий обсидиан -->
+    <div class="_hero-fade-mask" aria-hidden="true"></div>
+
+    <Container class="relative z-10 flex flex-col gap-10 sm:gap-14 lg:gap-16">
+      <!-- 1. FEATURED (node 634:15152) — мгновенное появление выше сгиба -->
       <div id="section-featured" class="animate-fade-in-up">
         <SectionFeatured />
       </div>
 
-      <!-- Серверный остров: Специальные предложения со скелетоном -->
-      <div id="section-specials" class="animate-fade-in-up">
+      <!-- 2. Special Offers (node 426:3536) -->
+      <div id="section-specials">
         <SectionSpecials server:defer>
           <div slot="fallback" class="flex flex-col gap-4">
-            <div class="h-6 w-52 steam-skeleton"></div>
+            <div class="h-6 w-52 steam-skeleton rounded-[3px]"></div>
             <ProductCardSkeleton count={3} />
           </div>
         </SectionSpecials>
       </div>
 
-      <div id="section-categories" class="animate-fade-in-up">
+      <!-- 3. Browse Steam Categories (node 426:3952) -->
+      <div id="section-categories">
         <SectionCategories />
       </div>
 
-      <!-- Серверный остров: Лидеры продаж со скелетоном -->
-      <div id="section-bestsellers" class="animate-fade-in-up">
-        <SectionBestsellers server:defer>
-          <div slot="fallback" class="flex flex-col gap-4">
-            <div class="h-6 w-44 steam-skeleton"></div>
-            <ProductCardSkeleton count={3} />
-          </div>
-        </SectionBestsellers>
-      </div>
-
-      <!-- Серверный остров: Бесплатные игры со скелетоном -->
-      <div id="section-free" class="animate-fade-in-up">
+      <!-- 4. Free-to-Play Games (node 426:3901) -->
+      <div id="section-free">
         <SectionFree server:defer>
           <div slot="fallback" class="flex flex-col gap-4">
-            <div class="h-6 w-48 steam-skeleton"></div>
+            <div class="h-6 w-48 steam-skeleton rounded-[3px]"></div>
             <ProductCardSkeleton count={3} />
           </div>
         </SectionFree>
       </div>
+
+      <!-- 5. Recently Updated (node 426:3990) -->
+      <div id="section-recently-updated">
+        <SectionRecentlyUpdated server:defer>
+          <div slot="fallback" class="flex flex-col gap-4">
+            <div class="h-6 w-52 steam-skeleton rounded-[3px]"></div>
+            <ProductCardSkeleton count={4} />
+          </div>
+        </SectionRecentlyUpdated>
+      </div>
+
+      <!-- 6. Top Sellers (node 426:3801) -->
+      <div id="section-bestsellers">
+        <SectionBestsellers server:defer>
+          <div slot="fallback" class="flex flex-col gap-4">
+            <div class="h-6 w-44 steam-skeleton rounded-[3px]"></div>
+            <ProductCardSkeleton count={4} />
+          </div>
+        </SectionBestsellers>
+      </div>
+
+      <!-- 7. Under $5 (node 426:3674) -->
+      <div id="section-under5">
+        <SectionUnder5 server:defer>
+          <div slot="fallback" class="flex flex-col gap-4">
+            <div class="h-6 w-40 steam-skeleton rounded-[3px]"></div>
+            <ProductCardSkeleton count={3} />
+          </div>
+        </SectionUnder5>
+      </div>
     </Container>
   </div>
 </AppLayout>
+
+<style>
+  .store-hero-wrapper {
+    & ._hero-parallax-art {
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 700px;
+      background-image: var(--_hero-bg);
+      background-repeat: no-repeat;
+      background-position: top center;
+      background-size: cover;
+      opacity: 0.42;
+      pointer-events: none;
+      z-index: 0;
+      will-change: transform;
+    }
+
+    & ._hero-parallax-glow {
+      position: absolute;
+      inset: -60px 0 auto 0;
+      height: 680px;
+      background:
+        radial-gradient(ellipse 62% 48% at 22% 18%, rgba(102, 192, 244, 0.22) 0%, transparent 68%),
+        radial-gradient(ellipse 46% 36% at 78% 12%, rgba(193, 177, 95, 0.14) 0%, transparent 65%);
+      pointer-events: none;
+      z-index: 1;
+      will-change: transform;
+    }
+
+    & ._hero-fade-mask {
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 740px;
+      background: linear-gradient(
+        180deg,
+        rgba(11, 16, 23, 0.25) 0%,
+        rgba(11, 16, 23, 0.72) 56%,
+        var(--app-color-bg-main, #0b1017) 96%
+      );
+      pointer-events: none;
+      z-index: 2;
+    }
+  }
+
+  /* Нативный CSS Parallax через view-timeline */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+      @keyframes heroParallaxArt {
+        from {
+          transform: translateY(0px) scale(1.04);
+        }
+        to {
+          transform: translateY(96px) scale(1);
+        }
+      }
+
+      @keyframes heroParallaxGlow {
+        from {
+          transform: translateY(0px);
+          opacity: 0.9;
+        }
+        to {
+          transform: translateY(140px);
+          opacity: 0.2;
+        }
+      }
+
+      .store-hero-wrapper {
+        view-timeline: --hero-parallax block;
+
+        & ._hero-parallax-art {
+          animation: heroParallaxArt auto linear both;
+          animation-timeline: --hero-parallax;
+          animation-range: contain 0% exit 60%;
+        }
+
+        & ._hero-parallax-glow {
+          animation: heroParallaxGlow auto linear both;
+          animation-timeline: --hero-parallax;
+          animation-range: contain 0% exit 60%;
+        }
+      }
+    }
+  }
+</style>

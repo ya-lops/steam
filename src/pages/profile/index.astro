@@ -1,12 +1,16 @@
 ---
-// Страница профиля пользователя Steam (Steam Profile) на HTMX + Alpine.js
+// Страница профиля пользователя Steam (Steam Profile) в единой дизайн-системе Steam :RE
 import AppLayout from "@/layouts/AppLayout.astro";
 import Container from "@/components/ui/Container.astro";
+import Button from "@/components/ui/Button.astro";
+import ProductTag from "@/components/ui/ProductTag.astro";
+import StoreSection from "@/components/store/StoreSection.astro";
+import ProductCardWide from "@/components/ui/card/ProductCardWide.astro";
 import TrophyIcon from "@icons/trophy.svg";
 import CloseIcon from "@icons/close.svg";
+import UsersIcon from "@icons/users.svg";
 import { getAllGames } from "@/lib/games";
 
-// Получаем игры из коллекции контента
 const allGames = await getAllGames();
 const recentGames = [
   allGames[10],
@@ -19,467 +23,645 @@ const friends = [
   {
     name: "Gordon_F",
     status: "В игре: Half-Life: Alyx",
-    avatar:
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/620/header.jpg",
+    avatar: "/images/games/620/header.webp",
     online: true,
   },
   {
     name: "CyberViper",
     status: "В сети",
-    avatar:
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/header.jpg",
+    avatar: "/images/games/1091500/header.webp",
     online: true,
   },
   {
     name: "DrowRanger",
     status: "В игре: Dota 2",
-    avatar:
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/570/header.jpg",
+    avatar: "/images/games/570/header.webp",
     online: true,
   },
   {
     name: "RustSurvivalist",
     status: "Не в сети (3 ч. назад)",
-    avatar:
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/252490/header.jpg",
+    avatar: "/images/games/252490/header.webp",
     online: false,
+  },
+];
+
+const rareAchievements = [
+  {
+    title: "Повелитель Кольца",
+    game: "ELDEN RING",
+    rarity: "2.1%",
+  },
+  {
+    title: "Дитя Предназначения",
+    game: "The Witcher 3",
+    rarity: "3.4%",
+  },
+  {
+    title: "Легенда Найт-Сити",
+    game: "Cyberpunk 2077",
+    rarity: "4.2%",
+  },
+  {
+    title: "Свобода Супер-Земли",
+    game: "HELLDIVERS 2",
+    rarity: "5.6%",
+  },
+];
+
+const initialComments = [
+  {
+    author: "Gordon_F",
+    avatar: "/images/games/730/header.webp",
+    time: "2 ч. назад",
+    text: "+rep отличный тиммейт в CS2 и Helldivers 2!",
+  },
+  {
+    author: "Astarion_BG3",
+    avatar: "/images/games/1086940/header.webp",
+    time: "Вчера",
+    text: "Респект за прохождение Baldur's Gate 3 на доблести!",
+  },
+  {
+    author: "EldenLord_42",
+    avatar: "/images/games/1245620/header.webp",
+    time: "3 дня назад",
+    text: "Крутой профиль и отличный подбор витрин!",
   },
 ];
 ---
 
-<AppLayout title="Профиль — GamerPro — Steam :RE" page="profile">
-  <div class="profile-page-wrapper bg-(--app-color-bg-surface-0) min-h-screen py-10" x-data="{ commentsCount: 3 }">
-    <Container class="max-w-5xl animate-fade-in-up">
-      <!-- Шапка профиля с мягкими рамками -->
-      <div class="p-8 bg-(--app-color-bg-highlight) border border-white/5 shadow-2xl mb-8 relative">
-        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+<AppLayout title="Профиль — Игрок — Steam :RE" page="profile">
+  <div class="profile-page relative overflow-x-clip py-6 sm:py-10" x-data="{ commentsCount: 3 }">
+    <!-- Атмосферный фон профиля -->
+    <div class="_page-backdrop" aria-hidden="true"></div>
+    <div class="_page-fade" aria-hidden="true"></div>
+
+    <Container class="relative z-10 flex flex-col gap-8 sm:gap-10 animate-fade-in-up">
+      <!-- Шапка профиля в стиле обсидианового стекла -->
+      <section class="_hero +glass-panel +spotlight-surface p-5 sm:p-7 md:p-8 relative overflow-hidden">
+        <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
           <!-- Аватар, никнейм и статус -->
-          <div class="flex items-center gap-6">
-            <div class="grid grid-cols-1 grid-rows-1 w-28 h-28 shrink-0">
+          <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6 min-w-0">
+            <div class="_avatar-frame relative w-20 h-20 sm:w-28 sm:h-28 shrink-0 rounded-[5px] overflow-hidden">
               <img
-                src="https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/header.jpg"
-                alt="Avatar"
-                class="col-start-1 row-start-1 w-full h-full object-cover border border-white/5 shadow-xl"
+                src="/images/games/1091500/header.webp"
+                alt="Аватар пользователя"
+                class="w-full h-full object-cover"
               />
-              <span
-                class="col-start-1 row-start-1 self-end justify-self-end w-5 h-5 bg-emerald-400 border border-black"
-                title="В сети"
-              ></span>
+              <span class="_online-badge" title="В сети" aria-hidden="true"></span>
             </div>
 
-            <div>
-              <div class="flex items-center gap-3">
-                <h1 class="text-3xl font-extrabold text-white">GamerPro</h1>
-                <span class="text-xs font-bold px-2.5 py-0.5 bg-white/5 text-sky-400 border border-white/5">
-                  Steam :RE VIP
-                </span>
+            <div class="min-w-0 flex flex-col gap-2">
+              <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+                <h1 class="_heading text-[24px] sm:text-[32px] font-extrabold text-(--app-color-text-main) leading-tight">
+                  Игрок
+                </h1>
+                <ProductTag size="small">Steam :RE VIP</ProductTag>
               </div>
 
-              <div class="text-sm font-semibold text-emerald-400 mt-1 flex items-center gap-2">
-                <span class="inline-block w-2 h-2 bg-emerald-400 animate-pulse"></span>
+              <div class="inline-flex items-center gap-2 text-[13px] font-semibold text-(--app-color-accent-green)">
+                <span class="_live-dot shrink-0" aria-hidden="true"></span>
                 <span>В игре: Cyberpunk 2077</span>
               </div>
 
-              <p class="text-sm text-gray-300 mt-2 max-w-md leading-relaxed">
-                Коллекционирую редкие достижения, играю в RPG и тактические
-                шутеры. Добро пожаловать!
+              <p class="text-[13px] sm:text-[14px] text-(--app-color-text-secondary) max-w-lg leading-relaxed">
+                Коллекционирую редкие достижения, играю в RPG и тактические шутеры.
+                Добро пожаловать в мой профиль!
               </p>
             </div>
           </div>
 
           <!-- Уровень Steam и кнопки управления -->
-          <div class="flex flex-col md:items-end gap-4 shrink-0">
-            <div class="flex items-center gap-3 bg-white/[0.03] p-3.5 border border-white/5">
-              <div class="w-12 h-12 bg-white/5 border border-white/10 flex items-center justify-center font-black text-amber-300 text-xl shadow-inner">
+          <div class="w-full lg:w-auto flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end justify-between gap-4 shrink-0">
+            <div class="_level-card p-3.5 rounded-[4px] flex items-center gap-3.5">
+              <div class="_level-ring w-12 h-12 rounded-full flex items-center justify-center font-black text-[18px] tabular-nums shrink-0">
                 42
               </div>
               <div class="text-left">
-                <div class="text-xs text-gray-400 font-semibold uppercase">
+                <div class="text-[11px] text-(--app-color-text-dim) font-bold uppercase tracking-wider">
                   Уровень Steam
                 </div>
-                <div class="text-sm font-bold text-white">
+                <div class="text-[14px] font-bold text-(--app-color-text-main)">
                   Ветеран сообщества
                 </div>
               </div>
             </div>
 
-            <div class="flex items-center gap-2">
-              <button
-                type="button"
+            <div class="flex flex-wrap items-center gap-2.5">
+              <Button
+                variant="secondary"
+                size="medium"
                 @click="$refs.editModal.showModal()"
-                class="px-4 py-2 bg-white/5 hover:bg-white/10 text-white font-semibold text-xs border border-white/10 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
+                class="flex-1 sm:flex-initial"
               >
                 Редактировать профиль
-              </button>
-              <button
-                type="button"
+              </Button>
+              <Button
+                variant="primary"
+                size="medium"
                 @click="if(window.SteamStore) window.SteamStore.showToast('Инвентарь содержит 148 предметов', 'info')"
-                class="px-4 py-2 bg-(--app-color-secondary) hover:bg-(--app-color-secondary-hover) text-white font-semibold text-xs border border-white/10 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer shadow"
+                class="flex-1 sm:flex-initial"
               >
                 Инвентарь
-              </button>
+              </Button>
             </div>
           </div>
         </div>
-      </div>
+      </section>
 
-      <!-- Основная сетка профиля: витрины и боковая колонка -->
-      <div class="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-8">
-        <div class="flex flex-col gap-8">
+      <!-- Основная сетка профиля: витрины + боковая колонка -->
+      <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_340px] gap-7 sm:gap-8 items-start">
+        <div class="flex flex-col gap-8 sm:gap-10 min-w-0">
           <!-- Витрина любимой игры -->
-          <div class="p-6 bg-(--app-color-bg-highlight) border border-white/5 shadow-xl">
-            <div class="flex items-center justify-between pb-3 border-b border-white/5 mb-5">
-              <h3 class="text-xs font-bold uppercase tracking-wider text-sky-400">
-                Витрина любимой игры
-              </h3>
-              <span class="text-xs text-gray-400">942 ч. в игре</span>
-            </div>
+          <StoreSection title="Витрина любимой игры" href="/product/1091500" moreText="Открыть игру">
+            <article class="_showcase-card +glass-panel +spotlight-surface p-4 sm:p-6 flex flex-col sm:flex-row gap-5 items-stretch sm:items-center">
+              <a
+                href="/product/1091500"
+                class="_fav-poster block w-full sm:w-64 aspect-[16/9] rounded-[4px] overflow-hidden shrink-0 bg-black/60"
+              >
+                <img
+                  src="/images/games/1091500/header.webp"
+                  alt="Cyberpunk 2077"
+                  class="_fav-img w-full h-full object-cover"
+                />
+              </a>
 
-            <div class="flex flex-col sm:flex-row gap-5 items-center">
-              <img
-                src="https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/header.jpg"
-                alt="Cyberpunk 2077"
-                class="w-full sm:w-64 h-36 object-cover border border-white/5 shrink-0"
-              />
-              <div class="flex-1 min-w-0">
-                <h4 class="text-xl font-bold text-white mb-1">
-                  Cyberpunk 2077
-                </h4>
-                <p class="text-xs text-gray-300 mb-4 leading-relaxed">
-                  Пройдена на 100% со всеми концовками и дополнением Phantom
-                  Liberty.
+              <div class="flex-1 min-w-0 flex flex-col gap-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <a href="/product/1091500" class="_game-title-link">
+                    <h3 class="_card-title text-[20px] sm:text-[22px] font-extrabold text-(--app-color-text-main)">
+                      Cyberpunk 2077
+                    </h3>
+                  </a>
+                  <ProductTag size="small">942 ч. в игре</ProductTag>
+                </div>
+
+                <p class="text-[13px] text-(--app-color-text-secondary) leading-relaxed">
+                  Пройдена на 100% со всеми концовками и дополнением Phantom Liberty.
                 </p>
-                <div class="grid grid-cols-3 gap-2 text-center text-xs">
-                  <div class="p-2.5 bg-white/5 border border-white/5">
-                    <div class="text-gray-400">Ачивки</div>
-                    <div class="text-sm font-bold text-sky-300 mt-0.5">
+
+                <div class="grid grid-cols-[repeat(3,minmax(0,1fr))] gap-2 text-center">
+                  <div class="_stat-tile p-2.5 rounded-[3px]">
+                    <div class="text-[10px] uppercase tracking-wider text-(--app-color-text-dim)">Ачивки</div>
+                    <div class="text-[13px] sm:text-[14px] font-bold text-(--app-color-primary) tabular-nums mt-0.5">
                       45 / 45
                     </div>
                   </div>
-                  <div class="p-2.5 bg-white/5 border border-white/5">
-                    <div class="text-gray-400">Прогресс</div>
-                    <div class="text-sm font-bold text-emerald-400 mt-0.5">
+                  <div class="_stat-tile p-2.5 rounded-[3px]">
+                    <div class="text-[10px] uppercase tracking-wider text-(--app-color-text-dim)">Прогресс</div>
+                    <div class="text-[13px] sm:text-[14px] font-bold text-(--app-color-accent-green) tabular-nums mt-0.5">
                       100%
                     </div>
                   </div>
-                  <div class="p-2.5 bg-white/5 border border-white/5">
-                    <div class="text-gray-400">Оценка</div>
-                    <div class="text-sm font-bold text-amber-300 mt-0.5">
+                  <div class="_stat-tile p-2.5 rounded-[3px]">
+                    <div class="text-[10px] uppercase tracking-wider text-(--app-color-text-dim)">Оценка</div>
+                    <div class="text-[13px] sm:text-[14px] font-bold text-(--app-color-accent-yellow) tabular-nums mt-0.5">
                       10 / 10
                     </div>
                   </div>
                 </div>
               </div>
-            </div>
-          </div>
+            </article>
+          </StoreSection>
 
           <!-- Витрина редких достижений -->
-          <div class="p-6 bg-(--app-color-bg-highlight) border border-white/5 shadow-xl">
-            <div class="flex items-center justify-between pb-3 border-b border-white/5 mb-4">
-              <h3 class="text-xs font-bold uppercase tracking-wider text-sky-400">
-                Витрина редчайших достижений
-              </h3>
-              <span class="text-xs text-gray-400">Средняя редкость: 4.8%</span>
-            </div>
-
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-              {
-                [
-                  {
-                    title: "Повелитель Кольца",
-                    game: "ELDEN RING",
-                    rarity: "2.1%",
-                  },
-                  {
-                    title: "Дитя Предназначения",
-                    game: "The Witcher 3",
-                    rarity: "3.4%",
-                  },
-                  {
-                    title: "Легенда Найт-Сити",
-                    game: "Cyberpunk 2077",
-                    rarity: "4.2%",
-                  },
-                  {
-                    title: "Свобода Супер-Земли",
-                    game: "HELLDIVERS 2",
-                    rarity: "5.6%",
-                  },
-                ].map((ach) => (
-                  <div class="p-3.5 bg-white/5 border border-white/5 flex flex-col items-center text-center transition-all duration-200 hover:-translate-y-1 hover:border-white/10">
-                    <div class="w-12 h-12 bg-sky-500/15 border border-sky-400/20 flex items-center justify-center text-sky-300 mb-2">
-                      <TrophyIcon class="w-6 h-6" />
-                    </div>
-                    <div class="text-xs font-bold text-white truncate w-full">
-                      {ach.title}
-                    </div>
-                    <div class="text-xs text-gray-400 truncate w-full mt-0.5">
-                      {ach.game}
-                    </div>
-                    <div class="text-xs font-bold text-amber-300 mt-1">
-                      {ach.rarity} игроков
-                    </div>
+          <StoreSection title="Редчайшие достижения">
+            <div class="grid grid-cols-[repeat(2,minmax(0,1fr))] sm:grid-cols-[repeat(4,minmax(0,1fr))] gap-3.5 sm:gap-4">
+              {rareAchievements.map((ach) => (
+                <article class="_ach-card +spotlight-surface +scroll-card p-4 rounded-[5px] flex flex-col items-center text-center gap-2">
+                  <div class="_ach-icon w-12 h-12 rounded-[4px] flex items-center justify-center mb-1">
+                    <TrophyIcon class="w-5 h-5" />
                   </div>
-                ))
-              }
-            </div>
-          </div>
-
-          <!-- Недавняя активность -->
-          <div class="p-6 bg-(--app-color-bg-highlight) border border-white/5 shadow-xl">
-            <div class="flex items-center justify-between pb-3 border-b border-white/5 mb-4">
-              <h3 class="text-xs font-bold uppercase tracking-wider text-white">
-                Недавняя активность
-              </h3>
-              <span class="text-xs text-sky-400 font-bold">
-                38.4 ч. за 2 недели
-              </span>
-            </div>
-
-            <div class="flex flex-col gap-3">
-              {
-                recentGames.map((game, idx) => (
-                  <div class="flex items-center justify-between gap-4 p-3 bg-white/5 border border-white/5 hover:border-white/10 transition-all duration-200 hover:-translate-y-0.5">
-                    <div class="flex items-center gap-3.5 min-w-0">
-                      <img
-                        src={game.images.capsule || game.images.header}
-                        alt={game.name}
-                        class="w-24 h-12 object-cover border border-white/5 shrink-0"
-                      />
-                      <div class="min-w-0">
-                        <h4 class="text-sm font-bold text-white truncate">
-                          {game.name}
-                        </h4>
-                        <div class="text-xs text-gray-400 mt-0.5">
-                          {14 + idx * 6} ч. за последние 2 недели
-                        </div>
-                      </div>
-                    </div>
-
-                    <a
-                      href={`/product/${game.id}`}
-                      class="px-3.5 py-1.5 bg-white/5 hover:bg-(--app-color-secondary) text-xs font-bold text-gray-200 hover:text-white transition-all duration-200 hover:-translate-y-0.5 border border-white/5 hover:border-white/10"
-                    >
-                      В магазин
-                    </a>
+                  <div class="text-[13px] font-bold text-(--app-color-text-main) truncate w-full">
+                    {ach.title}
                   </div>
-                ))
-              }
+                  <div class="text-[12px] text-(--app-color-text-dim) truncate w-full">
+                    {ach.game}
+                  </div>
+                  <span class="_rarity-pill text-[11px] font-bold px-2 py-0.5 rounded-[3px] tabular-nums mt-auto">
+                    {ach.rarity} игроков
+                  </span>
+                </article>
+              ))}
             </div>
-          </div>
+          </StoreSection>
 
-          <!-- Стена комментариев с отправкой через HTMX -->
-          <div class="p-6 bg-(--app-color-bg-highlight) border border-white/5 shadow-xl">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-white pb-3 border-b border-white/5 mb-4">
-              Стена комментариев (<span x-text="commentsCount">3</span>)
-            </h3>
+          <!-- Недавняя активность — переиспользует ProductCardWide -->
+          <StoreSection title="Недавняя активность" href="/store/browse" moreText="Все игры">
+            <div class="flex flex-col gap-3.5">
+              {recentGames.map((game) => (
+                <ProductCardWide productId={game.id} />
+              ))}
+            </div>
+          </StoreSection>
 
-            <!-- Форма добавления комментария через HTMX -->
-            <form
-              id="comment-form"
-              class="mb-6 flex gap-3"
-              hx-post="/partials/profile/comment"
-              hx-target="#comments-list"
-              hx-swap="afterbegin"
-              @submit="commentsCount++; if(window.SteamStore) window.SteamStore.showToast('Комментарий отправлен через HTMX!', 'success'); $el.reset()"
-            >
-              <input
-                id="comment-input"
-                name="comment"
-                type="text"
-                required
-                placeholder="Оставить комментарий в профиле через HTMX..."
-                class="flex-1 bg-white/5 border border-white/5 px-4 py-2.5 text-xs text-white placeholder-gray-400 focus:outline-none focus:border-sky-400/40 transition-colors"
-              />
-              <button
-                type="submit"
-                class="px-5 py-2.5 bg-(--app-color-secondary) hover:bg-(--app-color-secondary-hover) text-white font-bold text-xs transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 border border-white/10 cursor-pointer shadow"
+          <!-- Стена комментариев -->
+          <StoreSection title="Стена комментариев">
+            <div class="+glass-panel p-4 sm:p-6 flex flex-col gap-5">
+              <div class="flex items-center justify-between gap-2 text-[12px] text-(--app-color-text-dim)">
+                <span>Оставьте запись на стене игрока</span>
+                <span class="font-bold text-(--app-color-primary) tabular-nums">
+                  Комментариев: <span x-text="commentsCount">3</span>
+                </span>
+              </div>
+
+              <form
+                id="comment-form"
+                class="flex flex-col sm:flex-row gap-2.5 sm:gap-3"
+                hx-post="/partials/profile/comment"
+                hx-target="#comments-list"
+                hx-swap="afterbegin"
+                @submit="commentsCount++; if(window.SteamStore) window.SteamStore.showToast('Комментарий опубликован!', 'success'); $el.reset()"
               >
-                Отправить
-              </button>
-            </form>
-
-            <div id="comments-list" class="flex flex-col gap-3">
-              <div class="p-3.5 bg-white/5 border border-white/5 flex gap-3">
-                <img
-                  src="https://cdn.cloudflare.steamstatic.com/steam/apps/730/header.jpg"
-                  alt="Gordon_F"
-                  class="w-8 h-8 object-cover border border-white/10 shrink-0"
+                <input
+                  id="comment-input"
+                  name="comment"
+                  type="text"
+                  required
+                  placeholder="Написать комментарий в профиле..."
+                  class="_input flex-1 h-[40px] px-3.5 rounded-[3px] text-[13px] text-(--app-color-text-main) focus:outline-none"
+                  aria-label="Текст комментария"
                 />
-                <div>
-                  <div class="flex items-center gap-2">
-                    <span class="text-xs font-bold text-sky-400">Gordon_F</span>
-                    <span class="text-xs text-gray-500">2 ч. назад</span>
-                  </div>
-                  <p class="text-xs text-gray-300 mt-1">
-                    +rep отличный тиммейт в CS2 и Helldivers 2!
-                  </p>
-                </div>
-              </div>
+                <Button type="submit" variant="primary" size="medium" class="shrink-0">
+                  Отправить
+                </Button>
+              </form>
 
-              <div class="p-3.5 bg-white/5 border border-white/5 flex gap-3">
-                <img
-                  src="https://cdn.cloudflare.steamstatic.com/steam/apps/1086940/header.jpg"
-                  alt="Astarion"
-                  class="w-8 h-8 object-cover border border-white/10 shrink-0"
-                />
-                <div>
-                  <div class="flex items-center gap-2">
-                    <span class="text-xs font-bold text-sky-400">
-                      Astarion_BG3
-                    </span>
-                    <span class="text-xs text-gray-500">Вчера</span>
+              <div id="comments-list" class="flex flex-col gap-3">
+                {initialComments.map((item) => (
+                  <div class="_comment-card p-3.5 rounded-[4px] flex gap-3">
+                    <img
+                      src={item.avatar}
+                      alt={item.author}
+                      class="w-9 h-9 object-cover rounded-[3px] shrink-0 bg-black/60"
+                      loading="lazy"
+                    />
+                    <div class="min-w-0 flex-1">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-[13px] font-bold text-(--app-color-primary)">{item.author}</span>
+                        <span class="text-[11px] text-(--app-color-text-dim)">{item.time}</span>
+                      </div>
+                      <p class="text-[13px] text-(--app-color-text-secondary) mt-1 leading-relaxed">
+                        {item.text}
+                      </p>
+                    </div>
                   </div>
-                  <p class="text-xs text-gray-300 mt-1">
-                    Респект за прохождение Baldur's Gate 3 на доблести 👑
-                  </p>
-                </div>
-              </div>
-
-              <div class="p-3.5 bg-white/5 border border-white/5 flex gap-3">
-                <img
-                  src="https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/header.jpg"
-                  alt="Tarnished"
-                  class="w-8 h-8 object-cover border border-white/10 shrink-0"
-                />
-                <div>
-                  <div class="flex items-center gap-2">
-                    <span class="text-xs font-bold text-sky-400">
-                      EldenLord_42
-                    </span>
-                    <span class="text-xs text-gray-500">3 дня назад</span>
-                  </div>
-                  <p class="text-xs text-gray-300 mt-1">
-                    Крутой профиль и отличный подбор витрин!
-                  </p>
-                </div>
+                ))}
               </div>
             </div>
-          </div>
+          </StoreSection>
         </div>
 
-        <!-- Правая колонка: друзья и значки -->
-        <div class="flex flex-col gap-6">
-          <div class="p-5 bg-(--app-color-bg-highlight) border border-white/10 shadow-xl">
-            <div class="flex items-center justify-between pb-3 border-b border-white/10 mb-3">
-              <h3 class="text-xs font-bold uppercase tracking-wider text-white">
-                Друзья (184)
-              </h3>
-              <span class="text-xs text-emerald-400 font-semibold">
-                14 в сети
+        <!-- Правая боковая колонка: друзья и значки -->
+        <aside class="flex flex-col gap-6 lg:sticky lg:top-[84px] min-w-0">
+          <!-- Друзья -->
+          <section class="_side-panel +glass-panel +scroll-reveal p-5 flex flex-col gap-4">
+            <header class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="_accent-bar-sm" aria-hidden="true"></span>
+                <h2 class="_side-title text-[15px] font-bold uppercase tracking-wide text-(--app-color-text-main)">
+                  Друзья (184)
+                </h2>
+              </div>
+              <span class="_online-count inline-flex items-center gap-1.5 text-[11px] font-bold tabular-nums">
+                <UsersIcon class="w-3.5 h-3.5" />
+                <span>14 в сети</span>
               </span>
-            </div>
+            </header>
 
-            <div class="flex flex-col gap-2.5">
-              {
-                friends.map((friend) => (
-                  <div class="flex items-center gap-3 p-2 bg-white/[0.02] hover:bg-white/5 transition-colors border border-transparent hover:border-white/5">
-                    <div class="grid grid-cols-1 grid-rows-1 w-9 h-9 shrink-0">
-                      <img
-                        src={friend.avatar}
-                        alt={friend.name}
-                        class="col-start-1 row-start-1 w-full h-full object-cover border border-white/5"
-                      />
-                      {friend.online && (
-                        <span class="col-start-1 row-start-1 self-end justify-self-end w-2.5 h-2.5 bg-emerald-400"></span>
-                      )}
+            <div class="flex flex-col gap-2">
+              {friends.map((friend) => (
+                <div class="_friend-row p-2.5 rounded-[4px] flex items-center gap-3 transition-all">
+                  <div class="relative w-9 h-9 shrink-0 rounded-[3px] overflow-hidden bg-black/60">
+                    <img
+                      src={friend.avatar}
+                      alt={friend.name}
+                      class="w-full h-full object-cover"
+                      loading="lazy"
+                    />
+                    {friend.online && (
+                      <span class="_friend-dot" aria-hidden="true"></span>
+                    )}
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <div class="text-[13px] font-bold text-(--app-color-text-main) truncate">
+                      {friend.name}
                     </div>
-                    <div class="min-w-0">
-                      <div class="text-xs font-bold text-white truncate">
-                        {friend.name}
-                      </div>
-                      <div
-                        class="text-xs truncate"
-                        class:list={[
-                          friend.online ? "text-emerald-400" : "text-gray-500",
-                        ]}
-                      >
-                        {friend.status}
-                      </div>
+                    <div
+                      class:list={[
+                        "text-[11px] truncate",
+                        friend.online
+                          ? "text-(--app-color-accent-green)"
+                          : "text-(--app-color-text-dim)",
+                      ]}
+                    >
+                      {friend.status}
                     </div>
                   </div>
-                ))
-              }
+                </div>
+              ))}
             </div>
-          </div>
+          </section>
 
           <!-- Значки профиля -->
-          <div class="p-5 bg-(--app-color-bg-highlight) border border-white/10 shadow-xl">
-            <div class="flex items-center justify-between pb-3 border-b border-white/10 mb-3">
-              <h3 class="text-xs font-bold uppercase tracking-wider text-white">
-                Значки (48)
-              </h3>
-              <span class="text-xs text-sky-400 font-semibold">Все значки</span>
-            </div>
+          <section class="_side-panel +glass-panel +scroll-reveal p-5 flex flex-col gap-4">
+            <header class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="_accent-bar-sm" aria-hidden="true"></span>
+                <h2 class="_side-title text-[15px] font-bold uppercase tracking-wide text-(--app-color-text-main)">
+                  Значки (48)
+                </h2>
+              </div>
+              <ProductTag size="small">Коллекция</ProductTag>
+            </header>
 
-            <div class="grid grid-cols-4 gap-2 text-center text-xs">
-              {
-                ["🛡️", "⭐", "🚀", "🏆"].map((badge, idx) => (
-                  <div class="p-2.5 bg-white/5 border border-white/5 flex flex-col items-center">
-                    <span class="text-xl">{badge}</span>
-                    <span class="text-xs text-gray-400 mt-1">
-                      Значок {idx + 1}
-                    </span>
+            <div class="grid grid-cols-[repeat(2,minmax(0,1fr))] sm:grid-cols-[repeat(4,minmax(0,1fr))] lg:grid-cols-[repeat(2,minmax(0,1fr))] gap-2.5 text-center">
+              {[
+                { label: "Страж", rank: "Ур. 5" },
+                { label: "Исследователь", rank: "Ур. 4" },
+                { label: "Первопроходец", rank: "Ур. 3" },
+                { label: "Чемпион", rank: "Ур. 5" },
+              ].map((badge) => (
+                <div class="_badge-tile p-3 rounded-[4px] flex flex-col items-center gap-1">
+                  <div class="_ach-icon w-9 h-9 rounded-[4px] flex items-center justify-center">
+                    <TrophyIcon class="w-4 h-4" />
                   </div>
-                ))
-              }
+                  <span class="text-[12px] font-semibold text-(--app-color-text-main) truncate w-full mt-1">
+                    {badge.label}
+                  </span>
+                  <span class="text-[11px] text-(--app-color-text-dim)">{badge.rank}</span>
+                </div>
+              ))}
             </div>
-          </div>
-        </div>
+          </section>
+        </aside>
       </div>
     </Container>
 
     <!-- Нативный HTML5 диалог редактирования профиля -->
     <dialog
       x-ref="editModal"
-      class="bg-(--app-color-bg-surface-10) text-white border border-white/10 p-8 shadow-2xl max-w-lg w-full m-auto backdrop:bg-black/85 backdrop:backdrop-blur-sm"
+      @click.self="$refs.editModal.close()"
+      class="_modal bg-transparent p-0 m-auto max-w-lg w-[calc(100%-1.5rem)] overflow-visible border-0"
     >
-      <div class="flex items-center justify-between mb-5 border-b border-white/10 pb-3">
-        <h3 class="text-xl font-bold">Настройки профиля Steam</h3>
-        <button
-          type="button"
-          @click="$refs.editModal.close()"
-          class="text-gray-400 hover:text-white"
-        >
-          <CloseIcon class="w-4 h-4" />
-        </button>
-      </div>
-
-      <div class="flex flex-col gap-4 text-sm">
-        <div>
-          <label class="block text-xs font-bold text-gray-400 uppercase mb-1">Имя профиля</label>
-          <input
-            type="text"
-            value="GamerPro"
-            class="w-full bg-white/5 border border-white/15 px-3 py-2 text-white text-sm focus:outline-none focus:border-sky-400"
-          />
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-gray-400 uppercase mb-1">О себе</label>
-          <textarea
-            rows="3"
-            class="w-full bg-white/5 border border-white/15 px-3 py-2 text-white text-sm focus:outline-none focus:border-sky-400"
-          >Коллекционирую редкие достижения, играю в RPG и тактические шутеры.</textarea>
-        </div>
-
-        <div class="pt-2 flex justify-end gap-3">
-          <button
-            type="button"
+      <div class="_modal-shell +glass-panel p-5 sm:p-6 flex flex-col gap-5">
+        <header class="flex items-center justify-between gap-3 pb-3 _modal-header">
+          <h3 class="_side-title text-[18px] font-bold text-(--app-color-text-main)">
+            Настройки профиля Steam
+          </h3>
+          <Button
+            variant="tertiary"
+            size="small"
             @click="$refs.editModal.close()"
-            class="px-4 py-2 bg-white/10 hover:bg-white/15 text-white font-semibold text-xs border border-white/10 cursor-pointer"
+            aria-label="Закрыть настройки профиля"
+            class="px-2"
           >
-            Отмена
-          </button>
-          <button
-            type="button"
-            @click="$refs.editModal.close(); if(window.SteamStore) window.SteamStore.showToast('Изменения профиля сохранены', 'success')"
-            class="px-5 py-2 bg-sky-500 hover:bg-sky-400 text-black font-bold text-xs uppercase tracking-wider cursor-pointer"
-          >
-            Сохранить
-          </button>
+            <CloseIcon class="w-4 h-4" />
+          </Button>
+        </header>
+
+        <div class="flex flex-col gap-4 text-[13px]">
+          <div class="flex flex-col gap-1.5">
+            <label for="profile-name-input" class="text-[11px] font-bold text-(--app-color-text-dim) uppercase tracking-wider">
+              Имя профиля
+            </label>
+            <input
+              id="profile-name-input"
+              type="text"
+              value="Игрок"
+              class="_input w-full h-[40px] px-3.5 rounded-[3px] text-(--app-color-text-main) focus:outline-none"
+            />
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="profile-bio-input" class="text-[11px] font-bold text-(--app-color-text-dim) uppercase tracking-wider">
+              О себе
+            </label>
+            <textarea
+              id="profile-bio-input"
+              rows="3"
+              class="_input w-full p-3.5 rounded-[3px] text-(--app-color-text-main) focus:outline-none resize-none"
+            >Коллекционирую редкие достижения, играю в RPG и тактические шутеры.</textarea>
+          </div>
+
+          <div class="pt-2 flex flex-wrap justify-end gap-2.5">
+            <Button
+              variant="secondary"
+              size="medium"
+              @click="$refs.editModal.close()"
+            >
+              Отмена
+            </Button>
+            <Button
+              variant="success"
+              size="medium"
+              @click="$refs.editModal.close(); if(window.SteamStore) window.SteamStore.showToast('Изменения профиля сохранены', 'success')"
+            >
+              Сохранить
+            </Button>
+          </div>
         </div>
       </div>
     </dialog>
   </div>
 </AppLayout>
+
+<style>
+  .profile-page {
+    & ._page-backdrop {
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 560px;
+      background-image: url("/images/games/1091500/header.webp");
+      background-position: center top;
+      background-size: cover;
+      opacity: 0.2;
+      filter: blur(22px) saturate(1.3);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    & ._page-fade {
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 580px;
+      background: linear-gradient(
+        180deg,
+        rgba(11, 16, 23, 0.35) 0%,
+        rgba(11, 16, 23, 0.85) 60%,
+        var(--app-color-bg-main, #0b1017) 100%
+      );
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    & ._hero::before {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      top: 0;
+      height: 2px;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(102, 192, 244, 0.55) 35%,
+        rgba(193, 177, 95, 0.75) 55%,
+        rgba(102, 192, 244, 0.45) 75%,
+        transparent 100%
+      );
+      pointer-events: none;
+    }
+
+    & ._avatar-frame {
+      box-shadow: var(--app-edge-specular-hover), var(--app-shadow-lg);
+    }
+
+    & ._online-badge {
+      position: absolute;
+      right: 6px;
+      bottom: 6px;
+      width: 12px;
+      height: 12px;
+      border-radius: 9999px;
+      background: var(--app-color-accent-green);
+      box-shadow: 0 0 0 2px #0b1017, 0 0 10px rgba(161, 205, 68, 0.85);
+    }
+
+    & ._heading,
+    & ._card-title,
+    & ._side-title {
+      font-family: var(--app-font-display);
+      letter-spacing: -0.02em;
+    }
+
+    & ._live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      background: var(--app-color-accent-green);
+      box-shadow: 0 0 10px rgba(161, 205, 68, 0.85);
+    }
+
+    & ._level-card {
+      background: rgba(14, 20, 30, 0.75);
+      box-shadow: var(--app-edge-gold);
+    }
+
+    & ._level-ring {
+      background: rgba(193, 177, 95, 0.14);
+      color: var(--app-color-accent-yellow);
+      box-shadow: inset 0 0 0 2px rgba(193, 177, 95, 0.55), var(--app-shadow-glow-gold);
+    }
+
+    & ._game-title-link {
+      text-decoration: none;
+
+      &:hover ._card-title {
+        color: var(--app-color-primary);
+      }
+    }
+
+    & ._fav-poster {
+      box-shadow: var(--app-edge-specular), var(--app-shadow-md);
+    }
+
+    & ._fav-img {
+      transition: transform 620ms var(--app-ease-luxury);
+    }
+
+    & ._fav-poster:hover ._fav-img {
+      transform: scale(1.05);
+    }
+
+    & ._stat-tile,
+    & ._comment-card,
+    & ._friend-row,
+    & ._badge-tile {
+      background: rgba(14, 20, 30, 0.72);
+      box-shadow: var(--app-edge-specular);
+    }
+
+    & ._ach-card {
+      background: var(--app-surface-card);
+      box-shadow: var(--app-edge-specular), var(--app-shadow-md);
+      transition:
+        transform var(--app-duration-normal) var(--app-ease-luxury),
+        box-shadow var(--app-duration-normal) ease;
+
+      &:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--app-edge-specular-hover), var(--app-shadow-lg), var(--app-shadow-glow);
+      }
+    }
+
+    & ._ach-icon {
+      background: rgba(102, 192, 244, 0.12);
+      color: var(--app-color-primary);
+      box-shadow: inset 0 0 0 1px rgba(102, 192, 244, 0.24);
+    }
+
+    & ._rarity-pill {
+      background: rgba(193, 177, 95, 0.14);
+      color: var(--app-color-accent-yellow);
+      box-shadow: inset 0 0 0 1px rgba(193, 177, 95, 0.25);
+    }
+
+    & ._accent-bar-sm {
+      width: 3px;
+      height: 16px;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, #66c0f4 0%, #4b619b 100%);
+      box-shadow: 0 0 10px rgba(102, 192, 244, 0.6);
+    }
+
+    & ._online-count {
+      color: var(--app-color-accent-green);
+    }
+
+    & ._friend-row:hover {
+      background: rgba(24, 34, 50, 0.88);
+      box-shadow: var(--app-edge-specular-hover);
+    }
+
+    & ._friend-dot {
+      position: absolute;
+      right: 2px;
+      bottom: 2px;
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      background: var(--app-color-accent-green);
+      box-shadow: 0 0 0 1.5px #0b1017;
+    }
+
+    & ._input {
+      border: none;
+      background: rgba(9, 14, 21, 0.68);
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(102, 192, 244, 0.14);
+      transition: box-shadow var(--app-duration-fast) ease, background var(--app-duration-fast) ease;
+
+      &::placeholder {
+        color: var(--app-color-text-dim);
+      }
+
+      &:focus {
+        background: rgba(9, 14, 21, 0.9);
+        box-shadow: inset 0 0 0 1px rgba(102, 192, 244, 0.55), var(--app-shadow-glow);
+      }
+    }
+
+    & ._modal::backdrop {
+      background: rgba(5, 8, 13, 0.82);
+      backdrop-filter: blur(10px);
+    }
+
+    & ._modal-shell {
+      background: rgba(14, 20, 30, 0.96);
+    }
+
+    & ._modal-header {
+      border-bottom: 1px solid rgba(128, 176, 224, 0.1);
+    }
+  }
+</style>

@@ -1,0 +1,295 @@
+---
+// Подробное описание, галерея скриншотов, особенности и языки (Product Details)
+import Button from "@/components/ui/Button.astro";
+import ExpandIcon from "@icons/expand.svg";
+import CheckIcon from "@icons/check.svg";
+import UsersIcon from "@icons/users.svg";
+import TrophyIcon from "@icons/trophy.svg";
+import DownloadIcon from "@icons/download.svg";
+import SteamLogo from "@icons/steam-logo.svg";
+import type { GameItem } from "@/lib/games";
+
+export interface Props {
+  id?: string;
+  product: GameItem;
+  class?: string;
+  style?: string;
+}
+
+const { id, product, class: className, style } = Astro.props;
+
+const featureLabels: Array<{ key: string; label: string }> = [
+  { key: "singlePlayer", label: "Одиночная игра" },
+  { key: "multiplayer", label: "Сетевой мультиплеер" },
+  { key: "coop", label: "Кооперативный режим" },
+  { key: "pvp", label: "Соревновательный PvP" },
+  { key: "crossPlatform", label: "Кроссплатформенность" },
+];
+
+const activeFeatures = featureLabels.filter(
+  (f) => product.features && product.features[f.key],
+);
+
+const localizeLang = (name: string) => {
+  if (name.toLowerCase() === "english") return "Английский";
+  return name;
+};
+
+const screenshots = product.screenshots.filter(Boolean);
+---
+
+<section
+  {...(id && { id })}
+  class:list={[
+    "app-product-details grid grid-cols-1 lg:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)] gap-7 items-start",
+    className,
+  ]}
+  {...(style && { style })}
+  data-cmp="ProductDetails"
+>
+  <!-- Левая колонка: описание и галерея -->
+  <div class="_main-col flex flex-col gap-5 sm:gap-7 min-w-0">
+    <!-- Об игре -->
+    <article class="_panel +glass-panel +scroll-reveal p-4 sm:p-6 md:p-7 flex flex-col gap-4 sm:gap-5">
+      <header class="flex items-center gap-3">
+        <span class="_accent-bar" aria-hidden="true"></span>
+        <h2 class="_section-title text-[17px] sm:text-[19px] font-bold text-(--app-color-text-main) uppercase tracking-wide">
+          Об этой игре
+        </h2>
+      </header>
+
+      <div class="_callout +gradient-band p-3.5 sm:p-4 rounded-[4px] text-[14px] sm:text-[15px] text-(--app-color-text-main) leading-relaxed font-medium">
+        {product.description.short}
+      </div>
+
+      <p class="text-[13px] sm:text-[14px] text-(--app-color-text-secondary) leading-relaxed whitespace-pre-line">
+        {product.description.full}
+      </p>
+    </article>
+
+    <!-- Галерея скриншотов -->
+    <article class="_panel +glass-panel +scroll-reveal p-4 sm:p-6 md:p-7 flex flex-col gap-4 sm:gap-5">
+      <header class="flex items-center justify-between gap-2.5 sm:gap-3 flex-wrap">
+        <div class="flex items-center gap-3">
+          <span class="_accent-bar" aria-hidden="true"></span>
+          <h2 class="_section-title text-[17px] sm:text-[19px] font-bold text-(--app-color-text-main) uppercase tracking-wide">
+            Галерея скриншотов
+          </h2>
+        </div>
+        <span class="text-[12px] text-(--app-color-text-dim)">
+          Нажмите на кадр для просмотра
+        </span>
+      </header>
+
+      <div class="grid grid-cols-1 sm:grid-cols-[repeat(2,minmax(0,1fr))] gap-3.5 sm:gap-4">
+        {screenshots.map((shot, idx) => (
+          <button
+            type="button"
+            class="_gallery-card +scroll-card +spotlight-surface aspect-[16/9] rounded-[4px] overflow-hidden relative group cursor-pointer bg-black/60"
+            @click={`openLightbox(${idx + 1})`}
+            aria-label={`Открыть скриншот ${idx + 1} на весь экран`}
+          >
+            <img
+              src={shot}
+              alt={`Скриншот ${idx + 1} — ${product.name}`}
+              class="_gallery-img +scroll-img-parallax w-full h-full object-cover"
+              loading="lazy"
+            />
+            <span class="_gallery-overlay flex items-center justify-center" aria-hidden="true">
+              <span class="_overlay-pill inline-flex items-center gap-2 px-3.5 py-2 rounded-[3px] text-[12px] font-semibold text-white">
+                <ExpandIcon class="w-4 h-4" />
+                <span>Увеличить</span>
+              </span>
+            </span>
+          </button>
+        ))}
+      </div>
+    </article>
+  </div>
+
+  <!-- Правая колонка: особенности, языки и ссылка на Steam -->
+  <aside class="_side-col flex flex-col gap-5 sm:gap-6 lg:sticky lg:top-[136px] min-w-0">
+    <!-- Особенности -->
+    <div class="_panel +glass-panel +scroll-reveal p-4 sm:p-6 flex flex-col gap-4">
+      <header class="flex items-center gap-2.5">
+        <span class="_accent-bar" aria-hidden="true"></span>
+        <h3 class="_section-title text-[15px] sm:text-[16px] font-bold text-(--app-color-text-main) uppercase tracking-wide">
+          Особенности игры
+        </h3>
+      </header>
+
+      <ul class="_features-list flex flex-col gap-2">
+        {activeFeatures.map((feat) => (
+          <li class="_feature-item flex items-center gap-3 px-3.5 py-2.5 rounded-[3px] text-[13px] text-(--app-color-text-main)">
+            <span class="_feat-icon shrink-0"><UsersIcon class="w-4 h-4" /></span>
+            <span>{feat.label}</span>
+          </li>
+        ))}
+        <li class="_feature-item flex items-center gap-3 px-3.5 py-2.5 rounded-[3px] text-[13px] text-(--app-color-text-main)">
+          <span class="_feat-icon shrink-0"><TrophyIcon class="w-4 h-4" /></span>
+          <span>Достижения Steam</span>
+        </li>
+        <li class="_feature-item flex items-center gap-3 px-3.5 py-2.5 rounded-[3px] text-[13px] text-(--app-color-text-main)">
+          <span class="_feat-icon shrink-0"><DownloadIcon class="w-4 h-4" /></span>
+          <span>Облачные сохранения Steam Cloud</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Поддержка языков -->
+    <div class="_panel +glass-panel +scroll-reveal p-4 sm:p-6 flex flex-col gap-4">
+      <header class="flex items-center gap-2.5">
+        <span class="_accent-bar" aria-hidden="true"></span>
+        <h3 class="_section-title text-[15px] sm:text-[16px] font-bold text-(--app-color-text-main) uppercase tracking-wide">
+          Поддержка языков
+        </h3>
+      </header>
+
+      <div class="_lang-scroll overflow-x-auto">
+        <div class="_lang-table min-w-[280px] text-[12px]">
+          <div class="_lang-head grid grid-cols-[minmax(0,1.2fr)_repeat(3,minmax(0,1fr))] gap-2 pb-2 text-(--app-color-text-dim) font-semibold">
+            <span>Язык</span>
+            <span class="text-center">Интерфейс</span>
+            <span class="text-center">Озвучка</span>
+            <span class="text-center">Субтитры</span>
+          </div>
+
+          {(product.languages?.length
+            ? product.languages
+            : [
+                { code: "ru", name: "Русский", interface: true, audio: true, subtitles: true },
+                { code: "en", name: "Английский", interface: true, audio: true, subtitles: true },
+              ]
+          ).map((lang) => (
+            <div class="_lang-row grid grid-cols-[minmax(0,1.2fr)_repeat(3,minmax(0,1fr))] gap-2 py-2.5 items-center">
+              <span class="text-(--app-color-text-main) font-medium truncate">
+                {localizeLang(lang.name)}
+              </span>
+              <span class="flex justify-center">
+                {lang.interface ? (
+                  <CheckIcon class="w-4 h-4 text-(--app-color-primary)" aria-label="Поддерживается" />
+                ) : (
+                  <span class="text-(--app-color-text-dim)">—</span>
+                )}
+              </span>
+              <span class="flex justify-center">
+                {lang.audio ? (
+                  <CheckIcon class="w-4 h-4 text-(--app-color-accent-green)" aria-label="Поддерживается" />
+                ) : (
+                  <span class="text-(--app-color-text-dim)">—</span>
+                )}
+              </span>
+              <span class="flex justify-center">
+                {lang.subtitles ? (
+                  <CheckIcon class="w-4 h-4 text-(--app-color-primary)" aria-label="Поддерживается" />
+                ) : (
+                  <span class="text-(--app-color-text-dim)">—</span>
+                )}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <!-- Ссылка на официальный Steam -->
+    <Button
+      href={product.steam.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      variant="tertiary"
+      size="large"
+      class="w-full py-3.5"
+      aria-label={`Открыть страницу ${product.name} в официальном Steam`}
+    >
+      <SteamLogo class="h-4 w-auto" />
+      <span>Страница в Steam</span>
+    </Button>
+  </aside>
+</section>
+
+<style>
+  .app-product-details {
+    & ._section-title {
+      font-family: var(--app-font-display);
+    }
+
+    & ._accent-bar {
+      width: 3px;
+      height: 18px;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, #66c0f4 0%, #4b619b 100%);
+      box-shadow: 0 0 10px rgba(102, 192, 244, 0.6);
+    }
+
+    & ._callout {
+      box-shadow: inset 3px 0 0 var(--app-color-primary), var(--app-edge-specular);
+    }
+
+    & ._gallery-card {
+      border: none;
+      padding: 0;
+      box-shadow: var(--app-edge-specular), var(--app-shadow-md);
+      transition: transform var(--app-duration-normal) var(--app-ease-luxury), box-shadow var(--app-duration-normal) ease;
+
+      &:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--app-edge-specular-hover), var(--app-shadow-lg), var(--app-shadow-glow);
+
+        & ._gallery-img {
+          transform: scale(1.06);
+        }
+
+        & ._gallery-overlay {
+          opacity: 1;
+        }
+      }
+    }
+
+    & ._gallery-img {
+      transition: transform 620ms var(--app-ease-luxury);
+    }
+
+    & ._gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(8, 12, 18, 0.52);
+      opacity: 0;
+      transition: opacity var(--app-duration-fast) ease;
+    }
+
+    & ._overlay-pill {
+      background: rgba(14, 20, 29, 0.85);
+      backdrop-filter: blur(10px);
+      box-shadow: var(--app-edge-specular-hover);
+    }
+
+    & ._feature-item {
+      background: rgba(14, 20, 30, 0.72);
+      box-shadow: var(--app-edge-specular);
+      transition: background var(--app-duration-fast) ease, transform var(--app-duration-fast) var(--app-ease-out);
+
+      &:hover {
+        background: rgba(26, 36, 52, 0.88);
+        transform: translateX(3px);
+      }
+    }
+
+    & ._feat-icon {
+      color: var(--app-color-primary);
+      display: inline-flex;
+    }
+
+    & ._lang-head {
+      border-bottom: 1px solid rgba(128, 176, 224, 0.12);
+    }
+
+    & ._lang-row {
+      border-bottom: 1px solid rgba(128, 176, 224, 0.06);
+
+      &:last-child {
+        border-bottom: none;
+      }
+    }
+  }
+</style>

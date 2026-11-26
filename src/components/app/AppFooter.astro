@@ -5,12 +5,17 @@ import ValveLogo from "@icons/valve-logo.svg";
 import SteamLogoBig from "@icons/steam-logo-big.svg";
 ---
 
-<footer class="app-footer py-12 bg-(--app-color-bg-footer) text-sm border-t border-white/5">
-  <Container>
-    <section class="flex flex-wrap gap-5">
-      <ValveLogo />
-      <SteamLogoBig />
-      <p class="w-full mt-4 text-(--app-color-text-secondary) text-sm leading-relaxed">
+<footer
+  class="app-footer relative py-10 md:py-14 text-sm overflow-hidden"
+  data-cmp="AppFooter"
+>
+  <Container class="+scroll-reveal">
+    <section class="flex flex-wrap gap-4 sm:gap-5 items-center">
+      <div class="_logos flex flex-wrap items-center gap-5 sm:gap-6 opacity-85">
+        <ValveLogo />
+        <SteamLogoBig />
+      </div>
+      <p class="w-full mt-2 sm:mt-3 text-(--app-color-text-secondary) text-[13px] leading-relaxed">
         © 2026 Valve Corporation. Все права защищены. Все товарные знаки
         являются собственностью соответствующих владельцев в США и других
         странах. НДС включён во все цены, где это применимо.
@@ -18,13 +23,13 @@ import SteamLogoBig from "@icons/steam-logo-big.svg";
     </section>
 
     <section>
-      <nav class="flex gap-x-14">
-        <div class="_nav-group flex flex-col gap-2.5 text-sm">
+      <nav class="flex flex-wrap gap-x-10 sm:gap-x-14 gap-y-6" aria-label="Навигация подвала">
+        <div class="_nav-group flex flex-col gap-2.5 text-[13px]">
           <a
             href="https://www.valvesoftware.com/ru/about"
             target="_blank"
             rel="noopener noreferrer"
-            class="text-(--app-color-text-secondary) hover:text-white transition-colors"
+            class="_footer-link"
           >
             О Valve
           </a>
@@ -32,7 +37,7 @@ import SteamLogoBig from "@icons/steam-logo-big.svg";
             href="https://www.valvesoftware.com/ru/"
             target="_blank"
             rel="noopener noreferrer"
-            class="text-(--app-color-text-secondary) hover:text-white transition-colors"
+            class="_footer-link"
           >
             Вакансии
           </a>
@@ -40,7 +45,7 @@ import SteamLogoBig from "@icons/steam-logo-big.svg";
             href="https://partner.steamgames.com/"
             target="_blank"
             rel="noopener noreferrer"
-            class="text-(--app-color-text-secondary) hover:text-white transition-colors"
+            class="_footer-link"
           >
             Steamworks
           </a>
@@ -48,23 +53,20 @@ import SteamLogoBig from "@icons/steam-logo-big.svg";
             href="https://partner.steamgames.com/steamdirect"
             target="_blank"
             rel="noopener noreferrer"
-            class="text-(--app-color-text-secondary) hover:text-white transition-colors"
+            class="_footer-link"
           >
             Дистрибьюция Steam
           </a>
-          <a
-            href="/community"
-            class="text-(--app-color-text-secondary) hover:text-white transition-colors"
-          >
+          <a href="/community" class="_footer-link">
             Служба поддержки
           </a>
         </div>
-        <div class="_nav-group flex flex-col gap-2.5 text-sm">
+        <div class="_nav-group flex flex-col gap-2.5 text-[13px]">
           <a
             href="https://store.steampowered.com/privacy_agreement/"
             target="_blank"
             rel="noopener noreferrer"
-            class="text-(--app-color-text-secondary) hover:text-white transition-colors"
+            class="_footer-link"
           >
             Политика конфиденциальности
           </a>
@@ -72,7 +74,7 @@ import SteamLogoBig from "@icons/steam-logo-big.svg";
             href="https://store.steampowered.com/legal"
             target="_blank"
             rel="noopener noreferrer"
-            class="text-(--app-color-text-secondary) hover:text-white transition-colors"
+            class="_footer-link"
           >
             Правовая информация
           </a>
@@ -80,7 +82,7 @@ import SteamLogoBig from "@icons/steam-logo-big.svg";
             href="https://store.steampowered.com/subscriber_agreement/"
             target="_blank"
             rel="noopener noreferrer"
-            class="text-(--app-color-text-secondary) hover:text-white transition-colors"
+            class="_footer-link"
           >
             Соглашение подписчика Steam
           </a>
@@ -88,27 +90,24 @@ import SteamLogoBig from "@icons/steam-logo-big.svg";
             href="https://store.steampowered.com/steam_refunds/"
             target="_blank"
             rel="noopener noreferrer"
-            class="text-(--app-color-text-secondary) hover:text-white transition-colors"
+            class="_footer-link"
           >
             Возврат средств
           </a>
-          <a
-            href="/store/browse"
-            class="text-(--app-color-text-secondary) hover:text-white transition-colors"
-          >
+          <a href="/store/browse" class="_footer-link">
             Каталог игр
           </a>
         </div>
       </nav>
     </section>
 
-    <section class="justify-self-end">
-      <div class="_links flex gap-4 text-sm">
+    <section class="_social-col">
+      <div class="_links flex flex-wrap gap-3 text-[13px]">
         <a
           href="https://vk.com"
           target="_blank"
           rel="noopener noreferrer"
-          class="text-(--app-color-text-secondary) hover:text-sky-400 transition-colors"
+          class="_social-pill"
         >
           ВКонтакте
         </a>
@@ -116,7 +115,7 @@ import SteamLogoBig from "@icons/steam-logo-big.svg";
           href="https://x.com"
           target="_blank"
           rel="noopener noreferrer"
-          class="text-(--app-color-text-secondary) hover:text-sky-400 transition-colors"
+          class="_social-pill"
         >
           X (Twitter)
         </a>
@@ -127,17 +126,90 @@ import SteamLogoBig from "@icons/steam-logo-big.svg";
 
 <style>
   .app-footer {
-    .container {
+    background: linear-gradient(180deg, rgba(11, 16, 24, 0.85) 0%, #070a0f 100%);
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      top: 0;
+      height: 1px;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(75, 97, 155, 0.35) 25%,
+        rgba(102, 192, 244, 0.55) 50%,
+        rgba(75, 97, 155, 0.35) 75%,
+        transparent 100%
+      );
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: -80px;
+      width: 680px;
+      height: 160px;
+      transform: translateX(-50%);
+      background: radial-gradient(ellipse at center, rgba(102, 192, 244, 0.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    & [data-cmp="Container"] {
       display: grid;
       grid-template-columns: minmax(0, 440px) minmax(0, 1fr) auto;
-      gap: calc(var(--spacing) * 16);
+      gap: 48px;
+      position: relative;
+      z-index: 2;
+    }
+
+    & ._footer-link {
+      color: var(--app-color-text-secondary);
+      text-decoration: none;
+      width: fit-content;
+      position: relative;
+      transition: color var(--app-duration-fast) ease, transform var(--app-duration-fast) var(--app-ease-out);
+
+      &:hover {
+        color: var(--app-color-text-main);
+        transform: translateX(3px);
+      }
+    }
+
+    & ._social-pill {
+      padding: 7px 14px;
+      border-radius: var(--app-radius-base);
+      background: rgba(24, 32, 44, 0.72);
+      color: var(--app-color-text-secondary);
+      box-shadow: var(--app-edge-specular);
+      text-decoration: none;
+      transition:
+        color var(--app-duration-fast) ease,
+        background var(--app-duration-fast) ease,
+        box-shadow var(--app-duration-normal) ease,
+        transform var(--app-duration-fast) var(--app-ease-out);
+
+      &:hover {
+        color: var(--app-color-primary);
+        background: rgba(34, 46, 66, 0.9);
+        box-shadow: var(--app-edge-specular-hover), var(--app-shadow-glow);
+        transform: translateY(-2px);
+      }
+    }
+    & ._social-col {
+      justify-self: end;
     }
   }
 
   @media (max-width: 900px) {
-    .app-footer .container {
-      grid-template-columns: 1fr;
-      gap: 32px;
+    .app-footer [data-cmp="Container"] {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 28px;
+    }
+
+    .app-footer ._social-col {
+      justify-self: start;
     }
   }
 </style>

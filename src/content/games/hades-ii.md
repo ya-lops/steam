@@ -11,16 +11,16 @@
     { "base": 29.99, "current": 29.99, "currency": "USD", "discount": null },
   "images":
     {
-      "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/2050650/header.jpg",
-      "capsule": "https://cdn.cloudflare.steamstatic.com/steam/apps/2050650/capsule_616x353.jpg",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/2050650/page_bg_generated_v6b.jpg",
+      "header": "/images/games/2050650/header.webp",
+      "capsule": "/images/games/2050650/capsule.webp",
+      "background": "/images/games/2050650/background.webp",
     },
   "screenshots":
     [
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/2050650/ss_59d1b19964cc532213df92c8287b75a0bffeb33c.1920x1080.jpg?t=1772502922",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/2050650/ss_ab807f8ad9e968a620777caf483cb6020367b9ee.1920x1080.jpg?t=1772502922",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/2050650/ss_0442f7fb4327d79802c2db8ea8d23d228a28d896.1920x1080.jpg?t=1772502922",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/2050650/ss_69810f4cd155912fdfdd21da70181df7d454c874.1920x1080.jpg?t=1772502922",
+      "/images/games/2050650/ss_1.webp",
+      "/images/games/2050650/ss_2.webp",
+      "/images/games/2050650/ss_3.webp",
+      "/images/games/2050650/ss_4.webp",
     ],
   "genres": ["Экшен", "Ролевая", "Рогалик"],
   "description":

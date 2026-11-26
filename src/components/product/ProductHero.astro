@@ -1,0 +1,654 @@
+---
+// Главная витрина страницы игры (Product Hero) в единой эстетике с главной витриной магазина
+import Container from "@/components/ui/Container.astro";
+import ProductTag from "@/components/ui/ProductTag.astro";
+import Price from "@/components/ui/Price.astro";
+import Button from "@/components/ui/Button.astro";
+import WinOsLogo from "@icons/win-os-icon.svg";
+import HeartWishIcon from "@icons/heart.svg";
+import CartIcon from "@icons/cart.svg";
+import DownloadIcon from "@icons/download.svg";
+import ExpandIcon from "@icons/expand.svg";
+import ArrowLeftIcon from "@icons/arrow-left.svg";
+import ArrowRightIcon from "@icons/arrow-right.svg";
+import type { GameItem } from "@/lib/games";
+
+export interface Props {
+  id?: string;
+  product: GameItem;
+  class?: string;
+  style?: string;
+}
+
+const { id, product, class: className, style } = Astro.props;
+
+const USD_TO_RUB = 80;
+const formatPrice = (priceInUSD: number) => {
+  if (priceInUSD === 0) return "Бесплатно";
+  return (priceInUSD * USD_TO_RUB).toFixed(0) + " ₽";
+};
+
+const hasDiscount = Boolean(product.price.discount && product.price.discount > 0);
+const oldPrice = hasDiscount ? formatPrice(product.price.base) : null;
+const newPrice = formatPrice(product.price.current);
+const discountPercent = hasDiscount ? product.price.discount : null;
+const isFree = product.price.current === 0;
+
+const mediaGallery = [
+  product.images.header,
+  ...product.screenshots.filter(Boolean).slice(0, 4),
+];
+
+const formatDate = (dateString: string) =>
+  new Date(dateString).toLocaleDateString("ru-RU", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
+
+const totalReviews =
+  (product.ratings.totalPositive || 0) + (product.ratings.totalNegative || 0);
+const ratingLabel =
+  product.ratings.score >= 90
+    ? "Крайне положительные"
+    : product.ratings.score >= 80
+      ? "Очень положительные"
+      : product.ratings.score >= 70
+        ? "В основном положительные"
+        : "Смешанные";
+
+const heroBackdrop = product.images.background || product.images.header;
+const combinedStyle = [`--_product-bg: url('${heroBackdrop}')`, style]
+  .filter(Boolean)
+  .join("; ");
+---
+
+<section
+  {...(id && { id })}
+  class:list={["app-product-hero relative overflow-x-clip pt-6 pb-10", className]}
+  data-parallax-wrapper
+  style={combinedStyle}
+  data-cmp="ProductHero"
+>
+  <!-- Многослойный параллакс-фон игры -->
+  <div
+    class="_hero-art"
+    data-parallax-layer
+    data-parallax-depth="70"
+    aria-hidden="true"
+  >
+  </div>
+  <div
+    class="_hero-glow"
+    data-parallax-layer
+    data-parallax-depth="110"
+    aria-hidden="true"
+  >
+  </div>
+  <div class="_hero-fade" aria-hidden="true"></div>
+
+  <Container class="relative z-10 flex flex-col gap-6 animate-fade-in-up">
+    <!-- Хлебные крошки и бейджи -->
+    <div class="_topbar flex flex-wrap items-center justify-between gap-3 sm:gap-4">
+      <nav class="_breadcrumbs flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] sm:text-[13px] text-(--app-color-text-dim)" aria-label="Навигация по разделам">
+        <a href="/store" class="_crumb-link">Магазин</a>
+        <span aria-hidden="true">›</span>
+        <a href="/store/browse" class="_crumb-link">Каталог</a>
+        <span aria-hidden="true">›</span>
+        <a
+          href={`/store/browse?genre=${encodeURIComponent(product.genres[0] || "Экшен")}`}
+          class="_crumb-link"
+        >
+          {product.genres[0] || "Игры"}
+        </a>
+        <span aria-hidden="true">›</span>
+        <span class="text-(--app-color-text-main) font-semibold truncate max-w-[200px] sm:max-w-none">
+          {product.name}
+        </span>
+      </nav>
+
+      <div class="_badges flex flex-wrap items-center gap-2">
+        {product.steam.requiredAge > 0 && (
+          <span class="_meta-pill text-[11px] font-bold px-2.5 py-1 rounded-[3px] tabular-nums">
+            {product.steam.requiredAge}+
+          </span>
+        )}
+        <span class="_meta-pill as-live inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-[3px] tabular-nums">
+          <span class="_live-dot" aria-hidden="true"></span>
+          <span>{product.popularity.currentPlayers.toLocaleString("ru-RU")} в игре</span>
+        </span>
+      </div>
+    </div>
+
+    <!-- Главная стеклянная витрина с динамическим ореолом -->
+    <div class="_stage-wrap relative">
+      <div
+        class="_ambient-halo"
+        :style="`--_halo-img: url('${media[activeIdx]}')`"
+        style={`--_halo-img: url('${mediaGallery[0]}')`}
+        aria-hidden="true"
+      >
+      </div>
+
+      <div class="_showcase +glass-panel p-3 sm:p-4 md:p-5 relative z-10 grid grid-cols-1 lg:grid-cols-[minmax(0,1.52fr)_minmax(0,1fr)] gap-4 sm:gap-6 items-stretch">
+        <!-- Левая колонка: интерактивный медиаплеер + лента миниатюр -->
+        <div class="_media-col flex flex-col gap-2.5 sm:gap-3 min-w-0">
+          <div class="_main-stage relative overflow-hidden rounded-[4px] bg-black/70 aspect-[16/9] group">
+            <img
+              :src="media[activeIdx]"
+              src={mediaGallery[0]}
+              alt={product.name}
+              class="_main-img w-full h-full object-cover"
+              fetchpriority="high"
+            />
+            <div class="_stage-vignette" aria-hidden="true"></div>
+
+            {hasDiscount && (
+              <span class="_stage-discount">-{discountPercent}%</span>
+            )}
+
+            <!-- Стрелки переключения кадров -->
+            <button
+              type="button"
+              class="_stage-nav _nav-prev"
+              @click="prevMedia()"
+              aria-label="Предыдущий скриншот"
+            >
+              <ArrowLeftIcon class="w-5 h-5" />
+            </button>
+            <button
+              type="button"
+              class="_stage-nav _nav-next"
+              @click="nextMedia()"
+              aria-label="Следующий скриншот"
+            >
+              <ArrowRightIcon class="w-5 h-5" />
+            </button>
+
+            <!-- Кнопка полноэкранного просмотра -->
+            <button
+              type="button"
+              class="_expand-btn"
+              @click="openLightbox(activeIdx)"
+              aria-label="Открыть скриншот на весь экран"
+              data-tooltip="На весь экран"
+            >
+              <ExpandIcon class="w-4 h-4" />
+            </button>
+          </div>
+
+          <!-- Лента миниатюр (5 кадров) -->
+          <div class="_thumbs grid grid-cols-[repeat(5,minmax(0,1fr))] gap-1.5 sm:gap-2.5">
+            {mediaGallery.map((src, idx) => (
+              <button
+                type="button"
+                class="_thumb aspect-[16/9] overflow-hidden rounded-[3px] bg-black/60 cursor-pointer relative"
+                :class={`activeIdx === ${idx} && 'is-active'`}
+                @click={`activeIdx = ${idx}`}
+                aria-label={`Показать кадр ${idx + 1} из ${mediaGallery.length}`}
+              >
+                <img
+                  src={src}
+                  alt={`Кадр ${idx + 1} — ${product.name}`}
+                  class="_thumb-img w-full h-full object-cover"
+                  loading="lazy"
+                />
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <!-- Правая колонка: карточка метаданных, рейтинга, телеметрии и покупки -->
+        <div class="_info-col +spotlight-surface rounded-[4px] p-4 sm:p-5 md:p-6 flex flex-col justify-between gap-4 sm:gap-5 min-w-0">
+          <div class="flex flex-col gap-3.5 sm:gap-4">
+            <div>
+              <h1 class="_title text-[22px] sm:text-[26px] md:text-[32px] font-extrabold text-(--app-color-text-main) leading-tight">
+                {product.name}
+              </h1>
+              <p class="_short-desc text-[13px] sm:text-[14px] text-(--app-color-text-secondary) leading-relaxed mt-2 sm:mt-2.5">
+                {product.description.short || product.description.full}
+              </p>
+            </div>
+
+            <!-- Блок рейтинга с визуальной шкалой -->
+            <div class="_rating-card p-3 sm:p-3.5 rounded-[4px] flex flex-col gap-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-(--app-color-text-dim)">
+                  Отзывы сообщества
+                </span>
+                <span class="text-[12px] font-bold text-(--app-color-primary) tabular-nums">
+                  {product.ratings.score}% положительных
+                </span>
+              </div>
+              <div class="_rating-bar" aria-hidden="true">
+                <div class="_rating-fill" style={`width: ${product.ratings.score}%`}></div>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-1 text-[12px]">
+                <span class="font-semibold text-(--app-color-text-main)">{ratingLabel}</span>
+                <span class="text-(--app-color-text-dim) tabular-nums">
+                  {totalReviews.toLocaleString("ru-RU")} обзоров
+                </span>
+              </div>
+            </div>
+
+            <!-- Телеметрия онлайна -->
+            <div class="_stats-grid grid grid-cols-[repeat(3,minmax(0,1fr))] gap-1.5 sm:gap-2">
+              <div class="_stat-tile p-2 sm:p-2.5 rounded-[3px] min-w-0">
+                <div class="text-[10px] uppercase tracking-wider text-(--app-color-text-dim) truncate">
+                  Онлайн
+                </div>
+                <div class="text-[12px] sm:text-[14px] font-bold text-(--app-color-accent-green) tabular-nums mt-0.5 truncate">
+                  {product.popularity.currentPlayers.toLocaleString("ru-RU")}
+                </div>
+              </div>
+              <div class="_stat-tile p-2 sm:p-2.5 rounded-[3px] min-w-0">
+                <div class="text-[10px] uppercase tracking-wider text-(--app-color-text-dim) truncate">
+                  Пик 30 дн.
+                </div>
+                <div class="text-[12px] sm:text-[14px] font-bold text-(--app-color-text-main) tabular-nums mt-0.5 truncate">
+                  {product.popularity.peakLast30Days.toLocaleString("ru-RU")}
+                </div>
+              </div>
+              <div class="_stat-tile p-2 sm:p-2.5 rounded-[3px] min-w-0">
+                <div class="text-[10px] uppercase tracking-wider text-(--app-color-text-dim) truncate">
+                  Рекорд
+                </div>
+                <div class="text-[12px] sm:text-[14px] font-bold text-(--app-color-primary) tabular-nums mt-0.5 truncate">
+                  {product.popularity.peakAllTime.toLocaleString("ru-RU")}
+                </div>
+              </div>
+            </div>
+
+            <!-- Метаданные разработчика и даты -->
+            <dl class="_meta-list flex flex-col gap-2 text-[13px]">
+              <div class="flex items-center justify-between gap-3">
+                <dt class="text-(--app-color-text-dim) shrink-0">Дата выхода</dt>
+                <dd class="text-(--app-color-text-main) font-medium text-right">{formatDate(product.releaseDate)}</dd>
+              </div>
+              <div class="flex items-center justify-between gap-3">
+                <dt class="text-(--app-color-text-dim) shrink-0">Разработчик</dt>
+                <dd class="text-(--app-color-primary) font-semibold truncate text-right min-w-0">{product.developer}</dd>
+              </div>
+              <div class="flex items-center justify-between gap-3">
+                <dt class="text-(--app-color-text-dim) shrink-0">Издатель</dt>
+                <dd class="text-(--app-color-text-main) font-medium truncate text-right min-w-0">{product.publisher}</dd>
+              </div>
+            </dl>
+
+            <!-- Теги и платформы -->
+            <div class="flex items-center justify-between gap-3 flex-wrap">
+              <div class="flex flex-wrap gap-1.5">
+                {product.genres.map((genre) => (
+                  <ProductTag size="small" href={`/store/browse?genre=${encodeURIComponent(genre)}`}>
+                    {genre}
+                  </ProductTag>
+                ))}
+              </div>
+              <div class="flex items-center gap-1.5 text-(--app-color-text-dim)" title="Поддерживаемые платформы">
+                <WinOsLogo class="w-4 h-4" />
+                {product.platforms.includes("mac") && (
+                  <span class="_os-pill">macOS</span>
+                )}
+                {product.platforms.includes("steamos") && (
+                  <span class="_os-pill">SteamOS</span>
+                )}
+              </div>
+            </div>
+          </div>
+
+          <!-- Нижняя панель быстрой покупки и вишлиста -->
+          <div class="_cta-row flex items-center justify-between gap-3 pt-4 flex-wrap">
+            <button
+              type="button"
+              class="_wishlist-btn h-[44px] px-4 inline-flex items-center gap-2 rounded-[3px] text-[13px] font-semibold text-(--app-color-text-main) hover:text-red-400 transition-all cursor-pointer"
+              data-steam-action="toggle-wishlist"
+              data-game-id={product.id}
+              data-game-name={product.name}
+              aria-label="Добавить в список желаемого"
+            >
+              <HeartWishIcon class="w-4 h-4" />
+              <span>В желаемое</span>
+            </button>
+
+            <div class="flex items-center gap-3 ml-auto">
+              <Price
+                basePrice={oldPrice}
+                currentPrice={newPrice}
+                discount={discountPercent}
+                size="medium"
+              />
+              <Button
+                variant={isFree || hasDiscount ? "success" : "primary"}
+                size="medium"
+                data-steam-action="add-to-cart"
+                data-game-id={product.id}
+                data-game-name={product.name}
+                aria-label={isFree ? "Скачать бесплатно" : "Добавить в корзину"}
+                class="h-[44px] px-6"
+              >
+                {isFree ? <DownloadIcon class="w-4 h-4" /> : <CartIcon class="w-4 h-4" />}
+                <span>{isFree ? "Скачать" : "Купить"}</span>
+              </Button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </Container>
+</section>
+
+<style>
+  .app-product-hero {
+    & ._hero-art {
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 680px;
+      background-image: var(--_product-bg);
+      background-position: center top;
+      background-size: cover;
+      background-repeat: no-repeat;
+      opacity: 0.34;
+      filter: saturate(1.2);
+      pointer-events: none;
+      z-index: 0;
+      will-change: transform;
+    }
+
+    & ._hero-glow {
+      position: absolute;
+      inset: -60px 0 auto 0;
+      height: 640px;
+      background:
+        radial-gradient(ellipse 60% 45% at 24% 18%, rgba(102, 192, 244, 0.24) 0%, transparent 68%),
+        radial-gradient(ellipse 48% 36% at 78% 12%, rgba(193, 177, 95, 0.14) 0%, transparent 66%);
+      pointer-events: none;
+      z-index: 1;
+      will-change: transform;
+    }
+
+    & ._hero-fade {
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 700px;
+      background: linear-gradient(
+        180deg,
+        rgba(11, 16, 23, 0.38) 0%,
+        rgba(11, 16, 23, 0.82) 58%,
+        var(--app-color-bg-main, #0b1017) 96%
+      );
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    & ._crumb-link {
+      color: var(--app-color-text-dim);
+      text-decoration: none;
+      transition: color var(--app-duration-fast) ease;
+
+      &:hover {
+        color: var(--app-color-primary);
+      }
+    }
+
+    & ._meta-pill {
+      background: rgba(20, 28, 40, 0.78);
+      color: var(--app-color-text-main);
+      box-shadow: var(--app-edge-specular);
+
+      &.as-live {
+        color: var(--app-color-accent-green);
+      }
+    }
+
+    & ._live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background: var(--app-color-accent-green);
+      box-shadow: 0 0 10px rgba(161, 205, 68, 0.9);
+    }
+
+    & ._ambient-halo {
+      position: absolute;
+      inset: -16px 28px -12px;
+      border-radius: 28px;
+      background-image: var(--_halo-img, none);
+      background-position: center;
+      background-size: cover;
+      filter: blur(72px) saturate(165%);
+      opacity: 0.3;
+      pointer-events: none;
+      z-index: 0;
+      transition: background-image 600ms ease;
+    }
+
+    & ._main-stage {
+      box-shadow: var(--app-edge-specular), var(--app-shadow-lg);
+    }
+
+    & ._main-img {
+      transition: transform 680ms var(--app-ease-luxury);
+    }
+
+    & ._main-stage:hover ._main-img {
+      transform: scale(1.025);
+    }
+
+    & ._stage-vignette {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 58%, rgba(8, 12, 18, 0.65) 100%);
+      pointer-events: none;
+    }
+
+    & ._stage-discount {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      padding: 5px 11px;
+      border-radius: var(--app-radius-base);
+      background: linear-gradient(135deg, #8ec034 0%, #a8d648 100%);
+      color: #0b1017;
+      font-weight: 800;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55), var(--app-shadow-glow-success);
+    }
+
+    & ._stage-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 38px;
+      height: 38px;
+      border-radius: var(--app-radius-base);
+      border: none;
+      background: rgba(11, 16, 23, 0.72);
+      backdrop-filter: blur(10px);
+      color: var(--app-color-text-main);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--app-edge-specular);
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity var(--app-duration-fast) ease, background var(--app-duration-fast) ease, transform var(--app-duration-fast) ease;
+
+      &._nav-prev {
+        left: 12px;
+      }
+
+      &._nav-next {
+        right: 12px;
+      }
+
+      &:hover {
+        background: rgba(34, 48, 72, 0.94);
+        box-shadow: var(--app-edge-specular-hover), var(--app-shadow-glow);
+      }
+    }
+
+    & ._main-stage:hover ._stage-nav,
+    & ._stage-nav:focus-visible {
+      opacity: 1;
+    }
+
+    @media (hover: none) {
+      & ._stage-nav {
+        opacity: 0.9;
+        width: 34px;
+        height: 34px;
+      }
+    }
+
+    & ._expand-btn {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      width: 36px;
+      height: 36px;
+      border-radius: var(--app-radius-base);
+      border: none;
+      background: rgba(11, 16, 23, 0.78);
+      backdrop-filter: blur(10px);
+      color: var(--app-color-text-main);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--app-edge-specular);
+      cursor: pointer;
+      transition: background var(--app-duration-fast) ease, transform var(--app-duration-fast) ease, box-shadow var(--app-duration-fast) ease;
+
+      &:hover {
+        background: rgba(34, 48, 72, 0.95);
+        color: var(--app-color-primary);
+        box-shadow: var(--app-edge-specular-hover), var(--app-shadow-glow);
+        transform: scale(1.06);
+      }
+    }
+
+    & ._thumb {
+      border: none;
+      padding: 0;
+      opacity: 0.65;
+      box-shadow: inset 0 0 0 1px rgba(128, 176, 224, 0.12);
+      transition: opacity var(--app-duration-fast) ease, box-shadow var(--app-duration-fast) ease, transform var(--app-duration-fast) var(--app-ease-out);
+
+      & ._thumb-img {
+        transition: transform 420ms var(--app-ease-luxury);
+      }
+
+      &:hover {
+        opacity: 0.95;
+
+        & ._thumb-img {
+          transform: scale(1.06);
+        }
+      }
+
+      &.is-active {
+        opacity: 1;
+        box-shadow: inset 0 0 0 2px var(--app-color-primary), var(--app-shadow-glow);
+      }
+    }
+
+    & ._info-col {
+      background: var(--app-surface-card);
+      box-shadow: var(--app-edge-specular), var(--app-shadow-lg);
+    }
+
+    & ._title {
+      font-family: var(--app-font-display);
+      letter-spacing: -0.025em;
+      text-wrap: balance;
+    }
+
+    & ._rating-card {
+      background: rgba(14, 20, 30, 0.72);
+      box-shadow: var(--app-edge-specular);
+    }
+
+    & ._rating-bar {
+      height: 5px;
+      border-radius: 9999px;
+      background: rgba(128, 176, 224, 0.12);
+      overflow: hidden;
+    }
+
+    & ._rating-fill {
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #4b619b 0%, #66c0f4 60%, #a1cd44 100%);
+      box-shadow: 0 0 12px rgba(102, 192, 244, 0.5);
+    }
+
+    & ._stat-tile {
+      background: rgba(14, 20, 30, 0.72);
+      box-shadow: var(--app-edge-specular);
+    }
+
+    & ._os-pill {
+      padding: 2px 7px;
+      border-radius: var(--app-radius-base);
+      background: rgba(24, 34, 48, 0.85);
+      font-size: 11px;
+      color: var(--app-color-text-dim);
+      box-shadow: var(--app-edge-specular);
+    }
+
+    & ._cta-row {
+      border-top: 1px solid rgba(128, 176, 224, 0.1);
+    }
+
+    & ._wishlist-btn {
+      background: rgba(24, 32, 44, 0.85);
+      box-shadow: var(--app-edge-specular);
+
+      &:hover {
+        background: rgba(48, 30, 36, 0.92);
+        box-shadow: inset 0 0 0 1px rgba(205, 84, 68, 0.35), 0 0 14px rgba(205, 84, 68, 0.18);
+      }
+    }
+  }
+
+  /* Нативный CSS Parallax через view-timeline */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+      @keyframes productHeroArt {
+        from {
+          transform: translateY(0px) scale(1.04);
+        }
+        to {
+          transform: translateY(88px) scale(1);
+        }
+      }
+
+      @keyframes productHeroGlow {
+        from {
+          transform: translateY(0px);
+          opacity: 0.9;
+        }
+        to {
+          transform: translateY(130px);
+          opacity: 0.25;
+        }
+      }
+
+      .app-product-hero {
+        view-timeline: --product-hero-tl block;
+
+        & ._hero-art {
+          animation: productHeroArt auto linear both;
+          animation-timeline: --product-hero-tl;
+          animation-range: contain 0% exit 65%;
+        }
+
+        & ._hero-glow {
+          animation: productHeroGlow auto linear both;
+          animation-timeline: --product-hero-tl;
+          animation-range: contain 0% exit 65%;
+        }
+      }
+    }
+  }
+</style>

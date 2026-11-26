@@ -16,15 +16,15 @@ const serializedAllGames = JSON.stringify(allGames);
 <AppLayout title="Список желаемого — Steam :RE" page="store">
   <StoreHeader subpage="wishlist" />
 
-  <Container class="py-10 max-w-5xl animate-fade-in-up">
+  <Container class="py-6 sm:py-10 animate-fade-in-up">
     <!-- Заголовок списка желаемого -->
-    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-white/5 mb-8">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 sm:pb-6 mb-6 sm:mb-8">
       <div>
         <div class="flex items-center gap-3">
           <span class="text-red-400">
             <HeartWishIcon class="w-6 h-6" />
           </span>
-          <h1 class="text-3xl font-extrabold text-white">Список желаемого</h1>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-white">Список желаемого</h1>
         </div>
         <p class="text-sm text-gray-300 mt-1">
           Отслеживайте скидки и обновления ваших любимых игр в магазине Steam
@@ -35,7 +35,7 @@ const serializedAllGames = JSON.stringify(allGames);
       <div class="flex items-center gap-3">
         <button
           id="wishlist-add-all-btn"
-          class="px-5 py-2.5 bg-(--app-color-accent-success) hover:bg-lime-400 text-black font-extrabold text-xs transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 border border-black/20 flex items-center gap-2 cursor-pointer shadow-md"
+          class="w-full sm:w-auto justify-center px-5 py-2.5 bg-(--app-color-accent-success) hover:bg-lime-400 text-black font-extrabold text-xs rounded-lg transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 border border-black/20 flex items-center gap-2 cursor-pointer shadow-md"
         >
           <CartIcon class="w-4 h-4" />
           <span>Добавить всё в корзину</span>
@@ -44,30 +44,30 @@ const serializedAllGames = JSON.stringify(allGames);
     </div>
 
     <!-- Панель фильтрации и поиска внутри желаемого -->
-    <div class="flex flex-wrap items-center justify-between gap-4 mb-6 bg-white/[0.03] p-3.5 border border-white/5">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 mb-6 bg-white/[0.03] p-3.5 rounded-xl">
       <div class="flex items-center gap-2">
         <span class="text-xs text-gray-400 font-semibold uppercase">
           Показано:
         </span>
         <span
           id="wishlist-count-badge"
-          class="text-xs font-bold text-sky-400 bg-white/5 px-2.5 py-1 border border-white/5"
+          class="text-xs font-bold text-sky-400 bg-white/5 px-2.5 py-1 rounded-full"
         >
           0
         </span>
       </div>
 
-      <div class="flex items-center gap-3">
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 w-full sm:w-auto">
         <input
           id="wishlist-filter-input"
           type="text"
           placeholder="Поиск по желаемому..."
-          class="bg-(--app-color-bg-highlight) border border-white/5 px-3.5 py-1.5 text-xs text-white placeholder-gray-400 focus:outline-none focus:border-sky-400/40 transition-colors w-52"
+          class="bg-(--app-color-bg-highlight) rounded-lg px-3.5 py-2 sm:py-1.5 text-xs text-white placeholder-gray-400 focus:outline-none focus:border-sky-400/50 transition-colors w-full sm:w-52"
         />
 
         <select
           id="wishlist-sort-select"
-          class="bg-(--app-color-bg-highlight) border border-white/5 px-3 py-1.5 text-xs text-gray-200 focus:outline-none focus:border-sky-400/40 transition-colors cursor-pointer"
+          class="bg-(--app-color-bg-highlight) rounded-lg px-3 py-2 sm:py-1.5 text-xs text-gray-200 focus:outline-none focus:border-sky-400/50 transition-colors cursor-pointer w-full sm:w-auto"
         >
           <option value="default">Ваш порядок</option>
           <option value="discount">По размеру скидки</option>
@@ -84,7 +84,7 @@ const serializedAllGames = JSON.stringify(allGames);
     <!-- Пустое состояние -->
     <div
       id="wishlist-empty-state"
-      class="hidden p-16 text-center bg-(--app-color-bg-highlight) border border-white/10"
+      class="hidden p-8 sm:p-16 text-center bg-(--app-color-bg-highlight) rounded-2xl"
     >
       <h3 class="text-xl font-bold text-white mb-2">
         Ваш список желаемого пуст
@@ -95,7 +95,7 @@ const serializedAllGames = JSON.stringify(allGames);
       </p>
       <a
         href="/store/browse"
-        class="inline-block px-6 py-2.5 bg-(--app-color-secondary) hover:bg-(--app-color-secondary-hover) text-white font-bold text-xs border border-white/10 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 shadow"
+        class="inline-block px-6 py-2.5 bg-(--app-color-secondary) hover:bg-(--app-color-secondary-hover) text-white font-bold text-xs rounded-lg transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 shadow"
       >
         Перейти в каталог игр
       </a>
@@ -159,36 +159,36 @@ const serializedAllGames = JSON.stringify(allGames);
             : null;
 
           return `
-            <div class="wishlist-item group flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 bg-(--app-color-bg-highlight) border border-white/5 hover:border-(--app-color-primary)/25 hover:shadow-xl hover:-translate-y-0.5 transition-all duration-200" data-game-id="${game.id}">
-              <a href="/product/${game.id}" class="flex items-center gap-4 flex-1 min-w-0 group/link">
-                <img src="${game.images.capsule || game.images.header}" alt="${game.name}" class="w-36 h-18 object-cover border border-white/5 flex-shrink-0 transition-transform duration-300 group-hover/link:scale-104" />
+            <div class="wishlist-item group flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 sm:gap-4 p-3.5 sm:p-4 bg-(--app-color-bg-highlight) hover:shadow-xl hover:-translate-y-0.5 rounded-xl transition-all duration-200" data-game-id="${game.id}">
+              <a href="/product/${game.id}" class="flex items-center gap-3 sm:gap-4 flex-1 min-w-0 group/link">
+                <img src="${game.images.capsule || game.images.header}" alt="${game.name}" class="w-24 sm:w-36 h-14 sm:h-18 object-cover rounded-lg flex-shrink-0 transition-transform duration-300 group-hover/link:scale-104" />
                 <div class="min-w-0">
-                  <h3 class="text-base font-bold text-white group-hover/link:text-sky-300 transition-colors truncate">${game.name}</h3>
-                  <div class="flex items-center gap-2 mt-1">
+                  <h3 class="text-sm sm:text-base font-bold text-white group-hover/link:text-sky-300 transition-colors truncate">${game.name}</h3>
+                  <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 mt-1">
                     <span class="text-xs font-bold text-sky-400">${game.ratings.score}%</span>
-                    <span class="text-xs text-gray-400">положительных отзывов</span>
+                    <span class="text-xs text-gray-400">положительных</span>
                     <span class="text-gray-600">•</span>
                     <span class="text-xs text-gray-400">${game.releaseDate}</span>
                   </div>
-                  <div class="flex gap-1.5 mt-2">
+                  <div class="flex flex-wrap gap-1.5 mt-2">
                     ${game.genres
                       .slice(0, 3)
                       .map(
                         (g) =>
-                          `<span class="text-xs bg-white/5 border border-white/5 text-gray-300 px-2 py-0.5">${g}</span>`,
+                          `<span class="text-xs bg-white/5 text-gray-300 px-2 py-0.5 rounded-md">${g}</span>`,
                       )
                       .join("")}
                   </div>
                 </div>
               </a>
 
-              <div class="flex items-center justify-end gap-4 flex-shrink-0">
-                <div class="text-right">
+              <div class="flex flex-wrap items-center justify-between sm:justify-end gap-3 sm:gap-4 w-full sm:w-auto flex-shrink-0 pt-2.5 sm:pt-0 border-t border-(--app-border-subtle) sm:border-t-0">
+                <div class="sm:text-right">
                   ${
                     hasDiscount
                       ? `
-                    <div class="flex items-center gap-1.5 justify-end mb-1">
-                      <span class="steam-discount-badge text-xs">-${game.price.discount}%</span>
+                    <div class="flex items-center gap-1.5 sm:justify-end mb-1">
+                      <span class="steam-discount-badge text-xs rounded-md">-${game.price.discount}%</span>
                       <span class="text-xs line-through text-gray-500">${oldPriceRub}</span>
                     </div>
                   `
@@ -197,24 +197,27 @@ const serializedAllGames = JSON.stringify(allGames);
                   <div class="text-base font-extrabold ${hasDiscount ? "text-emerald-400" : "text-white"}">${priceRub}</div>
                 </div>
 
-                <button
-                  type="button"
-                  class="px-4 py-2 font-bold text-xs transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 shadow ${game.price.current === 0 || hasDiscount ? "bg-emerald-500 hover:bg-emerald-400 text-black border border-black/20" : "bg-(--app-color-secondary) hover:bg-(--app-color-secondary-hover) text-white border border-white/5"}"
-                  data-steam-action="add-to-cart"
-                  data-game-id="${game.id}"
-                  data-game-name="${game.name}"
-                >
-                  ${game.price.current === 0 ? "Играть" : "В корзину"}
-                </button>
+                <div class="flex items-center gap-2">
+                  <button
+                    type="button"
+                    class="px-4 py-2 font-bold text-xs rounded-lg transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 shadow cursor-pointer ${game.price.current === 0 || hasDiscount ? "bg-emerald-500 hover:bg-emerald-400 text-black border border-black/20" : "bg-(--app-color-secondary) hover:bg-(--app-color-secondary-hover) text-white "}"
+                    data-steam-action="add-to-cart"
+                    data-game-id="${game.id}"
+                    data-game-name="${game.name}"
+                  >
+                    ${game.price.current === 0 ? "Скачать" : "В корзину"}
+                  </button>
 
-                <button
-                  type="button"
-                  class="p-2 bg-white/5 hover:bg-red-500/20 text-gray-400 hover:text-red-400 border border-white/5 transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer"
-                  onclick="window.SteamStore.toggleWishlist(${game.id}, '${game.name.replace(/'/g, "\\'")}')"
-                  title="Удалить из списка"
-                >
-                  ✕
-                </button>
+                  <button
+                    type="button"
+                    class="p-2 bg-white/5 hover:bg-red-500/20 text-gray-400 hover:text-red-400 rounded-lg transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer"
+                    onclick="window.SteamStore.toggleWishlist(${game.id}, '${game.name.replace(/'/g, "\\'")}')"
+                    aria-label="Удалить из списка желаемого"
+                    title="Удалить из списка"
+                  >
+                    ✕
+                  </button>
+                </div>
               </div>
             </div>
           `;

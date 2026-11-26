@@ -10,16 +10,16 @@
   "price": { "base": 0, "current": 0, "currency": "USD", "discount": null },
   "images":
     {
-      "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/570/header.jpg",
-      "capsule": "https://cdn.cloudflare.steamstatic.com/steam/apps/570/capsule_616x353.jpg",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/570/page_bg_generated_v6b.jpg",
+      "header": "/images/games/570/header.webp",
+      "capsule": "/images/games/570/capsule.webp",
+      "background": "/images/games/570/background.webp",
     },
   "screenshots":
     [
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/570/ss_ad8eee787704745ccdecdfde3a5cd2733704898d.1920x1080.jpg?t=1791407503",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/570/ss_7ab506679d42bfc0c0e40639887176494e0466d9.1920x1080.jpg?t=1791407503",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/570/ss_c9118375a2400278590f29a3537769c986ef6e39.1920x1080.jpg?t=1791407503",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/570/ss_f9ebafedaf2d5cfb80ef1f74baa18eb08cad6494.1920x1080.jpg?t=1791407503",
+      "/images/games/570/ss_1.webp",
+      "/images/games/570/ss_2.webp",
+      "/images/games/570/ss_3.webp",
+      "/images/games/570/ss_4.webp",
     ],
   "genres": ["Стратегия", "MOBA", "Бесплатно"],
   "description":

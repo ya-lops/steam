@@ -16,7 +16,7 @@ const queueGames = allGames.slice(0, 10);
   <StoreHeader subpage="discover" />
 
   <Container
-    class="py-10 max-w-5xl animate-fade-in-up"
+    class="py-10 animate-fade-in-up"
     x-data="{
       current: 0,
       total: 10,
@@ -30,10 +30,10 @@ const queueGames = allGames.slice(0, 10);
     }"
   >
     <!-- Шапка очереди открытий и индикатор прогресса -->
-    <div class="mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-white/5">
+    <div class="mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6">
       <div>
         <div class="flex items-center gap-2.5">
-          <span class="inline-block w-2.5 h-2.5 bg-sky-400"></span>
+          <span class="inline-block w-2.5 h-2.5 rounded-full bg-sky-400"></span>
           <h1 class="text-2xl md:text-3xl font-extrabold text-white">
             Ваша персональная очередь открытий
           </h1>
@@ -55,10 +55,10 @@ const queueGames = allGames.slice(0, 10);
             1 из 10
           </span>
         </div>
-        <div class="w-full h-3 bg-black/60 border border-white/5 overflow-hidden">
+        <div class="w-full h-3 bg-black/60 rounded-full overflow-hidden">
           <div
             id="queue-progress-bar"
-            class="h-full bg-(--app-color-primary) transition-all duration-300"
+            class="h-full bg-(--app-color-primary) rounded-full transition-all duration-300"
             :style="`width: ${Math.min(100, ((current + 1) / total) * 100)}%;`"
           ></div>
         </div>
@@ -80,19 +80,22 @@ const queueGames = allGames.slice(0, 10);
 
           return (
             <div
-              class="discover-card p-6 md:p-8 bg-(--app-color-bg-highlight) border border-white/5 shadow-2xl transition-all duration-300"
+              class="discover-card p-6 md:p-8 bg-(--app-color-bg-highlight) shadow-2xl rounded-2xl"
               x-show={`current === ${index}`}
               x-cloak
+              x-transition:enter="transition ease-out duration-300"
+              x-transition:enter-start="opacity-0 translate-y-3 scale-99"
+              x-transition:enter-end="opacity-100 translate-y-0 scale-100"
             >
               <!-- Заголовок и цена -->
               <div class="flex items-start justify-between gap-4 mb-6">
                 <div>
                   <div class="flex items-center gap-2 mb-1.5">
-                    <span class="text-xs font-bold uppercase tracking-wider text-(--app-color-primary) bg-white/5 px-2.5 py-1 border border-white/5">
+                    <span class="text-xs font-bold uppercase tracking-wider text-(--app-color-primary) bg-white/5 px-2.5 py-1 rounded-md">
                       Рекомендация на основе ваших игр
                     </span>
                     {game.price.discount && (
-                      <span class="steam-discount-badge text-xs">
+                      <span class="steam-discount-badge text-xs rounded-md">
                         -{game.price.discount}%
                       </span>
                     )}
@@ -119,10 +122,10 @@ const queueGames = allGames.slice(0, 10);
 
               <!-- Медиа: главный постер и скриншоты -->
               <div
-                class="grid grid-cols-1 lg:grid-cols-[1fr_280px] gap-6 mb-8"
+                class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_280px] gap-6 mb-8"
                 x-data={`{ activeShot: '${game.images.header}' }`}
               >
-                <div class="overflow-hidden relative shadow-lg bg-black/60 aspect-video border border-white/5">
+                <div class="overflow-hidden rounded-xl relative shadow-lg bg-black/60 aspect-video">
                   <img
                     :src="activeShot"
                     src={game.images.header}
@@ -138,7 +141,7 @@ const queueGames = allGames.slice(0, 10);
                   <div class="grid grid-cols-2 lg:grid-cols-1 gap-2">
                     {game.screenshots.slice(0, 3).map((shot) => (
                       <div
-                        class="aspect-video overflow-hidden cursor-pointer border border-white/5 hover:border-sky-400/40 transition-all duration-200 hover:scale-102 bg-black/40"
+                        class="aspect-video overflow-hidden rounded-lg cursor-pointer transition-all duration-200 hover:scale-102 bg-black/40"
                         @click={`activeShot = '${shot}'`}
                       >
                         <img
@@ -154,7 +157,7 @@ const queueGames = allGames.slice(0, 10);
               </div>
 
               <!-- Информация об отзывах и дате -->
-              <div class="grid grid-cols-1 md:grid-cols-3 gap-6 p-4 bg-white/[0.03] border border-white/5 mb-6 text-sm">
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-6 p-4 bg-white/[0.03] rounded-xl mb-6 text-sm">
                 <div>
                   <div class="text-xs text-gray-400">Общие отзывы:</div>
                   <div class="font-bold text-sky-300 mt-0.5">
@@ -183,7 +186,7 @@ const queueGames = allGames.slice(0, 10);
                   {game.genres.map((g) => (
                     <a
                       href={`/store/browse?genre=${encodeURIComponent(g)}`}
-                      class="px-3 py-1 bg-white/5 hover:bg-white/10 border border-white/5 text-xs font-medium text-gray-200 hover:text-white transition-colors"
+                      class="px-3 py-1 bg-white/5 hover:bg-white/10 text-xs font-medium text-gray-200 hover:text-white rounded-md transition-colors"
                     >
                       {g}
                     </a>
@@ -192,11 +195,11 @@ const queueGames = allGames.slice(0, 10);
               </div>
 
               <!-- Панель кнопок действий -->
-              <div class="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-white/5">
+              <div class="flex flex-wrap items-center justify-between gap-4 pt-6">
                 <div class="flex items-center gap-3">
                   <button
                     type="button"
-                    class="px-4 py-2.5 bg-white/5 hover:bg-red-500/20 text-gray-300 hover:text-red-400 font-semibold text-xs transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 border border-white/5 flex items-center gap-2 cursor-pointer"
+                    class="px-4 py-2.5 bg-white/5 hover:bg-red-500/20 text-gray-300 hover:text-red-400 font-semibold text-xs rounded-lg transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 flex items-center gap-2 cursor-pointer"
                     data-steam-action="toggle-wishlist"
                     data-game-id={game.id}
                     data-game-name={game.name}
@@ -207,7 +210,7 @@ const queueGames = allGames.slice(0, 10);
 
                   <button
                     type="button"
-                    class="px-5 py-2.5 bg-(--app-color-secondary) hover:bg-(--app-color-secondary-hover) text-white font-bold text-xs transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 border border-white/10 cursor-pointer shadow"
+                    class="px-5 py-2.5 bg-(--app-color-secondary) hover:bg-(--app-color-secondary-hover) text-white font-bold text-xs rounded-lg transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer shadow"
                     data-steam-action="add-to-cart"
                     data-game-id={game.id}
                     data-game-name={game.name}
@@ -217,7 +220,7 @@ const queueGames = allGames.slice(0, 10);
 
                   <a
                     href={`/product/${game.id}`}
-                    class="px-4 py-2.5 bg-white/5 hover:bg-white/10 text-gray-300 hover:text-white font-semibold text-xs border border-white/5 transition-all duration-200 hover:-translate-y-0.5"
+                    class="px-4 py-2.5 bg-white/5 hover:bg-white/10 text-gray-300 hover:text-white font-semibold text-xs rounded-lg transition-all duration-200 hover:-translate-y-0.5"
                   >
                     Страница игры
                   </a>
@@ -227,7 +230,7 @@ const queueGames = allGames.slice(0, 10);
                 <button
                   type="button"
                   @click="next()"
-                  class="px-6 py-2.5 bg-(--app-color-primary) hover:bg-sky-400 text-black font-extrabold text-sm transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 border border-black/20 flex items-center gap-2 cursor-pointer shadow-md"
+                  class="px-6 py-2.5 bg-(--app-color-primary) hover:bg-sky-400 text-black font-extrabold text-sm rounded-lg transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 border border-black/20 flex items-center gap-2 cursor-pointer shadow-md"
                 >
                   <span>Следующая в очереди</span>
                   <ArrowRightIcon class="w-4 h-4" />
@@ -241,7 +244,7 @@ const queueGames = allGames.slice(0, 10);
       <!-- Финальное окно завершения очереди -->
       <div
         id="queue-complete-card"
-        class="p-12 text-center bg-(--app-color-bg-highlight) border border-white/5 shadow-2xl animate-fade-in-up"
+        class="p-12 text-center bg-(--app-color-bg-highlight) shadow-2xl rounded-2xl animate-fade-in-up"
         x-show="current >= total"
         x-cloak
       >
@@ -256,13 +259,13 @@ const queueGames = allGames.slice(0, 10);
           <button
             type="button"
             @click="restart()"
-            class="px-6 py-3 bg-(--app-color-secondary) hover:bg-(--app-color-secondary-hover) text-white font-bold text-xs transition-colors border border-white/10 cursor-pointer"
+            class="px-6 py-3 bg-(--app-color-secondary) hover:bg-(--app-color-secondary-hover) text-white font-bold text-xs rounded-lg transition-colors cursor-pointer"
           >
             Начать новую очередь
           </button>
           <a
             href="/store/browse"
-            class="px-6 py-3 bg-white/10 hover:bg-white/15 text-white font-semibold text-xs border border-white/10 transition-colors"
+            class="px-6 py-3 bg-white/10 hover:bg-white/15 text-white font-semibold text-xs rounded-lg transition-colors"
           >
             Перейти в каталог
           </a>

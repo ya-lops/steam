@@ -1,0 +1,147 @@
+---
+// Полноэкранный лайтбокс галереи скриншотов на нативном <dialog> (Product Lightbox)
+import CloseIcon from "@icons/close.svg";
+import ArrowLeftIcon from "@icons/arrow-left.svg";
+import ArrowRightIcon from "@icons/arrow-right.svg";
+
+export interface Props {
+  id?: string;
+  productName: string;
+  class?: string;
+  style?: string;
+}
+
+const { id = "product-lightbox-dialog", productName, class: className, style } = Astro.props;
+---
+
+<dialog
+  {...(id && { id })}
+  class:list={["app-product-lightbox bg-transparent p-0 m-auto max-w-[1280px] w-[calc(100%-1rem)] sm:w-[calc(100%-2rem)] max-h-[92dvh] overflow-visible border-0", className]}
+  x-ref="dialog"
+  @click.self="closeLightbox()"
+  @cancel.prevent="closeLightbox()"
+  @keydown.window.arrow-left="if ($refs.dialog?.open) prevLightbox()"
+  @keydown.window.arrow-right="if ($refs.dialog?.open) nextLightbox()"
+  {...(style && { style })}
+  data-cmp="ProductLightbox"
+>
+  <div class="_shell +glass-panel p-2.5 sm:p-4 md:p-5 flex flex-col gap-2.5 sm:gap-3">
+    <header class="flex items-center justify-between gap-3 sm:gap-4">
+      <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+        <span class="_counter text-[11px] sm:text-[12px] font-bold px-2 sm:px-2.5 py-1 rounded-[3px] tabular-nums shrink-0" x-text="(lightboxIdx + 1) + ' / ' + media.length">
+          1 / 5
+        </span>
+        <span class="text-[13px] sm:text-[14px] font-semibold text-(--app-color-text-main) truncate">
+          {productName}
+        </span>
+      </div>
+
+      <button
+        type="button"
+        @click="closeLightbox()"
+        class="_close-btn px-2.5 sm:px-3 py-1.5 rounded-[3px] inline-flex items-center gap-1.5 sm:gap-2 text-[12px] font-semibold text-(--app-color-text-main) cursor-pointer transition-all shrink-0"
+        aria-label="Закрыть полноэкранный просмотр"
+      >
+        <span class="hidden sm:inline">Закрыть</span>
+        <CloseIcon class="w-4 h-4" />
+      </button>
+    </header>
+
+    <div class="_viewer relative rounded-[4px] overflow-hidden bg-black/80 flex items-center justify-center">
+      <img
+        :src="media[lightboxIdx]"
+        alt={`Полноэкранный скриншот — ${productName}`}
+        class="max-w-full max-h-[72dvh] sm:max-h-[76dvh] w-auto h-auto object-contain"
+      />
+
+      <button
+        type="button"
+        @click="prevLightbox()"
+        class="_nav-btn _prev"
+        aria-label="Предыдущий скриншот"
+      >
+        <ArrowLeftIcon class="w-5 h-5" />
+      </button>
+      <button
+        type="button"
+        @click="nextLightbox()"
+        class="_nav-btn _next"
+        aria-label="Следующий скриншот"
+      >
+        <ArrowRightIcon class="w-5 h-5" />
+      </button>
+    </div>
+  </div>
+</dialog>
+
+<style>
+  .app-product-lightbox {
+    & ._shell {
+      background: rgba(12, 17, 25, 0.94);
+    }
+
+    & ._counter {
+      background: rgba(102, 192, 244, 0.14);
+      color: var(--app-color-primary);
+      box-shadow: inset 0 0 0 1px rgba(102, 192, 244, 0.25);
+    }
+
+    & ._close-btn {
+      border: none;
+      background: rgba(24, 34, 48, 0.85);
+      box-shadow: var(--app-edge-specular);
+
+      &:hover {
+        background: rgba(205, 84, 68, 0.85);
+        color: #ffffff;
+      }
+    }
+
+    & ._nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border-radius: var(--app-radius-base);
+      border: none;
+      background: rgba(11, 16, 23, 0.78);
+      backdrop-filter: blur(10px);
+      color: var(--app-color-text-main);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--app-edge-specular);
+      cursor: pointer;
+      transition: background var(--app-duration-fast) ease, box-shadow var(--app-duration-fast) ease, transform var(--app-duration-fast) ease;
+
+      &._prev {
+        left: 14px;
+      }
+
+      &._next {
+        right: 14px;
+      }
+
+      &:hover {
+        background: rgba(34, 48, 72, 0.96);
+        box-shadow: var(--app-edge-specular-hover), var(--app-shadow-glow);
+        transform: translateY(-50%) scale(1.06);
+      }
+    }
+  }
+  @media (max-width: 639px) {
+    .app-product-lightbox ._nav-btn {
+      width: 36px;
+      height: 36px;
+
+      &._prev {
+        left: 8px;
+      }
+
+      &._next {
+        right: 8px;
+      }
+    }
+  }
+</style>

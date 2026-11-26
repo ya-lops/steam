@@ -1,0 +1,141 @@
+---
+// Динамический атмосферный фон, реагирующий на прокрутку страницы (Ambient Backdrop)
+export interface Props {
+  id?: string;
+  class?: string;
+  style?: string;
+}
+
+const { id, class: className, style } = Astro.props;
+---
+
+<div
+  {...(id && { id })}
+  class:list={["app-ambient-backdrop", className]}
+  aria-hidden="true"
+  {...(style && { style })}
+  data-cmp="AmbientBackdrop"
+>
+  <div class="_orb _orb-sapphire"></div>
+  <div class="_orb _orb-indigo"></div>
+  <div class="_orb _orb-emerald"></div>
+</div>
+
+<style>
+  .app-ambient-backdrop {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+
+    & ._orb {
+      position: absolute;
+      border-radius: 9999px;
+      will-change: transform, opacity;
+      filter: blur(110px);
+    }
+
+    & ._orb-sapphire {
+      width: 54vw;
+      height: 54vw;
+      max-width: 780px;
+      max-height: 780px;
+      top: -16%;
+      left: -10%;
+      background: radial-gradient(circle, rgba(102, 192, 244, 0.2) 0%, transparent 70%);
+      opacity: 0.72;
+    }
+
+    & ._orb-indigo {
+      width: 48vw;
+      height: 48vw;
+      max-width: 700px;
+      max-height: 700px;
+      top: 24%;
+      right: -14%;
+      background: radial-gradient(circle, rgba(75, 97, 155, 0.24) 0%, transparent 70%);
+      opacity: 0.68;
+    }
+
+    & ._orb-emerald {
+      width: 42vw;
+      height: 42vw;
+      max-width: 620px;
+      max-height: 620px;
+      bottom: -18%;
+      left: 28%;
+      background: radial-gradient(circle, rgba(161, 205, 68, 0.1) 0%, transparent 70%);
+      opacity: 0.45;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+      @keyframes appDriftSapphire {
+        0% {
+          translate: 0 0;
+          scale: 1;
+          opacity: 0.72;
+        }
+        50% {
+          translate: 24vw 22vh;
+          scale: 1.12;
+          opacity: 0.85;
+        }
+        100% {
+          translate: 8vw 46vh;
+          scale: 0.94;
+          opacity: 0.55;
+        }
+      }
+
+      @keyframes appDriftIndigo {
+        0% {
+          translate: 0 0;
+          scale: 1;
+        }
+        50% {
+          translate: -22vw 18vh;
+          scale: 1.15;
+        }
+        100% {
+          translate: -10vw -14vh;
+          scale: 0.95;
+        }
+      }
+
+      @keyframes appDriftEmerald {
+        0% {
+          translate: 0 0;
+          opacity: 0.22;
+        }
+        50% {
+          translate: 16vw -20vh;
+          opacity: 0.6;
+        }
+        100% {
+          translate: -18vw -32vh;
+          opacity: 0.82;
+        }
+      }
+
+      .app-ambient-backdrop {
+        & ._orb-sapphire {
+          animation: appDriftSapphire auto linear both;
+          animation-timeline: scroll(block root);
+        }
+
+        & ._orb-indigo {
+          animation: appDriftIndigo auto linear both;
+          animation-timeline: scroll(block root);
+        }
+
+        & ._orb-emerald {
+          animation: appDriftEmerald auto linear both;
+          animation-timeline: scroll(block root);
+        }
+      }
+    }
+  }
+</style>

@@ -32,12 +32,12 @@ const results = query
       return (
         <a
           href={`/product/${game.id}`}
-          class="flex items-center gap-3 p-2.5 hover:bg-white/5 transition-all duration-150 hover:translate-x-1 group text-decoration-none"
+          class="flex items-center gap-3 p-2.5 hover:bg-white/[0.06] rounded-lg transition-all duration-150 hover:translate-x-1 group text-decoration-none"
         >
           <img
             src={game.images.header}
             alt={game.name}
-            class="w-20 h-10 object-cover border border-white/5 shrink-0 transition-transform group-hover:scale-104"
+            class="w-20 h-10 object-cover rounded-md shrink-0 transition-transform group-hover:scale-104"
             loading="lazy"
           />
           <div class="flex flex-col min-w-0 flex-1">
@@ -50,7 +50,7 @@ const results = query
           </div>
           <div class="text-right shrink-0">
             {game.price.discount ? (
-              <span class="steam-discount-badge text-xs mr-1.5">
+              <span class="steam-discount-badge text-xs rounded-md mr-1.5">
                 -{game.price.discount}%
               </span>
             ) : null}

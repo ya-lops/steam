@@ -1,0 +1,27 @@
+---
+// Секция «Недавно обновлённые» по макету Figma (node 426:3990)
+export const partial = true;
+
+import StoreSection from "@/components/store/StoreSection.astro";
+import ProductCard from "@/components/ui/card/ProductCard.astro";
+import { getRecentlyUpdated } from "@/lib/games";
+
+const games = await getRecentlyUpdated();
+---
+
+<div class="app-section-recently-updated" data-cmp="SectionRecentlyUpdated">
+  <StoreSection
+    title="Недавно обновлённые"
+    href="/store/browse"
+    moreText="Смотреть все"
+    hasArrows={true}
+    hasIndicators={true}
+    indicatorCount={4}
+  >
+    <div class="grid grid-cols-1 sm:grid-cols-[repeat(2,minmax(0,1fr))] lg:grid-cols-[repeat(4,minmax(0,1fr))] gap-5">
+      {games.map((game) => (
+        <ProductCard productId={game.id} />
+      ))}
+    </div>
+  </StoreSection>
+</div>

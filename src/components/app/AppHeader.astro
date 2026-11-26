@@ -1,182 +1,355 @@
 ---
-// Главная шапка приложения (Steam App Header) с поддержкой HTMX и Alpine.js
+// Главная шапка приложения (Steam Client Bar) с адаптивным мобильным меню
 import SteamLogo from "@icons/steam-logo.svg";
-import SearchIcon from "@icons/search.svg";
-import CartIcon from "@icons/cart.svg";
-import HeartIcon from "@icons/heart.svg";
+import UsersIcon from "@icons/users.svg";
+import BellIcon from "@icons/bell.svg";
+import ChevronDownIcon from "@icons/chevron-down.svg";
+import MenuIcon from "@icons/menu.svg";
 import CloseIcon from "@icons/close.svg";
 
 interface Props {
   page?: "store" | "community" | "profile" | "library";
 }
 
-const navItems = [
-  { id: "store", label: "Магазин", href: "/store" },
-  { id: "community", label: "Сообщество", href: "/community" },
-  { id: "library", label: "Библиотека", href: "/library" },
-  { id: "profile", label: "Профиль", href: "/profile" },
+const { page = "store" } = Astro.props;
+
+const mainNavItems = [
+  { id: "store", label: "МАГАЗИН", href: "/store" },
+  { id: "community", label: "СООБЩЕСТВО", href: "/community" },
+  { id: "profile", label: "ПРОФИЛЬ", href: "/profile" },
 ];
 
-const { page } = Astro.props;
+const mobileQuickLinks = [
+  { label: "Каталог игр", href: "/store/browse" },
+  { label: "Список желаемого", href: "/store/wishlist" },
+  { label: "Корзина покупок", href: "/store/cart" },
+];
 ---
 
 <header
-  class="app-header sticky top-0 z-50 flex items-center justify-between gap-6 py-3 px-8 bg-(--app-color-bg-surface-10) border-b border-white/5 shadow-md"
+  class="app-header sticky top-0 z-50 h-[59px] w-full flex items-center justify-between gap-2 px-3 sm:px-4 lg:px-6 select-none"
+  x-data="{ mobileMenuOpen: false }"
+  @keydown.escape.window="mobileMenuOpen = false"
+  @click.outside="mobileMenuOpen = false"
   data-page={page}
+  data-cmp="AppHeader"
 >
-  <!-- Логотип и основная навигация -->
-  <div class="flex items-center gap-10">
+  <!-- Левая часть: мобильная кнопка меню, логотип Steam, главное меню -->
+  <div class="_left-group flex items-center gap-3 sm:gap-5 lg:gap-7 min-w-0">
+    <button
+      type="button"
+      class="_menu-toggle md:hidden h-[38px] w-[38px] flex items-center justify-center rounded-[3px] text-(--app-color-text-main) transition-all cursor-pointer shrink-0"
+      @click="mobileMenuOpen = !mobileMenuOpen"
+      :aria-expanded="mobileMenuOpen.toString()"
+      aria-controls="app-mobile-nav"
+      aria-label="Открыть меню навигации"
+    >
+      <span x-show="!mobileMenuOpen" class="inline-flex">
+        <MenuIcon class="w-5 h-5" />
+      </span>
+      <span x-show="mobileMenuOpen" x-cloak class="inline-flex">
+        <CloseIcon class="w-5 h-5" />
+      </span>
+    </button>
+
     <a
       href="/store"
-      class="steam-logo-link hover:opacity-90 transition-all hover:scale-102"
+      class="_logo flex items-center opacity-90 hover:opacity-100 transition-all shrink-0"
       aria-label="Steam Главная"
     >
-      <SteamLogo />
+      <SteamLogo class="h-4 sm:h-5 w-auto" />
     </a>
 
-    <nav class="app-nav">
-      <ul class="flex gap-8">
-        {navItems.map((item) => (
-          <li class="py-1">
-            <a
-              class="header-nav-link text-sm uppercase tracking-wide font-semibold transition-all duration-200 block pb-1 border-b-2"
-              class:list={[
-                page === item.id
-                  ? "text-(--app-color-primary) font-bold border-(--app-color-primary)"
-                  : "text-(--app-color-text-secondary) hover:text-(--app-color-text-primary) border-transparent",
-              ]}
-              href={item.href}
-            >
-              {item.label}
-            </a>
-          </li>
-        ))}
-      </ul>
+    <nav class="_client-nav hidden md:flex items-center gap-5 lg:gap-8" aria-label="Основная навигация Steam">
+      {mainNavItems.map((item) => (
+        <a
+          href={item.href}
+          class:list={[
+            "_nav-link relative py-1.5 text-[14px] lg:text-[16px] font-bold tracking-[0.06em] transition-colors whitespace-nowrap",
+            page === item.id
+              ? "is-active text-(--app-color-primary)"
+              : "text-(--app-color-text-main)/85 hover:text-(--app-color-text-main)",
+          ]}
+          aria-current={page === item.id ? "page" : undefined}
+        >
+          {item.label}
+        </a>
+      ))}
     </nav>
   </div>
 
-  <!-- Правая часть: живой поиск HTMX + Alpine, вишлист, корзина, профиль -->
-  <div class="flex items-center gap-4">
-    <!-- Поле быстрого поиска на Alpine.js и HTMX с CSS Anchor Positioning -->
-    <div
-      class="search-container"
-      x-data="{ open: false, query: '' }"
-      @click.outside="open = false"
-      @keydown.escape="open = false"
+  <!-- Правая часть: друзья, уведомления, профиль с балансом -->
+  <div class="_right-group flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+    <button
+      type="button"
+      class="_action-pill h-[37px] w-[38px] sm:w-[46px] lg:w-[50px] flex items-center justify-center rounded-[3px] text-(--app-color-text-dim) hover:text-white transition-all cursor-pointer"
+      aria-label="Список друзей и чат"
+      data-tooltip="Друзья и чат"
     >
-      <div class="search-input-wrap flex items-center bg-(--app-color-bg-highlight) border border-white/5 px-3.5 py-2 focus-within:border-(--app-color-primary)/40 transition-colors">
-        <span class="text-(--app-color-text-secondary) mr-2.5">
-          <SearchIcon class="w-4 h-4" />
-        </span>
-        <input
-          id="global-search-input"
-          type="text"
-          name="q"
-          placeholder="Поиск по 20 играм..."
-          autocomplete="off"
-          x-model="query"
-          @focus="if(query.trim()) open = true"
-          @input="open = true"
-          hx-get="/partials/search"
-          hx-trigger="input changed delay:200ms"
-          hx-target="#search-results-list"
-          class="bg-transparent text-sm text-(--app-color-text-primary) placeholder-(--app-color-text-secondary) focus:outline-none w-48 focus:w-64 transition-all"
-        />
-        <button
-          type="button"
-          x-show="query.length > 0"
-          x-cloak
-          @click="query = ''; open = false"
-          class="text-gray-400 hover:text-white px-1"
-          aria-label="Очистить поиск"
-        >
-          <CloseIcon class="w-3.5 h-3.5" />
-        </button>
-      </div>
+      <UsersIcon class="w-4 h-4" />
+    </button>
 
-      <!-- Выпадающий список результатов через CSS Anchor Positioning -->
-      <div
-        id="search-dropdown"
-        x-show="open && query.trim().length > 0"
-        x-cloak
-        x-transition:enter="transition ease-out duration-150"
-        x-transition:enter-start="opacity-0 -translate-y-1"
-        x-transition:enter-end="opacity-100 translate-y-0"
-        x-transition:leave="transition ease-in duration-100"
-        x-transition:leave-start="opacity-100"
-        x-transition:leave-end="opacity-0"
-        class="search-anchor-popover w-84 bg-(--app-color-bg-surface-10) border border-white/5 shadow-2xl max-h-96 overflow-y-auto"
-      >
-        <div id="search-results-list" class="divide-y divide-white/5">
-          <!-- Загружается сервером через HTMX -->
-        </div>
-      </div>
-    </div>
-
-    <!-- Список желаемого в естественном потоке -->
-    <a
-      href="/store/wishlist"
-      class="header-icon-btn flex items-center gap-2 px-3 py-2 bg-white/[0.04] hover:bg-white/10 text-(--app-color-text-secondary) hover:text-red-400 transition-all duration-200 hover:-translate-y-0.5 border border-white/5"
-      title="Список желаемого"
+    <button
+      type="button"
+      class="_action-pill relative h-[37px] w-[38px] sm:w-[46px] lg:w-[50px] flex items-center justify-center rounded-[3px] text-(--app-color-text-dim) hover:text-white transition-all cursor-pointer"
+      aria-label="Уведомления"
+      data-tooltip="1 новое уведомление"
     >
-      <HeartIcon class="w-4 h-4" />
-      <span
-        data-wishlist-counter
-        class="bg-red-600 text-white text-[11px] font-bold px-1.5 py-0.5 min-w-[18px] text-center"
-      >
-        0
+      <BellIcon class="w-4 h-4" />
+      <span class="_badge absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-(--app-color-accent-green) text-(--app-color-bg-main) text-[10px] font-extrabold flex items-center justify-center tabular-nums">
+        1
       </span>
-    </a>
+    </button>
 
-    <!-- Корзина в естественном потоке -->
-    <a
-      href="/store/cart"
-      class="header-icon-btn flex items-center gap-2 px-3 py-2 bg-white/[0.04] hover:bg-white/10 text-(--app-color-text-secondary) hover:text-(--app-color-accent-success) transition-all duration-200 hover:-translate-y-0.5 border border-white/5"
-      title="Корзина"
-    >
-      <CartIcon class="w-4 h-4" />
-      <span
-        data-cart-counter
-        class="bg-(--app-color-accent-success) text-black text-[11px] font-bold px-1.5 py-0.5 min-w-[18px] text-center"
-      >
-        0
-      </span>
-    </a>
-
-    <!-- Мини-профиль пользователя со стековой Grid-раскладкой аватара -->
     <a
       href="/profile"
-      class="flex items-center gap-3 px-3 py-1.5 bg-white/[0.04] hover:bg-white/10 border border-white/5 hover:border-white/10 transition-all duration-200 hover:-translate-y-0.5"
-      title="Открыть профиль"
+      class="_user-pill h-[39px] px-1.5 sm:px-2.5 flex items-center gap-2 sm:gap-2.5 rounded-[3px] transition-all cursor-pointer"
+      aria-label="Профиль пользователя"
     >
-      <div class="grid grid-cols-1 grid-rows-1 w-8 h-8 shrink-0">
+      <span class="_avatar-wrap relative inline-flex shrink-0">
         <img
-          src="https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/header.jpg"
-          alt="Avatar"
-          class="col-start-1 row-start-1 w-full h-full object-cover border border-white/5"
+          src="/images/games/1091500/header.webp"
+          alt="Аватар пользователя"
+          class="w-[30px] h-[30px] rounded-[2px] object-cover bg-black"
         />
-        <span class="col-start-1 row-start-1 self-end justify-self-end w-2.5 h-2.5 bg-emerald-400 border border-black"></span>
-      </div>
-      <div class="flex flex-col text-left">
-        <span class="text-sm font-bold leading-tight text-white">GamerPro</span>
-        <span class="text-xs text-sky-400 font-medium">Уровень 42</span>
-      </div>
+        <span class="_online-dot" aria-hidden="true"></span>
+      </span>
+      <span class="hidden sm:inline text-[13px] font-semibold text-(--app-color-text-main)">
+        Игрок
+      </span>
+      <span class="_balance hidden sm:inline text-[13px] font-semibold tabular-nums">
+        420 ₽
+      </span>
+      <ChevronDownIcon class="hidden sm:block w-3.5 h-3.5 text-(--app-color-text-dim)" />
     </a>
   </div>
+
+  <!-- Мобильная выдвижная панель навигации (< md) -->
+  <nav
+    id="app-mobile-nav"
+    x-show="mobileMenuOpen"
+    x-cloak
+    x-transition:enter="transition ease-out duration-200"
+    x-transition:enter-start="opacity-0 -translate-y-2"
+    x-transition:enter-end="opacity-100 translate-y-0"
+    x-transition:leave="transition ease-in duration-150"
+    x-transition:leave-start="opacity-100 translate-y-0"
+    x-transition:leave-end="opacity-0 -translate-y-2"
+    class="_mobile-drawer md:hidden absolute top-full inset-x-0 z-50 p-4 flex flex-col gap-4"
+    aria-label="Мобильная навигация Steam"
+  >
+    <div class="flex flex-col gap-1.5">
+      {mainNavItems.map((item) => (
+        <a
+          href={item.href}
+          @click="mobileMenuOpen = false"
+          class:list={[
+            "_mobile-nav-link flex items-center justify-between px-4 py-3 rounded-[4px] text-[15px] font-bold tracking-[0.06em] transition-all",
+            page === item.id
+              ? "is-active text-(--app-color-primary)"
+              : "text-(--app-color-text-main) hover:text-(--app-color-primary)",
+          ]}
+          aria-current={page === item.id ? "page" : undefined}
+        >
+          <span>{item.label}</span>
+          <span class="text-xs opacity-60" aria-hidden="true">→</span>
+        </a>
+      ))}
+    </div>
+
+    <div class="_mobile-divider" aria-hidden="true"></div>
+
+    <div class="grid grid-cols-[repeat(auto-fit,minmax(130px,1fr))] gap-2">
+      {mobileQuickLinks.map((link) => (
+        <a
+          href={link.href}
+          @click="mobileMenuOpen = false"
+          class="_mobile-quick-link px-3 py-2.5 rounded-[4px] text-[13px] font-medium text-(--app-color-text-secondary) hover:text-(--app-color-text-main) transition-all text-center"
+        >
+          {link.label}
+        </a>
+      ))}
+    </div>
+
+    <div class="_mobile-account sm:hidden flex items-center justify-between px-3.5 py-2.5 rounded-[4px]">
+      <span class="text-[13px] font-semibold text-(--app-color-text-main)">Игрок • В сети</span>
+      <span class="_balance text-[13px] font-bold tabular-nums">Баланс: 420 ₽</span>
+    </div>
+  </nav>
 </header>
 
 <style>
-  /* CSS Anchor Positioning для выпадающего поиска без абсолютного позиционирования */
-  .search-input-wrap {
-    anchor-name: --search-bar;
+  .app-header {
+    background: rgba(11, 16, 23, 0.78);
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+    transition:
+      background-color var(--app-duration-normal) ease,
+      box-shadow var(--app-duration-normal) ease;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      bottom: 0;
+      height: 1px;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(102, 192, 244, 0.22) 25%,
+        rgba(164, 212, 255, 0.35) 50%,
+        rgba(102, 192, 244, 0.22) 75%,
+        transparent 100%
+      );
+      opacity: 0.35;
+      pointer-events: none;
+      transition: opacity var(--app-duration-normal) ease;
+    }
+
+    &.is-scrolled {
+      background: rgba(8, 12, 18, 0.94);
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.72);
+
+      &::after {
+        opacity: 0.9;
+      }
+    }
+
+    & ._menu-toggle {
+      background: rgba(24, 32, 44, 0.78);
+      box-shadow: var(--app-edge-specular);
+
+      &:hover {
+        background: rgba(36, 48, 66, 0.92);
+        box-shadow: var(--app-edge-specular-hover);
+      }
+    }
+
+    & ._logo:hover {
+      filter: drop-shadow(0 0 10px rgba(102, 192, 244, 0.4));
+    }
+
+    & ._nav-link {
+      font-family: var(--app-font-display);
+      text-decoration: none;
+
+      &::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -2px;
+        height: 2px;
+        border-radius: 9999px;
+        background: linear-gradient(90deg, #66c0f4, #a4dcff);
+        box-shadow: 0 0 12px rgba(102, 192, 244, 0.75);
+        transform: scaleX(0);
+        transform-origin: center;
+        transition: transform var(--app-duration-normal) var(--app-ease-luxury);
+      }
+
+      &:hover::after {
+        transform: scaleX(0.55);
+      }
+
+      &.is-active {
+        text-shadow: 0 0 18px rgba(102, 192, 244, 0.45);
+
+        &::after {
+          transform: scaleX(1);
+        }
+      }
+    }
+
+    & ._action-pill,
+    & ._user-pill {
+      background: rgba(24, 32, 44, 0.78);
+      box-shadow: var(--app-edge-specular);
+      text-decoration: none;
+
+      &:hover {
+        background: rgba(36, 48, 66, 0.92);
+        box-shadow: var(--app-edge-specular-hover), 0 4px 14px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    & ._badge {
+      box-shadow: 0 0 10px rgba(161, 205, 68, 0.55);
+    }
+
+    & ._online-dot {
+      position: absolute;
+      right: -2px;
+      bottom: -2px;
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      background: var(--app-color-primary);
+      box-shadow: 0 0 0 2px #141b25, 0 0 8px rgba(102, 192, 244, 0.8);
+    }
+
+    & ._balance {
+      color: var(--app-color-accent-yellow);
+    }
+
+    & ._mobile-drawer {
+      background: rgba(11, 16, 24, 0.97);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      box-shadow:
+        inset 0 1px 0 rgba(168, 216, 255, 0.1),
+        0 20px 44px rgba(0, 0, 0, 0.78);
+    }
+
+    & ._mobile-nav-link {
+      font-family: var(--app-font-display);
+      text-decoration: none;
+      background: rgba(20, 28, 40, 0.65);
+      box-shadow: var(--app-edge-specular);
+
+      &.is-active {
+        background: rgba(30, 48, 74, 0.85);
+        box-shadow: var(--app-edge-specular-hover);
+      }
+    }
+
+    & ._mobile-divider {
+      height: 1px;
+      background: rgba(128, 176, 224, 0.12);
+    }
+
+    & ._mobile-quick-link {
+      text-decoration: none;
+      background: rgba(20, 28, 40, 0.5);
+      box-shadow: var(--app-edge-specular);
+    }
+
+    & ._mobile-account {
+      background: rgba(20, 28, 40, 0.65);
+      box-shadow: var(--app-edge-specular);
+    }
   }
 
-  .search-anchor-popover {
-    position: fixed;
-    position-anchor: --search-bar;
-    top: anchor(bottom);
-    right: anchor(right);
-    margin-top: 6px;
-    z-index: 50;
+  /* Scroll-Driven Elevation для шапки при прокрутке */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+      @keyframes appHeaderElevate {
+        from {
+          background: rgba(11, 16, 23, 0.74);
+          box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+        }
+        to {
+          background: rgba(8, 12, 18, 0.95);
+          box-shadow: 0 14px 36px rgba(0, 0, 0, 0.78);
+        }
+      }
+
+      .app-header {
+        animation: appHeaderElevate auto linear both;
+        animation-timeline: scroll(block root);
+        animation-range: 0px 120px;
+      }
+    }
   }
 </style>

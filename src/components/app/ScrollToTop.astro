@@ -1,0 +1,117 @@
+---
+// Плавающая кнопка возврата наверх с появлением при прокрутке (Scroll To Top)
+import ChevronDownIcon from "@icons/chevron-down.svg";
+
+export interface Props {
+  id?: string;
+  class?: string;
+  style?: string;
+}
+
+const { id = "app-scroll-to-top", class: className, style } = Astro.props;
+---
+
+<button
+  {...(id && { id })}
+  type="button"
+  class:list={["app-scroll-to-top +sheen-effect", className]}
+  aria-label="Прокрутить страницу наверх"
+  data-tooltip="Наверх"
+  {...(style && { style })}
+  data-cmp="ScrollToTop"
+>
+  <ChevronDownIcon class="_icon w-5 h-5" />
+</button>
+
+<style>
+  .app-scroll-to-top {
+    position: fixed;
+    bottom: 26px;
+    left: 26px;
+    z-index: 55;
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: var(--app-radius-container);
+    background: linear-gradient(155deg, rgba(25, 35, 52, 0.9) 0%, rgba(12, 18, 28, 0.94) 100%);
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    color: var(--app-color-text-main);
+    box-shadow: var(--app-edge-specular-hover), var(--app-shadow-lg);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0;
+    translate: 0 20px;
+    scale: 0.88;
+    pointer-events: none;
+    transition:
+      opacity var(--app-duration-normal) var(--app-ease-luxury),
+      translate var(--app-duration-normal) var(--app-ease-luxury),
+      scale var(--app-duration-normal) var(--app-ease-luxury),
+      color var(--app-duration-fast) ease,
+      box-shadow var(--app-duration-normal) ease,
+      transform var(--app-duration-fast) var(--app-ease-out);
+
+    & ._icon {
+      transform: rotate(180deg);
+      transition: transform var(--app-duration-fast) var(--app-ease-out);
+    }
+
+    &.is-visible {
+      opacity: 1;
+      translate: 0 0;
+      scale: 1;
+      pointer-events: auto;
+    }
+
+    &:hover {
+      color: var(--app-color-primary);
+      transform: translateY(-3px);
+      box-shadow: var(--app-edge-specular-hover), var(--app-shadow-xl), var(--app-shadow-glow);
+
+      & ._icon {
+        transform: rotate(180deg) translateY(2px);
+      }
+    }
+
+    &:active {
+      transform: scale(0.95);
+    }
+  }
+
+  @media (max-width: 639px) {
+    .app-scroll-to-top {
+      bottom: 16px;
+      left: 16px;
+      width: 40px;
+      height: 40px;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+      @keyframes appRevealTopBtn {
+        from {
+          opacity: 0;
+          translate: 0 22px;
+          scale: 0.86;
+          pointer-events: none;
+        }
+        to {
+          opacity: 1;
+          translate: 0 0;
+          scale: 1;
+          pointer-events: auto;
+        }
+      }
+
+      .app-scroll-to-top {
+        animation: appRevealTopBtn auto linear both;
+        animation-timeline: scroll(block root);
+        animation-range: 240px 440px;
+      }
+    }
+  }
+</style>

@@ -1,0 +1,58 @@
+---
+// Индикатор прогресса прокрутки страницы (Scroll Progress Bar)
+export interface Props {
+  id?: string;
+  class?: string;
+  style?: string;
+}
+
+const { id = "app-scroll-progress", class: className, style } = Astro.props;
+---
+
+<div
+  {...(id && { id })}
+  class:list={["app-scroll-progress", className]}
+  aria-hidden="true"
+  {...(style && { style })}
+  data-cmp="ScrollProgress"
+>
+</div>
+
+<style>
+  .app-scroll-progress {
+    position: fixed;
+    top: 59px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    z-index: 60;
+    pointer-events: none;
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+    background: linear-gradient(
+      90deg,
+      var(--app-color-secondary, #4b619b) 0%,
+      var(--app-color-primary, #66c0f4) 55%,
+      var(--app-color-accent-green, #a1cd44) 100%
+    );
+    box-shadow: 0 0 12px rgba(102, 192, 244, 0.55);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+      @keyframes appGrowScrollProgress {
+        from {
+          transform: scaleX(0);
+        }
+        to {
+          transform: scaleX(1);
+        }
+      }
+
+      .app-scroll-progress {
+        animation: appGrowScrollProgress auto linear both;
+        animation-timeline: scroll(block root);
+      }
+    }
+  }
+</style>

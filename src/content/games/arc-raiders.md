@@ -11,16 +11,16 @@
     { "base": 39.99, "current": 39.99, "currency": "USD", "discount": null },
   "images":
     {
-      "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/1808500/header.jpg",
-      "capsule": "https://cdn.cloudflare.steamstatic.com/steam/apps/1808500/capsule_616x353.jpg",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/1808500/page_bg_generated_v6b.jpg",
+      "header": "/images/games/1808500/header.webp",
+      "capsule": "/images/games/1808500/capsule.webp",
+      "background": "/images/games/1808500/background.webp",
     },
   "screenshots":
     [
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/1808500/1763664f3ea80080867eafa751685b7feec950c8/ss_1763664f3ea80080867eafa751685b7feec950c8.1920x1080.jpg?t=1794215815",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/1808500/5188aa2b07920afe9753409ea9fe3d1324cfc294/ss_5188aa2b07920afe9753409ea9fe3d1324cfc294.1920x1080.jpg?t=1794215815",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/1808500/155fc161a45949e61f41e473282f9ed7ec221efe/ss_155fc161a45949e61f41e473282f9ed7ec221efe.1920x1080.jpg?t=1794215815",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/1808500/cb49dfbcd7175c86e297b35ffc54cf779708f0ae/ss_cb49dfbcd7175c86e297b35ffc54cf779708f0ae.1920x1080.jpg?t=1794215815",
+      "/images/games/1808500/ss_1.webp",
+      "/images/games/1808500/ss_2.webp",
+      "/images/games/1808500/ss_3.webp",
+      "/images/games/1808500/ss_4.webp",
     ],
   "genres": ["Экшен", "Бесплатно"],
   "description":

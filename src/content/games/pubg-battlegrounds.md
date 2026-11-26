@@ -11,16 +11,16 @@
     { "base": 29.99, "current": 29.99, "currency": "USD", "discount": null },
   "images":
     {
-      "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/578080/header.jpg",
-      "capsule": "https://cdn.cloudflare.steamstatic.com/steam/apps/578080/capsule_616x353.jpg",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/578080/page_bg_generated_v6b.jpg",
+      "header": "/images/games/578080/header.webp",
+      "capsule": "/images/games/578080/capsule.webp",
+      "background": "/images/games/578080/background.webp",
     },
   "screenshots":
     [
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/578080/c16e2f2d122cae77a1cbaca19263df0f2d2214fa/ss_c16e2f2d122cae77a1cbaca19263df0f2d2214fa.1920x1080.jpg?t=1792718193",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/578080/aa1c51a9b45c88e770b443d8d3cd28f3024b0760/ss_aa1c51a9b45c88e770b443d8d3cd28f3024b0760.1920x1080.jpg?t=1792718193",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/578080/bf9b3de5896d4ec7ef9531938b26946cded81fdf/ss_bf9b3de5896d4ec7ef9531938b26946cded81fdf.1920x1080.jpg?t=1792718193",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/578080/faa4f9f6caa9613f07fd1193a143f66e0fac489c/ss_faa4f9f6caa9613f07fd1193a143f66e0fac489c.1920x1080.jpg?t=1792718193",
+      "/images/games/578080/ss_1.webp",
+      "/images/games/578080/ss_2.webp",
+      "/images/games/578080/ss_3.webp",
+      "/images/games/578080/ss_4.webp",
     ],
   "genres": ["Экшен", "Королевская битва", "Шутер"],
   "description":

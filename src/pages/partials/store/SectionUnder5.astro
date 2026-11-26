@@ -1,0 +1,27 @@
+---
+// Секция «Дешевле 400 ₽» по макету Figma (node 426:3674)
+export const partial = true;
+
+import StoreSection from "@/components/store/StoreSection.astro";
+import ProductCard from "@/components/ui/card/ProductCard.astro";
+import { getUnder5Games } from "@/lib/games";
+
+const games = await getUnder5Games();
+---
+
+<div class="app-section-under5" data-cmp="SectionUnder5">
+  <StoreSection
+    title="Дешевле 400 ₽"
+    href="/store/browse?filter=discount"
+    moreText="Смотреть все"
+    hasArrows={true}
+    hasIndicators={true}
+    indicatorCount={4}
+  >
+    <div class="grid grid-cols-1 md:grid-cols-[repeat(2,minmax(0,1fr))] lg:grid-cols-[repeat(3,minmax(0,1fr))] gap-5">
+      {games.map((game) => (
+        <ProductCard productId={game.id} />
+      ))}
+    </div>
+  </StoreSection>
+</div>

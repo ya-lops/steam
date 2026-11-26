@@ -15,18 +15,27 @@ if (!commentText) {
 }
 ---
 
-<div class="p-3.5 bg-white/5 border border-white/5 flex gap-3 animate-fade-in-up">
+<div class="profile-comment-item p-3.5 rounded-[4px] flex gap-3 animate-fade-in-up">
   <img
-    src="https://cdn.cloudflare.steamstatic.com/steam/apps/1091500/header.jpg"
-    alt="You"
-    class="w-8 h-8 object-cover border border-white/5 shrink-0"
+    src="/images/games/1091500/header.webp"
+    alt="GamerPro"
+    class="w-9 h-9 object-cover rounded-[3px] shrink-0 bg-black/60"
     loading="lazy"
   />
   <div class="flex-1 min-w-0">
-    <div class="flex items-center gap-2">
-      <span class="text-xs font-bold text-sky-400">GamerPro (Вы)</span>
-      <span class="text-xs text-gray-500">Только что (через HTMX)</span>
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="text-[13px] font-bold text-(--app-color-primary)">GamerPro (Вы)</span>
+      <span class="text-[11px] text-(--app-color-text-dim)">Только что</span>
     </div>
-    <p class="text-xs text-gray-300 mt-1 break-words">{commentText}</p>
+    <p class="text-[13px] text-(--app-color-text-secondary) mt-1 break-words leading-relaxed">
+      {commentText}
+    </p>
   </div>
 </div>
+
+<style>
+  .profile-comment-item {
+    background: rgba(14, 20, 30, 0.72);
+    box-shadow: var(--app-edge-specular);
+  }
+</style>

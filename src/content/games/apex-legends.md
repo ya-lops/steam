@@ -10,16 +10,16 @@
   "price": { "base": 0, "current": 0, "currency": "USD", "discount": null },
   "images":
     {
-      "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/1172470/header.jpg",
-      "capsule": "https://cdn.cloudflare.steamstatic.com/steam/apps/1172470/capsule_616x353.jpg",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/1172470/page_bg_generated_v6b.jpg",
+      "header": "/images/games/1172470/header.webp",
+      "capsule": "/images/games/1172470/capsule.webp",
+      "background": "/images/games/1172470/background.webp",
     },
   "screenshots":
     [
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/1172470/61bab081f3fdc1373da42fa962497ed2ea760890/ss_61bab081f3fdc1373da42fa962497ed2ea760890.1920x1080.jpg?t=1794339458",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/1172470/51c8778e7d61d7834436c2e68084b17243711505/ss_51c8778e7d61d7834436c2e68084b17243711505.1920x1080.jpg?t=1794339458",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/1172470/f591a8185a61079f0d43ef2a59002f00ef496ffd/ss_f591a8185a61079f0d43ef2a59002f00ef496ffd.1920x1080.jpg?t=1794339458",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/1172470/756eb71fa6a7f567f132d26c8bfea5c2ff0dee0d/ss_756eb71fa6a7f567f132d26c8bfea5c2ff0dee0d.1920x1080.jpg?t=1794339458",
+      "/images/games/1172470/ss_1.webp",
+      "/images/games/1172470/ss_2.webp",
+      "/images/games/1172470/ss_3.webp",
+      "/images/games/1172470/ss_4.webp",
     ],
   "genres":
     ["Бесплатно", "Королевская битва", "Шутер от первого лица", "Мультиплеер"],

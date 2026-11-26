@@ -1,41 +1,68 @@
 ---
-// Метка/тег жанра игры (Product Tag)
-interface Props {
+// Метка/тег жанра игры (Product Tag) по дизайн-системе Figma (node 280:203)
+export interface Props {
+  id?: string;
   size?: "small" | "medium";
   href?: string;
+  class?: string;
+  style?: string;
+  [key: string]: any;
 }
 
-const { size = "medium", href } = Astro.props;
+const {
+  id,
+  size = "medium",
+  href,
+  class: className,
+  style,
+  ...rest
+} = Astro.props;
+
 const Tag = href ? "a" : "div";
 ---
 
 <Tag
-  {href}
-  class="app-product-tag border border-white/5 cursor-pointer"
+  {...(id && { id })}
   class:list={[
-    size === "small" ? "text-xs py-1 px-2.5" : "text-sm py-1.5 px-3",
+    "app-product-tag inline-flex items-center font-medium rounded-[3px] cursor-pointer select-none",
+    `as-${size}`,
+    className,
   ]}
+  {...(href && { href })}
+  {...rest}
+  {...(style && { style })}
+  data-cmp="ProductTag"
 >
   <slot />
 </Tag>
 
 <style>
   .app-product-tag {
-    display: inline-flex;
-    align-items: center;
-    background: rgba(255, 255, 255, 0.04);
-    color: var(--app-color-text-secondary);
-    font-weight: 500;
+    background: rgba(26, 35, 48, 0.85);
+    color: var(--app-color-text-dim);
+    box-shadow: inset 0 0 0 1px rgba(128, 176, 224, 0.08);
+    line-height: 1;
+    text-decoration: none;
     transition:
-      color 0.2s,
-      border-color 0.2s,
-      background-color 0.2s,
-      transform 0.15s;
+      background var(--app-duration-fast) ease,
+      color var(--app-duration-fast) ease,
+      box-shadow var(--app-duration-fast) ease,
+      transform var(--app-duration-fast) var(--app-ease-out);
+
+    &.as-small {
+      padding: 5px 9px;
+      font-size: 11px;
+    }
+
+    &.as-medium {
+      padding: 7px 11px;
+      font-size: 12px;
+    }
 
     &:hover {
-      color: #ffffff;
-      background: rgba(255, 255, 255, 0.08);
-      border-color: rgba(102, 192, 244, 0.25);
+      background: rgba(42, 58, 82, 0.92);
+      color: var(--app-color-text-main);
+      box-shadow: inset 0 0 0 1px rgba(102, 192, 244, 0.32), 0 0 12px rgba(102, 192, 244, 0.14);
       transform: translateY(-1px);
     }
   }

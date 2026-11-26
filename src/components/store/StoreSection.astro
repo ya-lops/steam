@@ -1,26 +1,220 @@
 ---
-// Секция витрины магазина (Store Section)
+// Секция витрины магазина (Store Section) по дизайн-системе Figma (node 426:3536, Frame 112)
+import ArrowLeftIcon from "@icons/arrow-left.svg";
+import ArrowRightIcon from "@icons/arrow-right.svg";
+
 interface Props {
+  id?: string;
   title: string;
   href?: string;
+  moreText?: string;
+  hasArrows?: boolean;
+  hasIndicators?: boolean;
+  indicatorCount?: number;
+  scrollable?: boolean;
+  class?: string;
+  style?: string;
 }
 
-const { title, href } = Astro.props;
+const {
+  id,
+  title,
+  href,
+  moreText = "Смотреть все",
+  hasArrows = false,
+  hasIndicators = false,
+  indicatorCount = 4,
+  scrollable = false,
+  class: className,
+  style,
+} = Astro.props;
 ---
 
-<section class="app-store-section">
-  <header class="flex justify-between items-center mb-4">
-    <div class="_title uppercase text-base md:text-lg font-bold text-white tracking-wide">
-      {title}
+<section
+  {...(id && { id })}
+  class:list={["app-store-section +scroll-reveal flex flex-col gap-5", className]}
+  {...(style && { style })}
+  data-cmp="StoreSection"
+>
+  <!-- Заголовок секции -->
+  <header class="_header flex flex-wrap justify-between items-center gap-3">
+    <div class="_title-wrap flex items-center gap-2.5 sm:gap-3 min-w-0">
+      <span class="_accent-bar +scroll-accent shrink-0" aria-hidden="true"></span>
+      <h2 class="_title +scroll-title text-[16px] sm:text-[18px] md:text-[20px] font-bold text-(--app-color-text-main) tracking-wide leading-snug">
+        {title}
+      </h2>
     </div>
+
     {href && (
       <a
-        {href}
-        class="text-xs font-semibold px-3 py-1.5 bg-white/5 hover:bg-white/10 text-gray-300 hover:text-white border border-white/10 transition-colors"
+        href={href}
+        class="_see-more +sheen-effect inline-flex items-center gap-1.5 sm:gap-2 rounded-[3px] px-3 sm:px-4 py-1.5 text-[13px] sm:text-[14px] font-medium text-(--app-color-text-dim) hover:text-(--app-color-text-main) transition-all cursor-pointer shrink-0"
+        aria-label={`Смотреть все: ${title}`}
       >
-        Смотреть все →
+        <span>{moreText}</span>
+        <span class="_see-arrow" aria-hidden="true">→</span>
       </a>
     )}
   </header>
-  <slot />
+
+  {hasArrows ? (
+    <div class="_carousel-frame +glass-panel p-3 sm:p-4 md:p-5 flex items-center gap-2 sm:gap-3 relative">
+      <button
+        type="button"
+        class="_arrow-btn _arrow-prev hidden sm:flex shrink-0 w-9 h-9 items-center justify-center rounded-[3px] text-(--app-color-text-dim) hover:text-white transition-all cursor-pointer"
+        data-carousel-dir="-1"
+        aria-label="Предыдущий слайд"
+      >
+        <ArrowLeftIcon class="w-5 h-5" />
+      </button>
+
+      <div
+        class:list={["_carousel-content flex-1 min-w-0", scrollable && "is-scrollable"]}
+        data-carousel-track
+      >
+        <slot />
+      </div>
+
+      <button
+        type="button"
+        class="_arrow-btn _arrow-next hidden sm:flex shrink-0 w-9 h-9 items-center justify-center rounded-[3px] text-(--app-color-text-dim) hover:text-white transition-all cursor-pointer"
+        data-carousel-dir="1"
+        aria-label="Следующий слайд"
+      >
+        <ArrowRightIcon class="w-5 h-5" />
+      </button>
+    </div>
+  ) : (
+    <div class="_content">
+      <slot />
+    </div>
+  )}
+
+  {hasIndicators && (
+    <div class="_indicators flex items-center justify-center gap-2.5 pt-1">
+      {Array.from({ length: indicatorCount }).map((_, idx) => (
+        <button
+          type="button"
+          class:list={[
+            "_indicator-bar h-2 rounded-[40px] transition-all cursor-pointer",
+            idx === 0 && "is-active",
+          ]}
+          data-carousel-indicator={idx}
+          aria-current={idx === 0 ? "true" : "false"}
+          aria-label={`Страница ${idx + 1} раздела ${title}`}
+        />
+      ))}
+    </div>
+  )}
 </section>
+
+<style>
+  .app-store-section {
+    & ._title {
+      font-family: var(--app-font-display);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+    }
+
+    & ._accent-bar {
+      width: 3px;
+      height: 20px;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, #66c0f4 0%, #4b619b 100%);
+      box-shadow: 0 0 12px rgba(102, 192, 244, 0.65);
+    }
+
+    & ._see-more {
+      text-decoration: none;
+      background: rgba(18, 25, 36, 0.55);
+      box-shadow: var(--app-edge-specular);
+
+      &:hover {
+        background: rgba(30, 42, 62, 0.85);
+        box-shadow: var(--app-edge-specular-hover), 0 0 16px rgba(102, 192, 244, 0.16);
+
+        & ._see-arrow {
+          transform: translateX(3px);
+          color: var(--app-color-primary);
+        }
+      }
+    }
+
+    & ._see-arrow {
+      display: inline-block;
+      transition: transform var(--app-duration-fast) var(--app-ease-out), color var(--app-duration-fast) ease;
+    }
+
+    & ._arrow-btn {
+      background: rgba(14, 20, 29, 0.6);
+      box-shadow: var(--app-edge-specular);
+
+      &:hover {
+        background: rgba(34, 48, 70, 0.92);
+        box-shadow: var(--app-edge-specular-hover), var(--app-shadow-glow);
+        transform: scale(1.06);
+      }
+
+      &:active {
+        transform: scale(0.95);
+      }
+    }
+
+    & ._carousel-content {
+      overflow: visible;
+
+      &.is-scrollable {
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        padding-block: 18px;
+        margin-block: -18px;
+        padding-inline: 6px;
+        margin-inline: -6px;
+
+        @media (hover: none) {
+          scroll-snap-type: x proximity;
+          scroll-padding-inline: 6px;
+        }
+
+        &::-webkit-scrollbar {
+          display: none;
+        }
+      }
+
+      &.is-switching {
+        @media (prefers-reduced-motion: no-preference) {
+          animation: sectionPulseSwitch 340ms var(--app-ease-luxury);
+        }
+      }
+    }
+
+    & ._indicator-bar {
+      width: 32px;
+      border: none;
+      background: rgba(16, 23, 34, 0.9);
+      box-shadow: inset 0 0 0 1px rgba(128, 176, 224, 0.12);
+
+      &:hover {
+        background: rgba(75, 97, 155, 0.55);
+      }
+
+      &.is-active {
+        width: 44px;
+        background: linear-gradient(90deg, #4b619b 0%, #66c0f4 100%);
+        box-shadow: 0 0 14px rgba(102, 192, 244, 0.5);
+      }
+    }
+  }
+
+  @keyframes sectionPulseSwitch {
+    0% {
+      opacity: 0.72;
+      transform: translateX(8px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+</style>

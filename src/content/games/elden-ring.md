@@ -11,16 +11,16 @@
     { "base": 59.99, "current": 41.99, "currency": "USD", "discount": 30 },
   "images":
     {
-      "header": "https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/header.jpg",
-      "capsule": "https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/capsule_616x353.jpg",
-      "background": "https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/page_bg_generated_v6b.jpg",
+      "header": "/images/games/1245620/header.webp",
+      "capsule": "/images/games/1245620/capsule.webp",
+      "background": "/images/games/1245620/background.webp",
     },
   "screenshots":
     [
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/ss_943bf6fe62352757d9070c1d33e50b92fe8539f1.1920x1080.jpg?t=1790290043",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/ss_dcdac9e4b26ac0ee5248bfd2967d764fd00cdb42.1920x1080.jpg?t=1790290043",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/ss_3c41384a24d86dddd58a8f61db77f9dc0bfda8b5.1920x1080.jpg?t=1790290043",
-      "https://cdn.cloudflare.steamstatic.com/steam/apps/1245620/ss_e0316c76f8197405c1312d072b84331dd735d60b.1920x1080.jpg?t=1790290043",
+      "/images/games/1245620/ss_1.webp",
+      "/images/games/1245620/ss_2.webp",
+      "/images/games/1245620/ss_3.webp",
+      "/images/games/1245620/ss_4.webp",
     ],
   "genres": ["Souls-like", "Темное фэнтези", "Открытый мир", "Экшен"],
   "description":

@@ -1,0 +1,211 @@
+---
+// Карточка публикации сообщества (Community Post Card) в стиле обсидианового стекла
+import ProductTag from "@/components/ui/ProductTag.astro";
+import Button from "@/components/ui/Button.astro";
+import HeartWishIcon from "@icons/heart.svg";
+import ChatIcon from "@icons/chat.svg";
+
+export interface Props {
+  id?: string;
+  author: string;
+  avatar: string;
+  game: string;
+  gameId?: number;
+  image: string;
+  caption: string;
+  likes: number;
+  comments: number;
+  timeAgo?: string;
+  class?: string;
+  style?: string;
+}
+
+const {
+  id,
+  author,
+  avatar,
+  game,
+  gameId,
+  image,
+  caption,
+  likes,
+  comments,
+  timeAgo = "3 ч. назад",
+  class: className,
+  style,
+} = Astro.props;
+---
+
+<article
+  {...(id && { id })}
+  class:list={[
+    "app-community-post +spotlight-surface +scroll-card rounded-[5px] p-4 sm:p-5 md:p-6 flex flex-col gap-4 relative",
+    className,
+  ]}
+  x-data={`{ liked: false, likes: ${likes} }`}
+  {...(style && { style })}
+  data-cmp="CommunityPostCard"
+>
+  <!-- Шапка публикации -->
+  <header class="_header flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-3 min-w-0">
+      <img
+        src={avatar}
+        alt={author}
+        class="_avatar w-10 h-10 rounded-[3px] object-cover shrink-0 bg-black/60"
+        loading="lazy"
+      />
+      <div class="min-w-0">
+        <div class="_author text-[14px] font-bold text-(--app-color-text-main) truncate">
+          {author}
+        </div>
+        <div class="flex items-center gap-1.5 text-[12px] text-(--app-color-text-dim) truncate">
+          <span>играет в</span>
+          {gameId ? (
+            <a href={`/product/${gameId}`} class="_game-link font-semibold truncate">
+              {game}
+            </a>
+          ) : (
+            <span class="text-(--app-color-primary) font-semibold truncate">{game}</span>
+          )}
+        </div>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2 shrink-0">
+      <ProductTag size="small" href={gameId ? `/product/${gameId}` : "/store/browse"}>
+        {game}
+      </ProductTag>
+      <span class="text-[11px] text-(--app-color-text-dim) tabular-nums">{timeAgo}</span>
+    </div>
+  </header>
+
+  <!-- Медиа-превью скриншота -->
+  <div class="_media relative overflow-hidden rounded-[4px] bg-black/70 aspect-video group">
+    <img
+      src={image}
+      alt={caption}
+      class="_shot +scroll-img-parallax w-full h-full object-cover"
+      loading="lazy"
+    />
+    <div class="_media-vignette" aria-hidden="true"></div>
+  </div>
+
+  <!-- Описание -->
+  <p class="text-[14px] text-(--app-color-text-secondary) leading-relaxed">
+    {caption}
+  </p>
+
+  <!-- Панель реакций -->
+  <footer class="_footer flex flex-wrap items-center justify-between gap-3 pt-3">
+    <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+      <button
+        type="button"
+        class="_like-btn h-[34px] px-3 inline-flex items-center gap-2 rounded-[3px] text-[12px] font-semibold transition-all cursor-pointer"
+        :class="liked ? 'is-liked' : ''"
+        @click="liked = !liked; likes = liked ? likes + 1 : likes - 1; if(window.SteamStore) window.SteamStore.showToast(liked ? 'Вы оценили скриншот!' : 'Оценка отменена', 'info')"
+        aria-label="Оценить скриншот"
+      >
+        <HeartWishIcon class="w-4 h-4" />
+        <span class="tabular-nums" x-text="likes.toLocaleString('ru-RU')">
+          {likes.toLocaleString("ru-RU")}
+        </span>
+      </button>
+
+      <div class="_stat-pill h-[34px] px-3 inline-flex items-center gap-2 rounded-[3px] text-[12px] text-(--app-color-text-secondary)">
+        <ChatIcon class="w-4 h-4 text-(--app-color-primary)" />
+        <span class="tabular-nums">{comments} комментариев</span>
+      </div>
+    </div>
+
+    <Button
+      variant="tertiary"
+      size="small"
+      @click="if(window.SteamStore) window.SteamStore.showToast('Ссылка скопирована в буфер', 'info')"
+      aria-label="Поделиться публикацией"
+    >
+      Поделиться
+    </Button>
+  </footer>
+</article>
+
+<style>
+  .app-community-post {
+    background: var(--app-surface-card);
+    box-shadow: var(--app-edge-specular), var(--app-shadow-md);
+    transition:
+      box-shadow var(--app-duration-normal) var(--app-ease-luxury),
+      background var(--app-duration-normal) ease;
+
+    &:hover {
+      background: var(--app-surface-card-hover);
+      box-shadow: var(--app-edge-specular-hover), var(--app-shadow-lg);
+    }
+
+    & ._avatar {
+      box-shadow: var(--app-edge-specular);
+    }
+
+    & ._author {
+      font-family: var(--app-font-display);
+    }
+
+    & ._game-link {
+      color: var(--app-color-primary);
+      text-decoration: none;
+      transition: color var(--app-duration-fast) ease;
+
+      &:hover {
+        color: var(--app-color-primary-hover);
+      }
+    }
+
+    & ._media {
+      box-shadow: inset 0 0 0 1px rgba(128, 176, 224, 0.1);
+    }
+
+    & ._shot {
+      transition: transform 680ms var(--app-ease-luxury), filter var(--app-duration-normal) ease;
+    }
+
+    & ._media:hover ._shot {
+      transform: scale(1.03);
+      filter: brightness(1.05);
+    }
+
+    & ._media-vignette {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 62%, rgba(8, 12, 18, 0.55) 100%);
+      pointer-events: none;
+    }
+
+    & ._footer {
+      border-top: 1px solid rgba(128, 176, 224, 0.08);
+    }
+
+    & ._like-btn {
+      border: none;
+      background: rgba(24, 32, 44, 0.8);
+      color: var(--app-color-text-secondary);
+      box-shadow: var(--app-edge-specular);
+
+      &:hover {
+        color: var(--app-color-accent-danger);
+        background: rgba(48, 30, 36, 0.9);
+        box-shadow: inset 0 0 0 1px rgba(205, 84, 68, 0.35);
+      }
+
+      &.is-liked {
+        color: var(--app-color-accent-danger);
+        background: rgba(205, 84, 68, 0.16);
+        box-shadow: inset 0 0 0 1px rgba(205, 84, 68, 0.4);
+      }
+    }
+
+    & ._stat-pill {
+      background: rgba(18, 25, 36, 0.72);
+      box-shadow: var(--app-edge-specular);
+    }
+  }
+</style>

@@ -1,19 +1,27 @@
 ---
-// Секция лидеров продаж
+// Секция «Лидеры продаж» по макету Figma (node 426:3801)
 export const partial = true;
 
 import StoreSection from "@/components/store/StoreSection.astro";
 import ProductCardWide from "@/components/ui/card/ProductCardWide.astro";
 import { getBestsellers } from "@/lib/games";
 
-// Получаем бестселлеры из коллекции контента
 const bestsellerGames = await getBestsellers();
 ---
 
-<StoreSection title="Лидеры продаж (Бестселлеры)" href="/store/browse">
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-    {bestsellerGames.map((game, index) => (
-      <ProductCardWide productId={game.id} rank={index + 1} />
-    ))}
-  </div>
-</StoreSection>
+<div class="app-section-bestsellers" data-cmp="SectionBestsellers">
+  <StoreSection
+    title="Лидеры продаж"
+    href="/store/browse?filter=bestseller"
+    moreText="Смотреть все"
+    hasArrows={true}
+    hasIndicators={true}
+    indicatorCount={4}
+  >
+    <div class="grid grid-cols-1 lg:grid-cols-[repeat(2,minmax(0,1fr))] gap-4">
+      {bestsellerGames.slice(0, 6).map((game) => (
+        <ProductCardWide productId={game.id} />
+      ))}
+    </div>
+  </StoreSection>
+</div>
