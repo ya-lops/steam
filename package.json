@@ -3,10 +3,10 @@
   "type": "module",
   "version": "0.0.1",
   "scripts": {
-    "dev": "node --env-file=.env ./node_modules/astro/bin/astro.mjs dev --host 0.0.0.0",
-    "build": "node --env-file=.env ./node_modules/astro/bin/astro.mjs build",
-    "preview": "node --env-file=.env ./node_modules/astro/bin/astro.mjs preview",
-    "astro": "node --env-file=.env ./node_modules/astro/bin/astro.mjs"
+    "dev": "node --env-file-if-exists=.env ./node_modules/astro/bin/astro.mjs dev --host 0.0.0.0",
+    "build": "node --env-file-if-exists=.env ./node_modules/astro/bin/astro.mjs build",
+    "preview": "node --env-file-if-exists=.env ./node_modules/astro/bin/astro.mjs preview",
+    "astro": "node --env-file-if-exists=.env ./node_modules/astro/bin/astro.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.1.6",
