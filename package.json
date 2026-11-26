@@ -10,9 +10,9 @@
   },
   "dependencies": {
     "@astrojs/mdx": "^8.1.6",
-    "@astrojs/node": "^11.1.13",
     "@astrojs/rss": "^4.0.19",
     "@astrojs/sitemap": "^3.7.5",
+    "@astrojs/vercel": "^11.0.22",
     "@tailwindcss/vite": "^4.3.5",
     "alpinejs": "^3.17.5",
     "astro": "^7.4.12",

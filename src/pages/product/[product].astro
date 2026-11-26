@@ -11,6 +11,8 @@ import ProductDetails from "@/components/product/ProductDetails.astro";
 import ProductLightbox from "@/components/product/ProductLightbox.astro";
 import { getAllGames, type GameItem } from "@/lib/games";
 
+export const prerender = true;
+
 export async function getStaticPaths() {
   const gamesData = await getAllGames();
   return gamesData.map((product) => {
